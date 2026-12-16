@@ -11,8 +11,17 @@ test("concept, navigation and responsive layout", async ({
     /noindex/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "PROTECTING",
+    "FROM FORESTS TO FARMLAND. PEST MANAGEMENT. ON THE GROUND.",
   );
+  await expect(page.locator(".hero-eyebrow")).toHaveText(
+    "MAINLAND PEST CONTROL",
+  );
+  await expect(page.locator(".hero-description")).toHaveText(
+    "Professional mammalian pest control for New Zealand's forests, farms, parks, reserves and rural properties.",
+  );
+  await expect(
+    page.getByRole("link", { name: "Request Pest Control", exact: true }),
+  ).toHaveAttribute("href", "#contact");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -119,4 +128,20 @@ test("form validates, phone preference is reversible, no enquiry network or stor
   ).toEqual({ local: 0, session: 0 });
   await page.getByRole("button", { name: "Try another enquiry" }).click();
   await expect(page.getByLabel("Name *", { exact: true })).toHaveValue("");
+});
+
+test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
+  for (const width of [360, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toBeVisible();
+    const bounds = await heading.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBeTruthy();
+  }
 });

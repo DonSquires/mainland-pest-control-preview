@@ -36,21 +36,15 @@ export default function Home() {
           <div className="hero-shade" />
           <div className="hero-content shell">
             <p className="eyebrow hero-eyebrow">
-              <span /> GROUNDED IN THE FIELD. FOCUSED ON THE LAND.
+              <span /> MAINLAND PEST CONTROL
             </p>
             <h1>
-              PROTECTING
-              <br />
-              THE LAND.
-              <br />
-              <span>
-                MANAGING
-                <br className="mobile-break" /> THE IMPACT.
-              </span>
+              FROM FORESTS TO FARMLAND. <br />
+              <span>PEST MANAGEMENT. ON THE GROUND.</span>
             </h1>
             <p className="hero-description">
-              Professional mammalian pest management for forestry, councils,
-              farms and rural properties.
+              Professional mammalian pest control for New Zealand&apos;s
+              forests, farms, parks, reserves and rural properties.
             </p>
             <p className="hero-specialism">
               Specialising in trapping, shooting and thermal-assisted day and
@@ -58,7 +52,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a href="#contact" className="button copper">
-                Request a pest assessment <ArrowUpRight size={19} />
+                Request Pest Control <ArrowUpRight size={19} />
               </a>
               <a href="#services" className="button ghost">
                 Explore our services <ArrowRight size={18} />
