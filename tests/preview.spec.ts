@@ -11,13 +11,20 @@ test("concept, navigation and responsive layout", async ({
     /noindex/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "FROM FORESTS TO FARMLAND. PEST MANAGEMENT. ON THE GROUND.",
+    "FORESTS TO FARMLAND. PEST MANAGEMENT, ON THE GROUND.",
   );
   await expect(page.locator(".hero-eyebrow")).toHaveText(
     "MAINLAND PEST CONTROL",
   );
+  await expect(page.locator(".hero-tagline")).toHaveText(
+    "Defending the very soil of our land from the relentless onslaught of invasive pests.",
+  );
+  await expect(page.locator(".hero-tagline em")).toHaveCSS(
+    "font-style",
+    "italic",
+  );
   await expect(page.locator(".hero-description")).toHaveText(
-    "Professional mammalian pest control for New Zealand's forests, farms, parks, reserves and rural properties.",
+    "Professional mammalian pest control for New Zealand's forests, farms, parks and reserves.",
   );
   await expect(
     page.getByRole("link", { name: "Request Pest Control", exact: true }),

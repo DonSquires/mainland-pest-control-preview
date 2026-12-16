@@ -2034,3 +2034,18 @@ input[type="radio"] {
     letter-spacing: -1.3px;
   }
 }
+
+.hero-tagline {
+  max-width: 600px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  color: #e2dfce;
+  margin-bottom: 18px;
+}
+@media (max-width: 640px) {
+  .hero-tagline {
+    font-size: 14px;
+    max-width: 335px;
+  }
+}

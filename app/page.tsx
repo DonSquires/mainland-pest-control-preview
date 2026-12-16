@@ -39,12 +39,18 @@ export default function Home() {
               <span /> MAINLAND PEST CONTROL
             </p>
             <h1>
-              FROM FORESTS TO FARMLAND. <br />
-              <span>PEST MANAGEMENT. ON THE GROUND.</span>
+              FORESTS TO FARMLAND. <br />
+              <span>PEST MANAGEMENT, ON THE GROUND.</span>
             </h1>
+            <p className="hero-tagline">
+              <em>
+                Defending the very soil of our land from the relentless
+                onslaught of invasive pests.
+              </em>
+            </p>
             <p className="hero-description">
               Professional mammalian pest control for New Zealand&apos;s
-              forests, farms, parks, reserves and rural properties.
+              forests, farms, parks and reserves.
             </p>
             <p className="hero-specialism">
               Specialising in trapping, shooting and thermal-assisted day and
