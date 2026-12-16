@@ -28,7 +28,7 @@ export default function Home() {
           <img
             className="hero-image"
             src={forestImage}
-            alt="Tall forest trees with natural light filtering through the canopy; concept landscape photography"
+            alt="Forest road through mature New Zealand pines, reused from the existing R&M website"
             width={2200}
             height={1400}
             fetchPriority="high"
@@ -109,9 +109,9 @@ export default function Home() {
                 management starts with understanding the land and the impact.
               </p>
               <p className="small muted">
-                Concept service offering for discussion. Final methods,
-                availability and scope are subject to owner confirmation and
-                site assessment.
+                Based on existing Mainland and R&M pest-control information,
+                with proposed additions clearly identified. Final availability
+                and scope remain subject to site assessment.
               </p>
             </div>
           </div>
@@ -128,19 +128,20 @@ export default function Home() {
               <div className="thermal-screen">
                 <div className="thermal-grid" />
                 <img
-                  src={ruralImage}
-                  alt="Illustrative deer scene with a thermal-inspired colour treatment, not operational footage"
+                  src="/images/thermal-night.webp"
+                  alt="Thermal night-operation still from existing R&M pest-control material"
                   width={900}
                   height={680}
                   loading="lazy"
                 />
                 <span className="thermal-label">
-                  <span className="status-dot" /> THERMAL VISUALISATION
+                  <span className="status-dot" /> THERMAL / EXISTING FIELD
+                  FOOTAGE
                 </span>
                 <div className="reticle" />
                 <div className="thermal-scale" />
                 <span className="thermal-caption">
-                  CONCEPT ILLUSTRATION · NOT REAL THERMAL FOOTAGE
+                  EXISTING VIDEO STILL · NOT A LIVE FEED
                 </span>
               </div>
               <div className="image-caption">
@@ -167,6 +168,53 @@ export default function Home() {
                 Discuss thermal & night operations <ArrowUpRight size={18} />
               </a>
             </div>
+          </div>
+        </section>
+        <section
+          className="field-section shell"
+          aria-labelledby="field-heading"
+        >
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow">EXISTING CAPABILITY / IN THE FIELD</p>
+              <h2 id="field-heading">
+                Real terrain.
+                <br />
+                <em>Practical equipment.</em>
+              </h2>
+            </div>
+            <p className="intro-copy">
+              Existing business photography supports the story: managed
+              forestry, rural land and trap-based control. No demonstration
+              report is linked to these images.
+            </p>
+          </div>
+          <div className="field-gallery">
+            <figure>
+              <img
+                src="/images/pig-trap-hillside.webp"
+                alt="Pig trapping equipment on a cleared hillside from existing pest-control photography"
+                width={800}
+                height={500}
+                loading="lazy"
+              />
+              <figcaption>
+                Trap-based control <span>Existing pest-control material</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src={ruralImage}
+                alt="New Zealand pasture and scrub from existing business photography"
+                width={800}
+                height={500}
+                loading="lazy"
+              />
+              <figcaption>
+                Working with the landscape{" "}
+                <span>Existing rural photography</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
         <section id="species" className="section shell">
@@ -294,8 +342,8 @@ export default function Home() {
           <div className="shell about-layout">
             <div className="about-photo">
               <img
-                src={forestImage}
-                alt="Forest canopy illustrating the managed environments Mainland works to protect"
+                src="/images/snow-ranges.webp"
+                alt="New Zealand snow ranges above native bush from existing business photography"
                 width={900}
                 height={1000}
                 loading="lazy"
@@ -303,6 +351,13 @@ export default function Home() {
               <span className="photo-stamp">THE LAND COMES FIRST.</span>
             </div>
             <div className="about-copy">
+              <img
+                className="about-logo"
+                src="/images/mainland-logo.png"
+                alt="Existing Mainland Pest Control logo"
+                width={160}
+                height={100}
+              />
               <p className="eyebrow">05 / ABOUT MAINLAND</p>
               <h2>
                 Practical people.

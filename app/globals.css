@@ -1951,3 +1951,74 @@ input[type="radio"] {
     animation: none !important;
   }
 }
+/* Existing Mainland assets, kept distinct from R&M's visual identity. */
+.existing-logo {
+  width: 142px;
+  height: 70px;
+  object-fit: contain;
+}
+.about-logo {
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 25px;
+}
+.thermal-screen img {
+  filter: none;
+  opacity: 1;
+}
+.thermal-screen .thermal-scale,
+.thermal-screen .reticle {
+  display: none;
+}
+.thermal-label,
+.thermal-caption {
+  background: #10231edb;
+  padding: 5px 8px;
+}
+.field-section {
+  padding-top: 75px;
+}
+.field-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+.field-gallery figure {
+  margin: 0;
+}
+.field-gallery img {
+  aspect-ratio: 1.7;
+  width: 100%;
+  height: auto;
+}
+.field-gallery figcaption {
+  font-size: 14px;
+  margin-top: 13px;
+  font-weight: 600;
+}
+.field-gallery figcaption span {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .existing-logo {
+    width: 115px;
+    height: 62px;
+  }
+  .field-section {
+    padding-top: 55px;
+  }
+  .field-gallery {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .about-logo {
+    width: 125px;
+    height: 85px;
+  }
+}

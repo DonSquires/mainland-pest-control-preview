@@ -36,15 +36,15 @@ npm test
 
 Business identity and working relationship are supplied by the project brief. Thermal and night capabilities and Tasman location are reflected on the existing Mainland site. New service descriptions are concept proposals, not verified operating commitments. Compliance support is specifically proposed, does not promise regulatory compliance, and does not equate kill counts with compliance.
 
-No staff history, testimonials, qualifications, client names or operational achievements have been invented. The brand is plain typeset text, not an official replacement logo. No reusable logo asset was available from the accessible existing-site text.
+No staff history, testimonials, qualifications, client names or operational achievements have been invented. The existing Mainland logo is reused from the linked R&M repository; no replacement logo was invented. See CONTENT-SOURCES.md for provenance and conflicts handled conservatively.
 
-`mainlandpestcontrol.co.nz` is proposed and unconfirmed, and is not linked. Existing website: https://mpcnz.com. R&M reference: https://rmsecurity.co.nz, presentation/enquiry approach only.
+`mainlandpestcontrol.co.nz` is proposed and unconfirmed, and is not linked. Existing website: https://mpcnz.com. R&M reference: https://rmsecurity.co.nz, presentation/enquiry approach and existing Mainland pest-control content/media. R&M security claims are not transferred.
 
 ## Photography
 
-Unsplash landscape images are illustrative; their New Zealand location is not verified. Species imagery uses Wikimedia Commons with on-site author/source/licence credits; images are cropped via CSS. The thermal panel is an explicitly labelled colour-treated illustration, not real thermal footage. No image represents Mainland staff or completed operations.
+Existing Mainland branding, New Zealand forestry/rural/native-bush images, trapping equipment and field-camera frames are reused from the linked R&M website repository. The thermal panel is an existing video still, not a live feed. Rabbit/possum illustrative Wikimedia images have on-site author/source/licence credits. No photograph is linked to fictional report data.
 
-**Before launch:** replace concept images with owner-approved New Zealand forestry, rural, native-bush, trapping equipment and field-operation photographs. Confirm all service offerings, operating areas, legal registration details, rights to brand assets, RAMS destination and a separately approved live enquiry/privacy workflow. This preview deliberately does not invent operational photography or equipment ownership.
+**Before launch:** confirm media reuse rights, all service offerings, operating areas, legal registration/ownership details, RAMS destination and a separately approved live enquiry/privacy workflow. See CONTENT-SOURCES.md for sources and deliberately excluded conflicting offerings.
 
 ## Structure
 

@@ -45,10 +45,13 @@ export function Header() {
             href="#home"
             aria-label="Mainland Pest Control home"
           >
-            <span className="brand-title">
-              MAINLAND<span className="brand-dot">.</span>
-            </span>
-            <span className="brand-sub">PEST CONTROL</span>
+            <img
+              className="existing-logo"
+              src="/images/mainland-logo.png"
+              alt="Mainland Pest Control"
+              width={150}
+              height={68}
+            />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.slice(1, 6).map(([label, href]) => (
@@ -201,7 +204,7 @@ export function SpeciesGallery() {
               <>
                 <div className="species-photo">
                   <img
-                    src={speciesImage(s.file)}
+                    src={s.image ?? speciesImage(s.file)}
                     alt={s.name}
                     width={480}
                     height={550}
@@ -623,8 +626,8 @@ export function FooterDetails() {
         </p>
         <p>
           mainlandpestcontrol.co.nz is a proposed, unconfirmed domain only. It
-          is not connected to this preview. The visible brand name is typeset
-          text, not a new official logo.
+          is not connected to this preview. The Mainland logo is reused from the
+          existing R&M website, not a replacement logo.
         </p>
       </Modal>
       <Modal
@@ -633,41 +636,43 @@ export function FooterDetails() {
         trigger="Image credits"
       >
         <p>
-          Concept imagery illustrates landscapes and species, not Mainland
-          staff, clients, equipment or completed work. Landscape imagery is from
-          Unsplash; its New Zealand location is not verified. The thermal
-          display is a labelled illustration, not real footage. Replace with
-          approved New Zealand forestry and field-operation photography before
-          launch.
+          The Mainland logo, forestry, rural, native-bush, trapping and
+          field-camera images are reused from the existing R&M website
+          repository. Thermal imagery is a still from its existing pest-control
+          video, not a live feed or new operational record. No security
+          credentials, customer endorsements or performance statistics have been
+          transferred to Mainland.
         </p>
         <p>
-          Species images are from Wikimedia Commons, cropped for display, with
-          no endorsement implied:
+          Rabbit and possum photographs are illustrative Wikimedia Commons
+          images, cropped for display, with no endorsement implied:
         </p>
         <ul className="credits-list">
-          {species.map((s) => (
-            <li key={s.name}>
-              <a
-                href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.file)}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {s.name} — {s.author}
-              </a>{" "}
-              ·{" "}
-              <a href={s.licenseUrl} target="_blank" rel="noreferrer">
-                {s.license}
-              </a>
-            </li>
-          ))}
+          {species
+            .filter((s) => !s.image)
+            .map((s) => (
+              <li key={s.name}>
+                <a
+                  href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.file)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {s.name} — {s.author}
+                </a>{" "}
+                ·{" "}
+                <a href={s.licenseUrl} target="_blank" rel="noreferrer">
+                  {s.license}
+                </a>
+              </li>
+            ))}
         </ul>
         <a
-          href="https://unsplash.com/license"
+          href="https://rmsecurity.co.nz"
           target="_blank"
           rel="noreferrer"
           className="text-link"
         >
-          Unsplash licence <ArrowUpRight size={16} />
+          Existing R&M website <ArrowUpRight size={16} />
         </a>
       </Modal>
       <span>

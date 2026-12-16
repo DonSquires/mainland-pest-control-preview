@@ -1,7 +1,5 @@
-export const forestImage =
-  "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85";
-export const ruralImage =
-  "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=80";
+export const forestImage = "/images/forest-road-pines.webp";
+export const ruralImage = "/images/rural-pasture.webp";
 export const services = [
   {
     title: "Forestry pest management",
@@ -9,7 +7,7 @@ export const services = [
     icon: "trees",
     text: "Targeted management for plantation forests, regenerating vegetation and the land around them.",
     detail:
-      "A proposed forestry service shaped around the estate, its access requirements and the pressure from possums, deer, wild goats and wild pigs. Discuss targeted trapping and shooting, sensitive vegetation, contractor movements and appropriate follow-up.",
+      "Planned ground control, trapping and monitoring for forestry estates, including possum, deer, goat and wild pig management. Existing R&M pest-control information describes trail-camera monitoring, live pig trapping and deer control to help protect young trees and native regeneration. Helicopter-assisted work for steep or remote country is also described on both existing sites; discuss suitability, operator arrangements and permissions for each property.",
     items: [
       "Plantation and vegetation protection",
       "Coordination with forest managers",
@@ -22,7 +20,7 @@ export const services = [
     icon: "map",
     text: "Considered programmes for parks, reserves, recreation areas and publicly managed land.",
     detail:
-      "Proposed day and night programmes begin with planning alongside the land manager. Public access, suitable operating windows, notifications and site-specific safety arrangements need to be agreed before work starts.",
+      "Existing R&M pest-control information describes work for district and regional councils on reserves, parks and other public land. Programmes are planned around public access, neighbours and site conditions. Day and night work, operating windows, notifications and reporting need to be agreed with the land manager before operations.",
     items: [
       "Parks, reserves and recreation areas",
       "Public safety and land-manager coordination",
@@ -35,7 +33,7 @@ export const services = [
     icon: "fence",
     text: "Property-specific rabbit, possum, pig, goat and deer management for rural landowners.",
     detail:
-      "Whether the issue is around paddocks, bush margins or a larger rural block, a property discussion helps identify a practical response. One-off control and ongoing programmes are concept service options, subject to assessment and confirmation.",
+      "Existing service information includes pig trapping, goat and deer ground control, possum management and monitored traps. Discuss activity around paddocks, bush margins and rural blocks, including rabbit control as requested in this concept brief. One-off and ongoing programmes remain subject to property assessment and an agreed scope.",
     items: [
       "Rabbit and possum management",
       "Wild pig, goat and deer management",
@@ -105,6 +103,7 @@ export const species = [
     name: "Wild goats",
     latin: "Capra hircus",
     file: "Hoapili Trail - feral goat.jpg",
+    image: "/images/goats-forestry-road.webp",
     author: "Rick McCharles",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
@@ -114,6 +113,7 @@ export const species = [
     name: "Wild pigs",
     latin: "Sus scrofa",
     file: "Wild boar (Sus scrofa).jpg",
+    image: "/images/pigs-forestry-skid.webp",
     author: "Bramans",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -123,6 +123,7 @@ export const species = [
     name: "Deer",
     latin: "Cervidae",
     file: "Red deer rut.jpg",
+    image: "/images/deer-herd-trail-camera.webp",
     author: "NoNameIsLeft",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
