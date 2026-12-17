@@ -11,13 +11,13 @@ test("concept, navigation and responsive layout", async ({
     /noindex/,
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "FORESTS TO FARMLAND. PEST MANAGEMENT, ON THE GROUND.",
+    "FORESTS TO FARMLAND. PRACTICAL PEST MANAGEMENT.",
   );
   await expect(page.locator(".hero-eyebrow")).toHaveText(
     "MAINLAND PEST CONTROL",
   );
   await expect(page.locator(".hero-tagline")).toHaveText(
-    "Defending the very soil of our land from the relentless onslaught of invasive pests.",
+    "Defending the very soul of our land from the relentless onslaught of invasive pests.",
   );
   await expect(page.locator(".hero-tagline em")).toHaveCSS(
     "font-style",
@@ -138,10 +138,24 @@ test("form validates, phone preference is reversible, no enquiry network or stor
 });
 
 test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
-  for (const width of [360, 390, 768, 1280]) {
+  for (const width of [360, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const heading = page.getByRole("heading", { level: 1 });
     await expect(heading).toBeVisible();
+    await expect(heading).not.toContainText("ON THE GROUND");
+    const tagline = page.locator(".hero-tagline");
+    const lines = await tagline.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el.querySelector("em")!);
+      return new Set(
+        Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
+      ).size;
+    });
+    if (width >= 1024) expect(lines).toBe(1);
+    if (width <= 390) expect(lines).toBeGreaterThan(1);
+    expect(
+      await tagline.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBeTruthy();
     const bounds = await heading.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);

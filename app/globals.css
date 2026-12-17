@@ -2036,7 +2036,7 @@ input[type="radio"] {
 }
 
 .hero-tagline {
-  max-width: 600px;
+  max-width: 100%;
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.6;
@@ -2047,5 +2047,13 @@ input[type="radio"] {
   .hero-tagline {
     font-size: 14px;
     max-width: 335px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-tagline {
+    font-size: clamp(15px, 1.3vw, 17px);
+    letter-spacing: 0;
+    white-space: nowrap;
   }
 }

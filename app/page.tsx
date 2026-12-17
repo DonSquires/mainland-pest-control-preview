@@ -40,11 +40,11 @@ export default function Home() {
             </p>
             <h1>
               FORESTS TO FARMLAND. <br />
-              <span>PEST MANAGEMENT, ON THE GROUND.</span>
+              <span>PRACTICAL PEST MANAGEMENT.</span>
             </h1>
             <p className="hero-tagline">
               <em>
-                Defending the very soil of our land from the relentless
+                Defending the very soul of our land from the relentless
                 onslaught of invasive pests.
               </em>
             </p>
