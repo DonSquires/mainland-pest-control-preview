@@ -34,7 +34,7 @@ npm test
 
 ## Content and owner approval
 
-Business identity and working relationship are supplied by the project brief. Thermal and night capabilities and Tasman location are reflected on the existing Mainland site. New service descriptions are concept proposals, not verified operating commitments. Compliance support is specifically proposed, does not promise regulatory compliance, and does not equate kill counts with compliance.
+Business identity and working relationship are supplied by the project brief. Thermal and night capabilities and Tasman location are reflected on the existing Mainland site. The core methods and work environments were confirmed by owner Rob Crawford, as relayed by the user on 20 December 2026. Job-specific scope remains subject to assessment. Helicopter support and poisoning are distinct capabilities; aerial poisoning is not advertised. Compliance support is specifically proposed, does not promise regulatory compliance, and does not equate kill counts with compliance.
 
 No staff history, testimonials, qualifications, client names or operational achievements have been invented. The existing Mainland logo is reused from the linked R&M repository; no replacement logo was invented. See CONTENT-SOURCES.md for provenance and conflicts handled conservatively.
 
@@ -44,7 +44,7 @@ No staff history, testimonials, qualifications, client names or operational achi
 
 Existing Mainland branding, New Zealand forestry/rural/native-bush images, trapping equipment and field-camera frames are reused from the linked R&M website repository. The thermal panel is an existing video still, not a live feed. Rabbit/possum illustrative Wikimedia images have on-site author/source/licence credits. No photograph is linked to fictional report data.
 
-**Before launch:** confirm media reuse rights, all service offerings, operating areas, legal registration/ownership details, RAMS destination and a separately approved live enquiry/privacy workflow. See CONTENT-SOURCES.md for sources and deliberately excluded conflicting offerings.
+**Before launch:** confirm media reuse rights, job-specific service scope, operating areas, legal registration/ownership details, RAMS destination and a separately approved live enquiry/privacy workflow. See CONTENT-SOURCES.md for sources and deliberately excluded conflicting offerings.
 
 ## Structure
 

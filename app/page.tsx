@@ -49,12 +49,12 @@ export default function Home() {
               </em>
             </p>
             <p className="hero-description">
-              Professional mammalian pest control for New Zealand&apos;s
-              forests, farms, parks and reserves.
+              Specialist mammalian pest management across forestry, farmland,
+              urban environments, parks and reserves.
             </p>
             <p className="hero-specialism">
-              Specialising in trapping, shooting and thermal-assisted day and
-              night operations.
+              The experience and equipment for targeted ground-based control,
+              helicopter-supported operations and specialist pest management.
             </p>
             <div className="hero-actions">
               <a href="#contact" className="button copper">
@@ -68,7 +68,7 @@ export default function Home() {
               <span>
                 <MapPin size={15} /> TASMAN, NEW ZEALAND
               </span>
-              <span>FORESTRY · PUBLIC LAND · RURAL</span>
+              <span>FORESTRY · RURAL · PUBLIC LAND · URBAN</span>
               <a href="#services" aria-label="Scroll to our services">
                 SCROLL TO EXPLORE ↓
               </a>
@@ -105,21 +105,42 @@ export default function Home() {
             </div>
             <div className="intro-copy">
               <p>
-                From a forestry estate to a rural block, effective pest
-                management starts with understanding the land and the impact.
+                Mainland Pest Control provides specialist mammalian pest
+                management across forestry, farmland, urban environments, parks
+                and reserves.
+              </p>
+              <p>
+                From targeted trapping and ground-based control to
+                helicopter-supported operations, professional hunting dogs and
+                thermal-assisted night work, we have the experience and
+                equipment to tackle challenging pest-management requirements.
               </p>
               <p className="small muted">
-                Based on existing Mainland and R&M pest-control information,
-                with proposed additions clearly identified. Final availability
-                and scope remain subject to site assessment.
+                Our approach is tailored to the species, environment and
+                objectives of each operation.
               </p>
             </div>
           </div>
+          <p className="eyebrow">WHERE WE WORK</p>
           <ServiceCards />
+          <div className="compliance-note">
+            <p className="eyebrow">HOW WE OPERATE</p>
+            <p>
+              Helicopter-supported operations · Professional hunting dogs ·
+              Trapping · Ground-based shooting · Day and night operations ·
+              Thermal imaging · Poisoning programmes · Specialist targeted pest
+              management
+            </p>
+            <p>
+              Methods are selected for the species, site and objectives, with
+              permissions and safety requirements agreed for each operation.
+              Helicopter support and poisoning are distinct capabilities; aerial
+              poisoning is not advertised without separate confirmation.
+            </p>
+          </div>
           <p className="scope-note">
-            <Check size={16} /> Mammalian pest management only. No insect
-            extermination, chemical spraying or poisoning services are
-            advertised.
+            <Check size={16} /> Specialist mammalian pest management, not
+            general insect extermination.
           </p>
         </section>
         <section className="thermal-section" id="thermal">
@@ -295,8 +316,12 @@ export default function Home() {
               <em>Plan what’s next.</em>
             </h2>
             <p>
-              Proposed management programmes bring assessment, scheduled
-              operations, monitoring and follow-up into one practical plan.
+              Pest-management programmes bring assessment, scheduled operations,
+              monitoring and follow-up into one practical plan. Operational
+              reporting records the work and informs next steps; this preview
+              uses fictional demonstration records only. Proposed compliance
+              support and RAMS/FCM integrations are separate from operational
+              reporting and are not connected here.
             </p>
             <ol className="programme-steps">
               {[
@@ -388,10 +413,11 @@ export default function Home() {
                 Meet R&M Security & Investigations <ArrowUpRight size={17} />
               </a>
               <p className="small muted about-caveat">
-                Company relationship supplied for this concept. Service areas,
-                legal registration details and final service scope require owner
-                confirmation. No client endorsements or accreditations are
-                implied.
+                Capabilities confirmed by owner Rob Crawford. Company
+                relationship supplied for this concept; service areas and legal
+                registration details still require confirmation. Each job’s
+                scope is agreed after site assessment. No client endorsements or
+                accreditations are implied.
               </p>
             </div>
           </div>

@@ -7,13 +7,17 @@ Sources consulted 16 December 2026:
 3. Linked R&M repository `DonSquires/randmsecurity-website`, main at `c92b886af357ed49d7ed8524a92346d5fbabb69c`: `src/data/services.ts`, pest-control entry; `src/data/photos.ts`; existing Mainland logo and photos. This is source content and may differ from the currently deployed page. It describes forestry/farm/council work, pig trapping, goat/deer/possum management, thermal optics, monitored devices, helicopter support and operational records. The preview does not claim these have been independently audited.
 4. The owner's supplied brief controls the requested concept scope, legal separation, target audiences, rabbit service, additional species on request, proposed compliance support, managed-hunting presentation and all demo-only restrictions.
 
+## Owner-confirmed update — 20 December 2026
+
+The user relayed direct confirmation from Mainland’s owner, Rob Crawford: helicopter operations, professional hunting dogs, trapping, poisoning, daytime and night shooting, thermal imaging, urban pest control, farming/rural work, forestry and specialist targeted control, with the equipment and experience to undertake this work. The user supplied the five work environments and eight operating methods now presented in the preview. This supersedes the original narrow trapping/shooting positioning. No company H&S documents were supplied or reviewed in this update.
+
 ## Conflicts handled conservatively
 
-- Existing R&M source describes bait-station/poisoning programmes and wallabies. The brief expressly excludes poisoning advertising and gives a narrower species list. Those offerings are not imported.
+- Poisoning programmes are now included on the basis of the owner confirmation relayed by the user, superseding the original exclusion. No toxins, application methods, certifications or aerial poisoning are inferred. The existing species list is unchanged; wallabies are not added.
 - R&M source describes Mainland as a subsidiary. The preview retains the brief's separate-company/working-alongside wording pending owner confirmation, rather than resolving legal ownership itself.
 - Existing source statistics mix Mainland and R&M logs. None are reused, and no counts become Mainland customer results.
 - The existing source has operational reporting capabilities; the new compliance-support presentation remains explicitly proposed. No guarantee of compliance or inference from kill counts is made.
-- Aerial capability is mentioned in service details because both sources describe it, without inventing ownership of aircraft or certifying an operator.
+- Helicopter-supported operations and poisoning programmes are distinct confirmed capabilities. No aerial poisoning, aircraft ownership or operator certification is claimed.
 
 ## Media
 

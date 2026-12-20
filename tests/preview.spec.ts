@@ -24,7 +24,7 @@ test("concept, navigation and responsive layout", async ({
     "italic",
   );
   await expect(page.locator(".hero-description")).toHaveText(
-    "Professional mammalian pest control for New Zealand's forests, farms, parks and reserves.",
+    "Specialist mammalian pest management across forestry, farmland, urban environments, parks and reserves.",
   );
   await expect(
     page.getByRole("link", { name: "Request Pest Control", exact: true }),
@@ -162,6 +162,85 @@ test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBeTruthy();
+  }
+});
+
+test("owner-confirmed environments and methods retain scope boundaries", async ({
+  page,
+}) => {
+  const services = page.locator("#services");
+  for (const title of [
+    "Forestry and plantations",
+    "Farms and rural properties",
+    "Councils, parks and reserves",
+    "Urban and residential environments",
+    "Specialist and difficult-access locations",
+  ]) {
+    await expect(
+      services.getByRole("heading", { name: title, exact: true }),
+    ).toBeVisible();
+  }
+  const methods = services.locator(".compliance-note");
+  for (const method of [
+    "Helicopter-supported operations",
+    "Professional hunting dogs",
+    "Trapping",
+    "Ground-based shooting",
+    "Day and night operations",
+    "Thermal imaging",
+    "Poisoning programmes",
+    "Specialist targeted pest management",
+  ]) {
+    await expect(methods).toContainText(method);
+  }
+  await expect(methods).toContainText(
+    "aerial poisoning is not advertised without separate confirmation",
+  );
+  await expect(services.locator(".scope-note")).toContainText(
+    "not general insect extermination",
+  );
+  await expect(services).not.toContainText(
+    "No insect extermination, chemical spraying or poisoning services",
+  );
+  await services
+    .getByRole("button", { name: /Urban and residential environments/ })
+    .click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Not every operational method is suitable for every environment",
+  );
+  await page.keyboard.press("Escape");
+  await services
+    .getByRole("button", { name: /Compliance support & reporting/ })
+    .click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "Operational reporting records the work",
+  );
+  await expect(page.getByRole("dialog")).toContainText(
+    "Compliance-support services remain proposed",
+  );
+  await expect(page.getByRole("dialog")).toContainText(
+    "proposed RAMS/FCM integrations are not connected",
+  );
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#programmes")).toContainText(
+    "fictional demonstration records only",
+  );
+  for (const width of [360, 390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const selector of [
+      ".hero-actions",
+      "#services .service-grid",
+      "#services .compliance-note",
+    ]) {
+      const box = await page.locator(selector).boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
   }

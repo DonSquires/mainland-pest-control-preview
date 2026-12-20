@@ -615,8 +615,9 @@ export function FooterDetails() {
       >
         <p>
           This standalone concept is for discussion with the owner. It is not an
-          approved production website. Service scope, pricing, operating areas
-          and final business details need owner confirmation.
+          approved production website. Core capabilities have been confirmed by
+          owner Rob Crawford. Job-specific scope, pricing, operating areas and
+          final business details still need agreement.
         </p>
         <p>
           The form runs only in your browser. No enquiry data is transmitted or
