@@ -53,3 +53,8 @@ Reporting explicitly distinguishes recorded counts from population reduction and
 ## Supplied fern and coastal images — 20 December 2026
 
 At user request, the supplied coastal photograph replaces the About image; the fern photograph supports the Council Parks & Reserves card. Neither is presented as a client site or operational evidence. The fern image is cropped across its full width above the embedded date stamp. Both are resized, metadata-stripped WebP derivatives; originals are not published. The forestry hero, all other photography, copy and layout are unchanged.
+
+
+## Owner-owned wildlife photography — 20 December 2026
+
+The user explicitly confirmed they took and own all photographs they are adding here, and authorised use of the supplied weka and kea images. Metadata-stripped WebP copies retain original dimensions and full compositions: weka 1910×805, kea 1430×763. Weka accompanies biodiversity content in Responsible Pest Management; kea accompanies specialist-environment copy. Captions and nearby text identify native wildlife, not target species, Mainland operations or outcome evidence. No client, protected-land contract or actual operating location is inferred. Forestry hero, coastal About image, fern card, operational imagery and existing functionality remain unchanged.

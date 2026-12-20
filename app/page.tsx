@@ -129,6 +129,51 @@ export default function Home() {
           </p>
         </section>
         <section
+          className="section shell wildlife-feature"
+          aria-labelledby="specialist-environments-heading"
+        >
+          <figure>
+            <img
+              src="/images/kea-alpine-landscape.webp"
+              alt="Kea on a rock above a steep alpine valley with a bridge in the background"
+              width={1430}
+              height={763}
+              loading="lazy"
+            />
+            <figcaption>New Zealand native wildlife | Kea</figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow">SPECIALIST PEST OPERATIONS</p>
+            <h2 id="specialist-environments-heading">
+              FROM VALLEYS TO MOUNTAINS.
+            </h2>
+            <p className="lead">
+              Specialist pest management for challenging environments.
+            </p>
+            <p>
+              New Zealand’s landscapes can present difficult terrain, remote
+              locations and unique environmental considerations.
+            </p>
+            <p>
+              Mainland Pest Control provides specialist mammalian
+              pest-management services tailored to the location, target species
+              and operational requirements.
+            </p>
+            <p>
+              From ground-based control to helicopter-supported operations, we
+              assess each job and select appropriate methods for the
+              environment.
+            </p>
+            <p className="small muted">
+              Environmental photograph, not a Mainland operation. Kea are native
+              wildlife, not a target species.
+            </p>
+            <a href="#contact" className="button green">
+              Discuss specialist pest control <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </section>
+        <section
           className="section equipment-section"
           id="methods"
           aria-labelledby="methods-heading"
@@ -515,6 +560,39 @@ export default function Home() {
                 Our operations are planned around the target species, location,
                 environmental conditions, landowner requirements and applicable
                 regulations.
+              </p>
+            </div>
+          </div>
+          <div className="wildlife-feature biodiversity-feature">
+            <figure>
+              <img
+                src="/images/weka-native-bush.webp"
+                alt="Weka standing among sunlit moss-covered rocks and native bush"
+                width={1910}
+                height={805}
+                loading="lazy"
+              />
+              <figcaption>New Zealand native wildlife | Weka</figcaption>
+            </figure>
+            <div>
+              <h3>Protecting What Makes New Zealand Unique</h3>
+              <p>
+                New Zealand’s native wildlife and natural environments face
+                ongoing pressure from introduced mammalian pests.
+              </p>
+              <p>
+                Mainland Pest Control supports landowners and land managers
+                through targeted pest-management operations that consider
+                biodiversity, animal welfare and environmental protection.
+              </p>
+              <p>
+                From native bush and conservation areas to forestry, farmland
+                and public reserves, our approach is tailored to the environment
+                and the species being managed.
+              </p>
+              <p className="small muted">
+                Native wildlife photograph, not a Mainland operation or evidence
+                of a project outcome. Weka are not a target species.
               </p>
             </div>
           </div>

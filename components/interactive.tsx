@@ -706,12 +706,15 @@ export function FooterDetails() {
           equipment images are reused from the existing R&M website repository.
           Pig damage, pig track and deer damage photographs were supplied for
           this preview. The fern and coastal photographs were also supplied for
-          Mainland; the fern date stamp is cropped out. They are not linked to
-          the sample report. Client surveillance photographs have not been
-          added. Thermal imagery is a still from its existing pest-control
-          video, not a live feed or new operational record. No security
-          credentials, customer endorsements or performance statistics have been
-          transferred to Mainland.
+          Mainland; the fern date stamp is cropped out. Don Squires confirmed
+          that he took the supplied photographs and owns them. The weka and kea
+          photographs retain their full compositions and illustrate native
+          wildlife and environments, not Mainland operations or target species.
+          They are not linked to the sample report. Client surveillance
+          photographs have not been added. Thermal imagery is a still from its
+          existing pest-control video, not a live feed or new operational
+          record. No security credentials, customer endorsements or performance
+          statistics have been transferred to Mainland.
         </p>
         <p>
           Rabbit and possum photographs are illustrative Wikimedia Commons

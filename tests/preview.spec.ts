@@ -303,7 +303,7 @@ test("responsible management and preview information retain material limitations
       "_blank",
     );
   }
-  await expect(standards.locator("img")).toHaveCount(0);
+  await expect(standards.locator("img")).toHaveCount(1);
   await expect(standards).toContainText(
     "These are reference organisations only",
   );
@@ -375,5 +375,53 @@ test("supplied fern and coastal photographs load in the intended sections", asyn
   await expect(page.locator(".hero-image")).toHaveAttribute(
     "src",
     "/images/forest-road-pines.webp",
+  );
+});
+
+test("wildlife features retain full compositions and stack image-first on mobile", async ({
+  page,
+}) => {
+  for (const [selector, ratio] of [
+    [".wildlife-feature img[src*=kea]", 1430 / 763],
+    [".wildlife-feature img[src*=weka]", 1910 / 805],
+  ] as const) {
+    const image = page.locator(selector);
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+        ),
+      )
+      .toBeTruthy();
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const box = await image.boundingBox();
+      expect(box!.width / box!.height).toBeCloseTo(ratio, 1);
+    }
+  }
+  await expect(page.locator(".biodiversity-feature figcaption")).toHaveText(
+    "New Zealand native wildlife | Weka",
+  );
+  await expect(page.locator(".biodiversity-feature")).toContainText(
+    "Weka are not a target species",
+  );
+  await expect(page.locator("section.wildlife-feature")).toContainText(
+    "Kea are native wildlife, not a target species",
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const feature of await page.locator(".wildlife-feature").all()) {
+    const photo = await feature.locator("figure").boundingBox();
+    const copy = await feature.locator(":scope > div").boundingBox();
+    expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
+  await expect(page.locator("#about .about-photo img")).toHaveAttribute(
+    "src",
+    "/images/coastal-outlook.webp",
   );
 });
