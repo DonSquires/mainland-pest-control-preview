@@ -9,7 +9,10 @@ import {
   MapPinned,
   Fence,
   ScanLine,
-  CalendarDays,
+  Helicopter,
+  Dog,
+  Crosshair,
+  Leaf,
   FileText,
   Check,
   CheckCircle2,
@@ -18,7 +21,13 @@ import {
   Download,
   ChevronRight,
 } from "lucide-react";
-import { services, species, speciesImage, serviceOptions } from "@/lib/content";
+import {
+  services,
+  methods,
+  species,
+  speciesImage,
+  serviceOptions,
+} from "@/lib/content";
 const navigation = [
   ["Home", "#home"],
   ["Our Services", "#services"],
@@ -141,51 +150,94 @@ const icons = {
   map: MapPinned,
   fence: Fence,
   scan: ScanLine,
-  calendar: CalendarDays,
+  helicopter: Helicopter,
+  dog: Dog,
+  target: Crosshair,
+  leaf: Leaf,
   report: FileText,
 };
 export function ServiceCards() {
   return (
     <div className="service-grid">
-      {services.map((s, i) => {
-        const Icon = icons[s.icon as keyof typeof icons];
-        return (
-          <Modal
-            key={s.title}
-            title={s.title}
-            className="service-card"
-            trigger={
-              <>
-                <div className="card-top">
-                  <Icon strokeWidth={1.3} size={31} />
-                  <span>0{i + 1}</span>
-                </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <span className="card-bottom">
-                  Explore service <ArrowUpRight size={20} />
-                </span>
-              </>
-            }
-          >
-            <p className="dialog-lead">{s.short}</p>
-            <p>{s.detail}</p>
-            <ul className="check-list">
-              {s.items.map((t) => (
-                <li key={t}>
-                  <Check size={17} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a
-              className="text-link"
-              href="#contact"
-              onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+      {services.map((s, i) => (
+        <article key={s.title} className="service-card">
+          <img
+            className="service-photo"
+            src={s.image}
+            alt={s.imageAlt}
+            width={600}
+            height={360}
+            loading="lazy"
+          />
+          <div className="service-card-copy">
+            <p className="eyebrow">0{i + 1} / MAMMALIAN PEST CONTROL</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <Modal
+              title={s.title}
+              className="service-details text-link"
+              trigger={
+                <>
+                  Service details <ArrowUpRight size={16} />
+                </>
+              }
             >
-              Discuss this service <ArrowRight size={16} />
+              <p className="dialog-lead">{s.short}</p>
+              <p>{s.detail}</p>
+              <ul className="check-list">
+                {s.items.map((t) => (
+                  <li key={t}>
+                    <Check size={17} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="text-link"
+                href="#contact"
+                onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+              >
+                Enquire about {s.title} <ArrowRight size={16} />
+              </a>
+            </Modal>
+            <a className="button green service-enquiry" href="#contact">
+              Enquire now <ArrowUpRight size={16} />
             </a>
-          </Modal>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+export function MethodCards() {
+  return (
+    <div className="method-grid">
+      {methods.map((method) => {
+        const Icon = icons[method.icon as keyof typeof icons];
+        return (
+          <article className="method-card" key={method.title}>
+            {method.image ? (
+              <img
+                src={method.image}
+                alt={
+                  method.title === "Trapping"
+                    ? "Existing pig-trapping equipment photograph"
+                    : "Existing thermal imaging still, not a live feed"
+                }
+                width={600}
+                height={360}
+                loading="lazy"
+              />
+            ) : (
+              <div className="method-icon">
+                <Icon size={52} strokeWidth={1.2} />
+              </div>
+            )}
+            <div>
+              <h3>{method.title}</h3>
+              <p>{method.text}</p>
+            </div>
+          </article>
         );
       })}
     </div>
@@ -205,7 +257,7 @@ export function SpeciesGallery() {
                 <div className="species-photo">
                   <img
                     src={s.image ?? speciesImage(s.file)}
-                    alt={s.name}
+                    alt={"imageAlt" in s ? s.imageAlt : s.name}
                     width={480}
                     height={550}
                     loading="lazy"
@@ -296,10 +348,10 @@ export function ReportPreview() {
         <div className="report-mark">
           <FileText size={22} />
           <span>
-            MAINLAND <small>FIELD REPORT / EXAMPLE</small>
+            MAINLAND <small>SAMPLE REPORT</small>
           </span>
         </div>
-        <span className="demo-tag">DEMO DATA ONLY</span>
+        <span className="demo-tag">FICTIONAL DATA</span>
       </div>
       <div className="report-body">
         <p className="eyebrow">PEST MANAGEMENT SUMMARY</p>
@@ -616,8 +668,8 @@ export function FooterDetails() {
         <p>
           This standalone concept is for discussion with the owner. It is not an
           approved production website. Core capabilities have been confirmed by
-          owner Rob Crawford. Job-specific scope, pricing, operating areas and
-          final business details still need agreement.
+          owner Rob Crawford. Job-specific scope, pricing, access arrangements
+          and final business details still need agreement.
         </p>
         <p>
           The form runs only in your browser. No enquiry data is transmitted or
@@ -638,11 +690,13 @@ export function FooterDetails() {
       >
         <p>
           The Mainland logo, forestry, rural, native-bush, trapping and
-          field-camera images are reused from the existing R&M website
-          repository. Thermal imagery is a still from its existing pest-control
-          video, not a live feed or new operational record. No security
-          credentials, customer endorsements or performance statistics have been
-          transferred to Mainland.
+          equipment images are reused from the existing R&M website repository.
+          Pig damage, pig track and deer damage photographs were supplied for
+          this preview. They are not linked to the sample report. Client
+          surveillance photographs have not been added. Thermal imagery is a
+          still from its existing pest-control video, not a live feed or new
+          operational record. No security credentials, customer endorsements or
+          performance statistics have been transferred to Mainland.
         </p>
         <p>
           Rabbit and possum photographs are illustrative Wikimedia Commons

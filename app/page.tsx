@@ -11,6 +11,7 @@ import {
 import {
   Header,
   ServiceCards,
+  MethodCards,
   SpeciesGallery,
   HunterButton,
   ReportPreview,
@@ -18,7 +19,7 @@ import {
   FooterDetails,
   ContactLinks,
 } from "@/components/interactive";
-import { forestImage, ruralImage } from "@/lib/content";
+import { forestImage } from "@/lib/content";
 export default function Home() {
   return (
     <>
@@ -49,12 +50,11 @@ export default function Home() {
               </em>
             </p>
             <p className="hero-description">
-              Specialist mammalian pest management across forestry, farmland,
-              urban environments, parks and reserves.
+              Specialist Mammalian Pest Control Across New Zealand
             </p>
             <p className="hero-specialism">
-              The experience and equipment for targeted ground-based control,
-              helicopter-supported operations and specialist pest management.
+              Practical, targeted solutions for forestry, farms, urban
+              properties, parks and public reserves.
             </p>
             <div className="hero-actions">
               <a href="#contact" className="button copper">
@@ -98,50 +98,74 @@ export default function Home() {
             <div>
               <p className="eyebrow">01 / WHAT WE DO</p>
               <h2>
-                Different land.
+                Pest Control for
                 <br />
-                <em>The right approach.</em>
+                <em>Every Environment</em>
               </h2>
             </div>
             <div className="intro-copy">
               <p>
-                Mainland Pest Control provides specialist mammalian pest
-                management across forestry, farmland, urban environments, parks
-                and reserves.
+                From forestry plantations and working farms to urban properties,
+                parks and public reserves, Mainland Pest Control delivers
+                practical, targeted pest-management solutions.
               </p>
               <p>
-                From targeted trapping and ground-based control to
-                helicopter-supported operations, professional hunting dogs and
-                thermal-assisted night work, we have the experience and
-                equipment to tackle challenging pest-management requirements.
+                From remote forestry blocks to residential properties, we
+                provide targeted services suited to the location and the
+                problem.
               </p>
               <p className="small muted">
-                Our approach is tailored to the species, environment and
-                objectives of each operation.
+                Every property is different. We assess the environment, identify
+                the target species and select the most appropriate control
+                methods.
               </p>
             </div>
           </div>
           <p className="eyebrow">WHERE WE WORK</p>
           <ServiceCards />
-          <div className="compliance-note">
-            <p className="eyebrow">HOW WE OPERATE</p>
-            <p>
-              Helicopter-supported operations · Professional hunting dogs ·
-              Trapping · Ground-based shooting · Day and night operations ·
-              Thermal imaging · Poisoning programmes · Specialist targeted pest
-              management
-            </p>
-            <p>
-              Methods are selected for the species, site and objectives, with
-              permissions and safety requirements agreed for each operation.
-              Helicopter support and poisoning are distinct capabilities; aerial
-              poisoning is not advertised without separate confirmation.
-            </p>
-          </div>
           <p className="scope-note">
             <Check size={16} /> Specialist mammalian pest management, not
             general insect extermination.
           </p>
+        </section>
+        <section
+          className="section equipment-section"
+          id="methods"
+          aria-labelledby="methods-heading"
+        >
+          <div className="shell">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">HOW WE OPERATE</p>
+                <h2 id="methods-heading">
+                  The Right Tools
+                  <br />
+                  <em>for the Job</em>
+                </h2>
+              </div>
+              <div className="intro-copy">
+                <p>No two pest-control operations are the same.</p>
+                <p>
+                  With experience in ground and helicopter-supported operations,
+                  professional hunting dogs, trapping, shooting, thermal imaging
+                  and pest-control programmes, we have the tools and knowledge
+                  to approach challenging jobs.
+                </p>
+                <p>
+                  Mainland combines practical field experience with specialist
+                  equipment and control methods suited to the species, terrain
+                  and operational requirements.
+                </p>
+              </div>
+            </div>
+            <MethodCards />
+            <p className="scope-note">
+              Each operation is assessed individually; these methods are not
+              automatically used together. Helicopter support and poisoning are
+              distinct capabilities. Aerial poisoning is not advertised without
+              separate confirmation.
+            </p>
+          </div>
         </section>
         <section className="thermal-section" id="thermal">
           <div className="shell thermal-layout">
@@ -197,45 +221,52 @@ export default function Home() {
         >
           <div className="section-intro">
             <div>
-              <p className="eyebrow">EXISTING CAPABILITY / IN THE FIELD</p>
+              <p className="eyebrow">IN THE FIELD</p>
               <h2 id="field-heading">
-                Real terrain.
+                Recognise the signs.
                 <br />
-                <em>Practical equipment.</em>
+                <em>Understand the impact.</em>
               </h2>
             </div>
             <p className="intro-copy">
-              Existing business photography supports the story: managed
-              forestry, rural land and trap-based control. No demonstration
-              report is linked to these images.
+              Field photographs supplied for Mainland show the kind of ground
+              disturbance, animal tracks and tree damage that can inform a site
+              assessment. These are not before-and-after results or
+              sample-report evidence.
             </p>
           </div>
           <div className="field-gallery">
-            <figure>
-              <img
-                src="/images/pig-trap-hillside.webp"
-                alt="Pig trapping equipment on a cleared hillside from existing pest-control photography"
-                width={800}
-                height={500}
-                loading="lazy"
-              />
-              <figcaption>
-                Trap-based control <span>Existing pest-control material</span>
-              </figcaption>
-            </figure>
-            <figure>
-              <img
-                src={ruralImage}
-                alt="New Zealand pasture and scrub from existing business photography"
-                width={800}
-                height={500}
-                loading="lazy"
-              />
-              <figcaption>
-                Working with the landscape{" "}
-                <span>Existing rural photography</span>
-              </figcaption>
-            </figure>
+            {[
+              [
+                "pig-damage",
+                "Ground disturbance",
+                "Ground disturbance attributed to pigs in the supplied field photograph",
+              ],
+              [
+                "pig-tunnel",
+                "Tracks through vegetation",
+                "Animal track through dense vegetation in the supplied field photograph",
+              ],
+              [
+                "deer-damage",
+                "Damage to young trees",
+                "Damage to a young plantation tree attributed to deer in the supplied field photograph",
+              ],
+            ].map(([file, title, alt]) => (
+              <figure key={file}>
+                <img
+                  src={`/images/${file}.webp`}
+                  alt={alt}
+                  width={564}
+                  height={423}
+                  loading="lazy"
+                />
+                <figcaption>
+                  {title}
+                  <span>Supplied Mainland field photograph</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
         <section id="species" className="section shell">
@@ -307,59 +338,86 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="section shell" aria-labelledby="planning-heading">
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow">OUR APPROACH</p>
+              <h2 id="planning-heading">
+                Planned Operations.
+                <br />
+                <em>Documented Work.</em>
+              </h2>
+            </div>
+            <p className="intro-copy">
+              Practical planning with landowners and land managers, from the
+              first assessment through to follow-up.
+            </p>
+          </div>
+          <ol className="operation-steps">
+            {[
+              [
+                "Assess",
+                "Understand the property, pest species, access and operational requirements.",
+              ],
+              [
+                "Plan",
+                "Agree the appropriate control methods, operating conditions and safety arrangements.",
+              ],
+              ["Operate", "Carry out targeted pest-management activities."],
+              ["Record", "Document the work undertaken and relevant results."],
+              [
+                "Review",
+                "Identify whether further monitoring or control is required.",
+              ],
+            ].map(([title, body], i) => (
+              <li key={title}>
+                <span className="eyebrow">0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
         <section id="programmes" className="section shell reporting-layout">
           <div className="reporting-copy">
             <p className="eyebrow">04 / PROGRAMMES & REPORTING</p>
             <h2>
-              See the work.
+              Know What’s Been Done
               <br />
-              <em>Plan what’s next.</em>
+              <em>on Your Property</em>
             </h2>
             <p>
-              Pest-management programmes bring assessment, scheduled operations,
-              monitoring and follow-up into one practical plan. Operational
-              reporting records the work and informs next steps; this preview
-              uses fictional demonstration records only. Proposed compliance
-              support and RAMS/FCM integrations are separate from operational
-              reporting and are not connected here.
+              Pest management doesn’t finish when the fieldwork is completed.
             </p>
-            <ol className="programme-steps">
-              {[
-                [
-                  "Understand the property",
-                  "Assess pest activity, access and the landowner’s objectives.",
-                ],
-                [
-                  "Agree a workable plan",
-                  "Set the scope, operating windows and scheduled control.",
-                ],
-                [
-                  "Record and review",
-                  "Document operations, review monitoring and recommend next steps.",
-                ],
-              ].map(([title, body], i) => (
-                <li key={title}>
-                  <span>0{i + 1}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="compliance-note">
-              <p className="eyebrow">PROPOSED / COMPLIANCE SUPPORT</p>
+            <p>
+              Mainland can provide operational records to help landowners
+              understand what work has been undertaken, which species were
+              targeted and whether further action may be required.
+            </p>
+            <p>
+              Where appropriate, this information can support ongoing
+              pest-management programmes, land-management reviews and evidence
+              requirements.
+            </p>
+            <p className="small muted">
+              Sample Report · fictional demonstration records only. Professional
+              control records and unverified hunter-submitted returns are kept
+              separate.
+            </p>
+            <details className="compliance-note">
+              <summary>About sample records and proposed services</summary>
               <p>
-                Dates, locations, target species, control results, photos and
-                monitoring could help support land-management evidence and
-                periodic reporting.
+                Operational reporting records the work. Compliance-support
+                services remain proposed. Records do not guarantee regulatory
+                compliance; kill counts alone do not establish compliance.
               </p>
-              <strong>
-                Records do not guarantee regulatory compliance. Kill counts
-                alone do not establish compliance.
-              </strong>
-              <p>Confirm requirements with the relevant council or adviser.</p>
-            </div>
+              <p>
+                Confirm evidence requirements with the relevant council or
+                adviser. Proposed RAMS/FCM integrations are not connected to
+                this preview. No actual evidence is attached to the sample
+                report.
+              </p>
+            </details>
           </div>
           <ReportPreview />
         </section>
@@ -385,24 +443,33 @@ export default function Home() {
               />
               <p className="eyebrow">05 / ABOUT MAINLAND</p>
               <h2>
-                Practical people.
+                Built Around Experience.
                 <br />
-                <em>Purposeful work.</em>
+                <em>Driven by the Outdoors.</em>
               </h2>
               <p className="lead">
-                Mainland Pest Control is a specialist New Zealand mammalian
-                pest-control company with a practical fieldwork focus.
+                Mainland Pest Control was established from a genuine passion for
+                hunting, the outdoors and practical pest management.
               </p>
               <p>
-                The approach is straightforward: understand the property, plan
-                responsibly and carry out professional work that helps protect
-                managed environments.
+                Led by Rob Crawford, Mainland brings field experience,
+                specialist equipment and a hands-on approach to managing
+                mammalian pests across a range of environments.
               </p>
               <p>
-                Mainland Pest Control Limited is a separate legal company
-                working alongside R&M Security & Investigations. Each business
-                has its own role, with a shared interest in protecting people,
-                property and land.
+                Whether working in forestry, on farmland, around public
+                recreation areas or in challenging terrain, our focus is on
+                understanding the job and getting the work done properly.
+              </p>
+              <p>
+                We work with landowners and land managers to develop practical
+                solutions suited to their property, the target species and the
+                outcomes they’re looking to achieve.
+              </p>
+              <p>
+                Mainland Pest Control Limited also works alongside R&M Security
+                & Investigations, allowing the businesses to draw on
+                complementary operational experience and supporting systems.
               </p>
               <a
                 href="https://rmsecurity.co.nz"
@@ -414,12 +481,55 @@ export default function Home() {
               </a>
               <p className="small muted about-caveat">
                 Capabilities confirmed by owner Rob Crawford. Company
-                relationship supplied for this concept; service areas and legal
-                registration details still require confirmation. Each job’s
-                scope is agreed after site assessment. No client endorsements or
-                accreditations are implied.
+                relationship and nationwide coverage supplied for this preview.
+                Each job’s scope is agreed after site assessment. No client
+                endorsements or accreditations are implied.
               </p>
             </div>
+          </div>
+        </section>
+        <section
+          className="section shell safety-section"
+          aria-labelledby="safety-heading"
+        >
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow">HEALTH & SAFETY</p>
+              <h2 id="safety-heading">
+                Safety Is Part
+                <br />
+                <em>of Every Operation</em>
+              </h2>
+            </div>
+            <div className="intro-copy">
+              <p>
+                Pest-control work can involve challenging terrain, specialist
+                equipment, firearms and environments shared with workers,
+                landowners and members of the public.
+              </p>
+              <p>
+                Mainland approaches each operation with consideration for the
+                people, property and environment involved.
+              </p>
+            </div>
+          </div>
+          <div className="safety-copy">
+            <p>
+              Mainland’s health and safety documentation addresses operational
+              planning, hazard identification, contractor management, emergency
+              preparedness and safe working practices.
+            </p>
+            <p>
+              We work with landowners and site managers to establish appropriate
+              operating conditions, access arrangements and safety requirements
+              before work begins.
+            </p>
+            <p className="small muted">
+              Preview review note: the supplied manual is marked draft, and
+              policy/SOP approval details are incomplete. Current approval
+              status must be confirmed by Rob before public launch. No
+              certification or independent audit is claimed.
+            </p>
           </div>
         </section>
         <section id="contact" className="section shell contact-layout">
@@ -481,9 +591,9 @@ export default function Home() {
               <span className="brand-sub">PEST CONTROL</span>
             </a>
             <p>
-              Protecting the land.
+              Forests to Farmland.
               <br />
-              Managing the impact.
+              Practical Pest Management.
             </p>
             <a href="#home" className="text-link light-link">
               Back to top ↑
@@ -504,6 +614,11 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <p className="legal-identity">
+            Mainland Pest Control Limited
+            <br />
+            Company No. 9400662 · NZBN 9429053402479
+          </p>
           <FooterDetails />
           <p className="footer-concept">
             OWNER DISCUSSION CONCEPT · Existing website:{" "}

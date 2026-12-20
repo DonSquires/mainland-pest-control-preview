@@ -24,3 +24,14 @@ The user relayed direct confirmation from Mainland’s owner, Rob Crawford: heli
 All copied images are metadata-stripped and optimized locally. Reused media: Mainland logo; forest road through pines; rural pasture; snow ranges above native bush; pig trap hillside; goats on a forestry road; pig and deer trail-camera frames; thermal night-video poster. These are existing business media, not new results, live data or demo-report evidence. No graphic hunting imagery or videos of shooting are included. Confirm continued reuse rights before a live launch.
 
 Rabbit and possum illustrative Wikimedia photographs retain on-site source/author/licence attribution. No production data, credentials or enquiry code has been copied. R&M repository is unchanged.
+
+
+## Customer-facing Preview refinement — 20 December 2026
+
+- User approved the supplied editorial recommendations and confirmed nationwide coverage. Founder story, leadership and legal footer numbers (company 9400662, NZBN 9429053402479) are user-supplied, not independently verified from an incorporation certificate in this session.
+- Five supplied Word documents were reviewed for high-level safety topics only. They support descriptions of planning, hazard identification, contractors, emergency preparedness and safe practices. The manual header is marked DRAFT; policy date/review fields and SOP approval fields are incomplete. The public Preview retains an approval-status caveat. No audit/certification or legal-compliance assurance is inferred. The ground-firearms SOP excludes aerial operations/helicopter deployment and is not evidence of approved aerial procedures.
+- Internal company documents and operational instructions are not published, committed or downloadable. No forestry client prescription was supplied in this session; no client names, contracts or results are used.
+- Supplied pig-damage, pig-track and deer-damage images are metadata-stripped WebP copies. Their descriptions are based on the supplied filenames and visible content, not independently validated damage attribution. They are not result evidence or linked to sample report data.
+- Service photography illustrates terrain, habitat or impact; it does not identify client sites. No new R&M surveillance photography is used. Prior pig/deer trail-camera display images are replaced with supplied damage images. No genuine helicopter, dog or team photographs were supplied, so those methods use icons rather than invented stock operational imagery.
+- Pig alarm video is not published in this update; it is held for a separate full content/privacy and operational-context review before public use.
+- Technical integration qualifications are consolidated under the sample-report disclosure; professional control records and unverified hunter returns remain separate. All sample data is fictional.

@@ -2057,3 +2057,162 @@ input[type="radio"] {
     white-space: nowrap;
   }
 }
+
+/* Content-led additions retain the existing forest, earth and copper palette. */
+.service-card {
+  padding: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.service-photo {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+}
+.service-card-copy {
+  padding: 26px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.service-card .eyebrow {
+  font-size: 9px;
+  margin-bottom: 14px;
+}
+.service-card h3 {
+  max-width: none;
+}
+.service-details {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: auto;
+  font: inherit;
+  font-size: 12px;
+}
+.service-enquiry {
+  margin-top: 20px;
+  font-size: 10px;
+}
+.equipment-section {
+  background: #edf0e7;
+}
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.method-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.method-card > img,
+.method-icon {
+  height: 160px;
+  width: 100%;
+  object-fit: cover;
+}
+.method-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dfe5d6;
+  color: #415a39;
+}
+.method-card > div:not(.method-icon) {
+  padding: 25px;
+}
+.method-card h3 {
+  font-size: 21px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.method-card p,
+.operation-steps p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.field-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.field-gallery img {
+  height: 240px;
+  object-fit: cover;
+}
+.operation-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+.operation-steps li {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.operation-steps h3 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+.safety-section {
+  border-top: 1px solid var(--line);
+}
+.safety-copy {
+  max-width: 800px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.compliance-note summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+.compliance-note[open] summary {
+  margin-bottom: 15px;
+}
+.legal-identity {
+  color: #c6d0bd;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+@media (max-width: 1000px) {
+  .method-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .operation-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .method-grid,
+  .field-gallery,
+  .operation-steps {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    padding: 0;
+  }
+  .service-card-copy {
+    padding: 24px;
+  }
+  .service-photo {
+    height: 200px;
+  }
+  .method-card > img,
+  .method-icon {
+    height: 150px;
+  }
+  .field-gallery img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .operation-steps {
+    gap: 16px;
+  }
+}
