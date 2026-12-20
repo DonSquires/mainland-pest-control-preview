@@ -353,3 +353,27 @@ test("responsible management and preview information retain material limitations
     ).toBeTruthy();
   }
 });
+
+test("supplied fern and coastal photographs load in the intended sections", async ({
+  page,
+}) => {
+  for (const [selector, src] of [
+    ["#about .about-photo img", "/images/coastal-outlook.webp"],
+    ["#services .service-card:nth-of-type(3) img", "/images/native-ferns.webp"],
+  ]) {
+    const image = page.locator(selector);
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveAttribute("src", src);
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+        ),
+      )
+      .toBeTruthy();
+  }
+  await expect(page.locator(".hero-image")).toHaveAttribute(
+    "src",
+    "/images/forest-road-pines.webp",
+  );
+});

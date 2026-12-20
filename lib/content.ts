@@ -33,8 +33,8 @@ export const services = [
   },
   {
     title: "Council Parks & Reserves",
-    image: "/images/snow-ranges.webp",
-    imageAlt: "Native bush and mountain landscape, not a council client site",
+    image: "/images/native-ferns.webp",
+    imageAlt: "Sunlight through native fern fronds and unfurling fern stems",
     short: "Public spaces. Carefully managed.",
     icon: "map",
     text: "Planned pest management for public land, recreational spaces and site-specific wildlife-related risks.",

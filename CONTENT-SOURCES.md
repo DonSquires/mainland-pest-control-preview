@@ -48,3 +48,8 @@ Editorial references (no affiliation/endorsement implied):
 - Bionet humane/effective vertebrate pest-control review: https://www.bionet.nz/assets/Uploads/Publications/P1-Humane-Trapping.pdf
 
 Reporting explicitly distinguishes recorded counts from population reduction and regulatory compliance. Detailed development/integration/provenance notes are consolidated under Preview Information, with fictional report, non-live booking/enquiry and draft safety-document limitations retained beside the relevant content.
+
+
+## Supplied fern and coastal images — 20 December 2026
+
+At user request, the supplied coastal photograph replaces the About image; the fern photograph supports the Council Parks & Reserves card. Neither is presented as a client site or operational evidence. The fern image is cropped across its full width above the embedded date stamp. Both are resized, metadata-stripped WebP derivatives; originals are not published. The forestry hero, all other photography, copy and layout are unchanged.

@@ -431,10 +431,10 @@ export default function Home() {
           <div className="shell about-layout">
             <div className="about-photo">
               <img
-                src="/images/snow-ranges.webp"
-                alt="New Zealand snow ranges above native bush from existing business photography"
-                width={900}
-                height={1000}
+                src="/images/coastal-outlook.webp"
+                alt="Sunlit coastal water with distant hills, ships and a tree-lined foreground"
+                width={1800}
+                height={761}
                 loading="lazy"
               />
               <span className="photo-stamp">THE LAND COMES FIRST.</span>

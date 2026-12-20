@@ -705,11 +705,13 @@ export function FooterDetails() {
           The Mainland logo, forestry, rural, native-bush, trapping and
           equipment images are reused from the existing R&M website repository.
           Pig damage, pig track and deer damage photographs were supplied for
-          this preview. They are not linked to the sample report. Client
-          surveillance photographs have not been added. Thermal imagery is a
-          still from its existing pest-control video, not a live feed or new
-          operational record. No security credentials, customer endorsements or
-          performance statistics have been transferred to Mainland.
+          this preview. The fern and coastal photographs were also supplied for
+          Mainland; the fern date stamp is cropped out. They are not linked to
+          the sample report. Client surveillance photographs have not been
+          added. Thermal imagery is a still from its existing pest-control
+          video, not a live feed or new operational record. No security
+          credentials, customer endorsements or performance statistics have been
+          transferred to Mainland.
         </p>
         <p>
           Rabbit and possum photographs are illustrative Wikimedia Commons
