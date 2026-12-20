@@ -132,14 +132,14 @@ export function Modal({
         >
           <X />
         </button>
-        <p className="eyebrow">MAINLAND / CONCEPT PREVIEW</p>
+        <p className="eyebrow">MAINLAND PEST CONTROL</p>
         <h2>{title}</h2>
         {children}
         <button
           className="button green mt-6"
           onClick={() => dialog.current?.close()}
         >
-          Back to the preview <ArrowRight size={16} />
+          Back to page <ArrowRight size={16} />
         </button>
       </dialog>
     </>
@@ -334,7 +334,7 @@ export function ReportPreview() {
   const professional = view === "professional";
   const download = () => {
     const text =
-      "DEMONSTRATION ONLY — NOT A REAL OPERATIONAL RECORD\nProperty: Sample Ridge Forest (fictional)\nPeriod: 1–30 November 2026\nOperations completed: 3 (fictional)\nProfessional control results (simulated, NOT verified): possums 12, wild goats 4\nHunter-reported kill returns (unverified, simulated): deer 2, wild pigs 1\nThese categories are separate and must not be totalled as verified results.\nSupporting evidence: demo placeholders only; no actual evidence attached.\nMonitoring: follow-up vegetation observations proposed; no survey data.\nRecommendations: review browsing pressure and agree next visit.\nRecords and counts alone do not establish regulatory compliance.\n";
+      "DEMONSTRATION ONLY — NOT A REAL OPERATIONAL RECORD\nProperty: Sample Ridge Forest (fictional)\nPeriod: 1–30 November 2026\nOperations completed: 3 (fictional)\nProfessional control results (simulated, NOT verified): possums 12, wild goats 4\nHunter-reported kill returns (unverified, simulated): deer 2, wild pigs 1\nThese categories are separate and must not be totalled as verified results.\nSupporting evidence: demo placeholders only; no actual evidence attached.\nMonitoring: follow-up vegetation observations proposed; no survey data.\nRecommendations: review browsing pressure and agree next visit.\nKill counts alone do not establish population reduction or regulatory compliance.\n";
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
     const a = document.createElement("a");
     a.href = url;
@@ -661,26 +661,39 @@ export function FooterDetails() {
   return (
     <div className="footer-details">
       <Modal
-        title="About this concept"
+        title="Preview Information"
         className="footer-link"
-        trigger="Preview & privacy"
+        trigger="Preview details & privacy"
       >
         <p>
-          This standalone concept is for discussion with the owner. It is not an
-          approved production website. Core capabilities have been confirmed by
-          owner Rob Crawford. Job-specific scope, pricing, access arrangements
-          and final business details still need agreement.
+          This review preview is not an approved production website. Core
+          capabilities have been confirmed by owner Rob Crawford; nationwide
+          coverage, the founder story and company details were supplied for this
+          preview. Company/NZBN numbers have not been independently checked
+          against an incorporation certificate here. Job-specific scope, pricing
+          and access arrangements still need agreement.
         </p>
         <p>
           The form runs only in your browser. No enquiry data is transmitted or
-          persisted. There are no live RAMS, FCM, payment, analytics or
-          production enquiry integrations. Hosting providers may retain ordinary
-          access logs, and third-party image providers receive image requests.
+          persisted. Proposed RAMS/FCM integrations are not connected. There are
+          no live booking, payment, analytics or production enquiry
+          integrations. Sample reporting contains fictional demonstration data,
+          not actual operational results or evidence. Professional records and
+          unverified hunter-submitted kill returns remain separate. Hosting
+          providers may retain ordinary access logs, and third-party image
+          providers receive image requests.
         </p>
         <p>
           mainlandpestcontrol.co.nz is a proposed, unconfirmed domain only. It
           is not connected to this preview. The Mainland logo is reused from the
           existing R&M website, not a replacement logo.
+        </p>
+        <p>
+          The supplied safety manual is draft and policy/SOP approval details
+          are incomplete; Rob must confirm current approval status before public
+          launch. Reference organisations do not imply membership,
+          accreditation, endorsement or certification. No memberships have been
+          confirmed or added.
         </p>
       </Modal>
       <Modal

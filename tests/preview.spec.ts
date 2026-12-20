@@ -227,8 +227,8 @@ test("clear services, individual methods and documented scope boundaries", async
   await expect(page.locator("#programmes details")).toContainText(
     "Compliance-support services remain proposed",
   );
-  await expect(page.locator("#programmes details")).toContainText(
-    "Proposed RAMS/FCM integrations are not connected",
+  await expect(page.locator("#programmes")).toContainText(
+    "Kill counts alone do not establish population reduction or regulatory compliance",
   );
   await expect(page.locator(".report-preview")).toContainText("SAMPLE REPORT");
   await expect(page.locator(".safety-section")).toContainText("marked draft");
@@ -239,9 +239,14 @@ test("clear services, individual methods and documented scope boundaries", async
   await expect(page.locator(".legal-identity")).toContainText("9400662");
   await expect(page.locator(".legal-identity")).toContainText("9429053402479");
   await expect(page.locator("footer")).not.toContainText("Protecting the land");
-  await expect(page.locator('a[href$=".docx"], a[href$=".pdf"]')).toHaveCount(
-    0,
-  );
+  // Public guidance PDFs are intentional; internal company documents must not be linked.
+  expect(
+    await page
+      .locator('a[href$=".docx"], a[href$=".pdf"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+  ).toEqual([
+    "https://www.bionet.nz/assets/Uploads/Publications/P1-Humane-Trapping.pdf",
+  ]);
   for (const width of [360, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
@@ -260,5 +265,91 @@ test("clear services, individual methods and documented scope boundaries", async
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(width);
     }
+  }
+});
+
+test("responsible management and preview information retain material limitations", async ({
+  page,
+}) => {
+  const standards = page.locator(".safety-section");
+  await expect(
+    standards.getByRole("heading", {
+      name: "RESPONSIBLE PEST MANAGEMENT",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(standards).toContainText(
+    "Practical Experience. Professional Standards.",
+  );
+  for (const consideration of [
+    "Animal welfare and humane control methods",
+    "Public and worker safety",
+    "Protection of non-target animals",
+    "Environmental impacts",
+    "Landowner permissions and access restrictions",
+    "Appropriate equipment and competent operators",
+    "Documented activities and operational outcomes",
+  ])
+    await expect(standards).toContainText(consideration);
+  await standards.getByText("Reference guidance", { exact: true }).click();
+  for (const domain of [
+    "mpi.govt.nz",
+    "doc.govt.nz",
+    "worksafe.govt.nz",
+    "bionet.nz",
+  ]) {
+    await expect(standards.locator(`a[href*="${domain}"]`)).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+  }
+  await expect(standards.locator("img")).toHaveCount(0);
+  await expect(standards).toContainText(
+    "These are reference organisations only",
+  );
+  for (const detail of [
+    "work undertaken",
+    "operational dates",
+    "target species",
+    "recorded control results",
+    "relevant supporting evidence",
+    "recommended follow-up",
+  ]) {
+    await expect(page.locator("#programmes")).toContainText(detail);
+  }
+  await expect(page.locator("#about")).toContainText(
+    "genuine passion for hunting",
+  );
+  await expect(page.locator("#about")).toContainText("Led by Rob Crawford");
+  await expect(page.locator("#contact")).toContainText(
+    "not a live enquiry service",
+  );
+  const info = page.locator("#preview-information");
+  await expect(
+    info.getByRole("heading", { name: "Preview Information" }),
+  ).toBeVisible();
+  await info.getByRole("button", { name: "Preview details & privacy" }).click();
+  const dialog = page.getByRole("dialog", {
+    name: "Preview Information",
+    exact: true,
+  });
+  await expect(dialog).toContainText(
+    "Proposed RAMS/FCM integrations are not connected",
+  );
+  await expect(dialog).toContainText(
+    "No enquiry data is transmitted or persisted",
+  );
+  await expect(dialog).toContainText(
+    "No memberships have been confirmed or added",
+  );
+  await expect(dialog).toContainText("approval details are incomplete");
+  await page.keyboard.press("Escape");
+  for (const width of [360, 390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
   }
 });

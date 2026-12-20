@@ -35,3 +35,16 @@ Rabbit and possum illustrative Wikimedia photographs retain on-site source/autho
 - Service photography illustrates terrain, habitat or impact; it does not identify client sites. No new R&M surveillance photography is used. Prior pig/deer trail-camera display images are replaced with supplied damage images. No genuine helicopter, dog or team photographs were supplied, so those methods use icons rather than invented stock operational imagery.
 - Pig alarm video is not published in this update; it is held for a separate full content/privacy and operational-context review before public use.
 - Technical integration qualifications are consolidated under the sample-report disclosure; professional control records and unverified hunter returns remain separate. All sample data is fictional.
+
+
+## Professional standards refinement — 20 December 2026
+
+Targeted update from current preview head 17f3438, preserving design, imagery, service/method data, About story, managed hunting/RAMS, legal details and demo enquiry behavior. Standards copy describes considerations, not certification or independently verified practice. No membership badges/claims added.
+
+Editorial references (no affiliation/endorsement implied):
+- MPI restrictions and welfare concerns for traps/devices: https://www.mpi.govt.nz/animals/animal-welfare/animal-welfare-and-pest-management/traps-and-devices-used-to-manage-pests/restricted-traps-and-devices
+- DOC animal pest operations/permissions: https://www.doc.govt.nz/get-involved/apply-for-permits/business-or-activity/animal-pest-control-operations/
+- WorkSafe hazardous-substance risk management: https://www.worksafe.govt.nz/dmsdocument/2626-hazardous-substance-risk-management-quick-guide/
+- Bionet humane/effective vertebrate pest-control review: https://www.bionet.nz/assets/Uploads/Publications/P1-Humane-Trapping.pdf
+
+Reporting explicitly distinguishes recorded counts from population reduction and regulatory compliance. Detailed development/integration/provenance notes are consolidated under Preview Information, with fictional report, non-live booking/enquiry and draft safety-document limitations retained beside the relevant content.

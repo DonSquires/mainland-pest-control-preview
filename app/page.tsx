@@ -395,14 +395,21 @@ export default function Home() {
               targeted and whether further action may be required.
             </p>
             <p>
-              Where appropriate, this information can support ongoing
-              pest-management programmes, land-management reviews and evidence
-              requirements.
+              Mainland can document work undertaken, operational dates, target
+              species, recorded control results, relevant supporting evidence
+              and recommended follow-up. Where appropriate, these records can
+              support ongoing pest-management programmes and land-management
+              reviews.
             </p>
             <p className="small muted">
               Sample Report · fictional demonstration records only. Professional
               control records and unverified hunter-submitted returns are kept
               separate.
+            </p>
+            <p className="small muted">
+              Kill counts alone do not establish population reduction or
+              regulatory compliance. Outcomes need to be assessed against the
+              property’s objectives and relevant monitoring information.
             </p>
             <details className="compliance-note">
               <summary>About sample records and proposed services</summary>
@@ -413,9 +420,8 @@ export default function Home() {
               </p>
               <p>
                 Confirm evidence requirements with the relevant council or
-                adviser. Proposed RAMS/FCM integrations are not connected to
-                this preview. No actual evidence is attached to the sample
-                report.
+                adviser. No actual evidence is attached to the sample report.
+                See Preview Information below for demonstration limitations.
               </p>
             </details>
           </div>
@@ -480,10 +486,9 @@ export default function Home() {
                 Meet R&M Security & Investigations <ArrowUpRight size={17} />
               </a>
               <p className="small muted about-caveat">
-                Capabilities confirmed by owner Rob Crawford. Company
-                relationship and nationwide coverage supplied for this preview.
-                Each job’s scope is agreed after site assessment. No client
-                endorsements or accreditations are implied.
+                Each job’s scope is agreed after site assessment, with methods
+                suited to the property, target species and landowner’s
+                objectives.
               </p>
             </div>
           </div>
@@ -494,42 +499,95 @@ export default function Home() {
         >
           <div className="section-intro">
             <div>
-              <p className="eyebrow">HEALTH & SAFETY</p>
-              <h2 id="safety-heading">
-                Safety Is Part
-                <br />
-                <em>of Every Operation</em>
-              </h2>
+              <p className="eyebrow">PROFESSIONAL STANDARDS</p>
+              <h2 id="safety-heading">RESPONSIBLE PEST MANAGEMENT</h2>
+              <p className="lead">
+                Practical Experience. Professional Standards.
+              </p>
             </div>
             <div className="intro-copy">
               <p>
-                Pest-control work can involve challenging terrain, specialist
-                equipment, firearms and environments shared with workers,
-                landowners and members of the public.
+                Mainland Pest Control combines practical field experience with
+                structured operational planning and responsible pest-management
+                practices.
               </p>
               <p>
-                Mainland approaches each operation with consideration for the
-                people, property and environment involved.
+                Our operations are planned around the target species, location,
+                environmental conditions, landowner requirements and applicable
+                regulations.
               </p>
             </div>
           </div>
           <div className="safety-copy">
+            <p>Our approach considers:</p>
+            <ul className="check-list">
+              {[
+                "Animal welfare and humane control methods",
+                "Public and worker safety",
+                "Protection of non-target animals",
+                "Environmental impacts",
+                "Landowner permissions and access restrictions",
+                "Appropriate equipment and competent operators",
+                "Documented activities and operational outcomes",
+              ].map((item) => (
+                <li key={item}>
+                  <Check size={17} />
+                  {item}
+                </li>
+              ))}
+            </ul>
             <p>
-              Mainland’s health and safety documentation addresses operational
-              planning, hazard identification, contractor management, emergency
-              preparedness and safe working practices.
-            </p>
-            <p>
-              We work with landowners and site managers to establish appropriate
-              operating conditions, access arrangements and safety requirements
-              before work begins.
+              Effective pest management requires understanding the environment,
+              selecting suitable methods and maintaining accountability for the
+              work undertaken.
             </p>
             <p className="small muted">
-              Preview review note: the supplied manual is marked draft, and
-              policy/SOP approval details are incomplete. Current approval
-              status must be confirmed by Rob before public launch. No
-              certification or independent audit is claimed.
+              The supplied safety manual is marked draft, and policy/SOP
+              approval details are incomplete. Rob must confirm current approval
+              status before public launch. No certification or independent audit
+              is claimed.
             </p>
+            <details className="compliance-note">
+              <summary>Reference guidance</summary>
+              <p className="small muted">
+                Reference guidance covers animal welfare and humane control,
+                non-target protection, permissions, environmental effects and
+                risk management:{" "}
+                <a
+                  href="https://www.mpi.govt.nz/animals/animal-welfare/animal-welfare-and-pest-management/traps-and-devices-used-to-manage-pests/restricted-traps-and-devices"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ministry for Primary Industries (MPI)
+                </a>
+                ,{" "}
+                <a
+                  href="https://www.doc.govt.nz/get-involved/apply-for-permits/business-or-activity/animal-pest-control-operations/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Department of Conservation (DOC)
+                </a>
+                ,{" "}
+                <a
+                  href="https://www.worksafe.govt.nz/dmsdocument/2626-hazardous-substance-risk-management-quick-guide/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WorkSafe New Zealand
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://www.bionet.nz/assets/Uploads/Publications/P1-Humane-Trapping.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Bionet vertebrate pest-control guidance
+                </a>
+                . These are reference organisations only, not claims of
+                membership, accreditation, endorsement or DOC/MPI certification.
+              </p>
+            </details>
           </div>
         </section>
         <section id="contact" className="section shell contact-layout">
@@ -619,15 +677,22 @@ export default function Home() {
             <br />
             Company No. 9400662 · NZBN 9429053402479
           </p>
-          <FooterDetails />
-          <p className="footer-concept">
-            OWNER DISCUSSION CONCEPT · Existing website:{" "}
-            <a href="https://mpcnz.com" target="_blank" rel="noreferrer">
-              mpcnz.com
-            </a>{" "}
-            · mainlandpestcontrol.co.nz is a proposed, unconfirmed domain—not
-            connected to this preview.
-          </p>
+          <section
+            id="preview-information"
+            aria-labelledby="preview-information-heading"
+          >
+            <h3 id="preview-information-heading" className="eyebrow">
+              Preview Information
+            </h3>
+            <FooterDetails />
+            <p className="footer-concept">
+              Review preview · Demonstration functions are not live services.
+              Existing website:{" "}
+              <a href="https://mpcnz.com" target="_blank" rel="noreferrer">
+                mpcnz.com
+              </a>
+            </p>
+          </section>
         </div>
       </footer>
     </>
