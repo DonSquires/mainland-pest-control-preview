@@ -58,3 +58,8 @@ At user request, the supplied coastal photograph replaces the About image; the f
 ## Owner-owned wildlife photography — 20 December 2026
 
 The user explicitly confirmed they took and own all photographs they are adding here, and authorised use of the supplied weka and kea images. Metadata-stripped WebP copies retain original dimensions and full compositions: weka 1910×805, kea 1430×763. Weka accompanies biodiversity content in Responsible Pest Management; kea accompanies specialist-environment copy. Captions and nearby text identify native wildlife, not target species, Mainland operations or outcome evidence. No client, protected-land contract or actual operating location is inferred. Forestry hero, coastal About image, fern card, operational imagery and existing functionality remain unchanged.
+
+
+## Helicopter photographs — 20 December 2026
+
+User confirmed photographer ownership and relevant operator publication permission, and requested removal of identifying markings. Only edited, metadata-stripped WebP copies are published. Registration/branding regions on the foreground and background aircraft are strongly pixelated/smoothed. Flight fuselage/tail region is obscured. Ground image viewer controls are cropped and brightness gently lifted. Originals and review files are excluded. Obscuring markings is not full anonymisation: aircraft type, livery and setting can remain recognisable. Images illustrate helicopter support, without asserting Mainland ownership, a particular pest-control job, the suspended load’s purpose or aerial poisoning. Existing wildlife, hero and coastal About features remain unchanged.

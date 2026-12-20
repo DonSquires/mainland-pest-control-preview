@@ -261,9 +261,11 @@ test("clear services, individual methods and documented scope boundaries", async
       ".operation-steps",
       ".field-gallery",
     ]) {
-      const box = await page.locator(selector).boundingBox();
-      expect(box!.x).toBeGreaterThanOrEqual(0);
-      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      for (const element of await page.locator(selector).all()) {
+        const box = await element.boundingBox();
+        expect(box!.x).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+      }
     }
   }
 });
@@ -406,9 +408,11 @@ test("wildlife features retain full compositions and stack image-first on mobile
   await expect(page.locator(".biodiversity-feature")).toContainText(
     "Weka are not a target species",
   );
-  await expect(page.locator("section.wildlife-feature")).toContainText(
-    "Kea are native wildlife, not a target species",
-  );
+  await expect(
+    page.locator(
+      'section.wildlife-feature[aria-labelledby="specialist-environments-heading"]',
+    ),
+  ).toContainText("Kea are native wildlife, not a target species");
   await page.setViewportSize({ width: 390, height: 844 });
   for (const feature of await page.locator(".wildlife-feature").all()) {
     const photo = await feature.locator("figure").boundingBox();
@@ -424,4 +428,39 @@ test("wildlife features retain full compositions and stack image-first on mobile
     "src",
     "/images/coastal-outlook.webp",
   );
+});
+
+test("edited helicopter imagery loads without changing service boundaries", async ({
+  page,
+}) => {
+  const feature = page.locator(".helicopter-feature");
+  await expect(feature).toContainText("HELICOPTER-SUPPORTED OPERATIONS");
+  await expect(feature).toContainText("aerial poisoning is not advertised");
+  await expect(feature).toContainText("not aircraft ownership");
+  for (const selector of [
+    ".helicopter-feature img",
+    ".helicopter-gallery img",
+  ]) {
+    const img = page.locator(selector);
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        img.evaluate(
+          (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+        ),
+      )
+      .toBeTruthy();
+    await expect(img).toHaveAttribute("src", /\.webp$/);
+  }
+  await expect(
+    page.getByRole("link", { name: "Discuss helicopter support" }),
+  ).toHaveAttribute("href", "#contact");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
 });

@@ -2266,3 +2266,16 @@ input[type="radio"] {
     gap: 26px;
   }
 }
+
+.helicopter-gallery {
+  margin-top: 35px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 800px;
+}
+.helicopter-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}

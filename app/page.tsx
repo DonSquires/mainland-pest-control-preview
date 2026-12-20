@@ -212,6 +212,67 @@ export default function Home() {
             </p>
           </div>
         </section>
+        <section className="section shell" aria-labelledby="helicopter-heading">
+          <div className="wildlife-feature helicopter-feature">
+            <figure>
+              <img
+                src="/images/helicopter-supported-flight.webp"
+                alt="Helicopter in flight above rugged terrain with a suspended load; identifying markings obscured"
+                width={962}
+                height={345}
+                loading="lazy"
+              />
+              <figcaption>
+                Helicopter support in rugged terrain | Identifying markings
+                obscured
+              </figcaption>
+            </figure>
+            <div>
+              <p className="eyebrow">SPECIALIST PEST OPERATIONS</p>
+              <h2 id="helicopter-heading">HELICOPTER-SUPPORTED OPERATIONS</h2>
+              <p className="lead">
+                Specialist capabilities for challenging environments.
+              </p>
+              <p>
+                Mainland Pest Control undertakes helicopter-supported operations
+                where terrain, access or operational requirements call for
+                specialist aerial support.
+              </p>
+              <p>
+                Working within agreed operational and safety requirements,
+                helicopter support can form part of a targeted pest-management
+                programme.
+              </p>
+              <p className="small muted">
+                These photographs illustrate helicopter support, not aircraft
+                ownership or a specific Mainland pest-control operation. The
+                suspended load’s purpose is not identified. Helicopter support
+                and poisoning are separate capabilities; aerial poisoning is not
+                advertised.
+              </p>
+              <a href="#contact" className="button green">
+                Discuss helicopter support <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+          <div className="field-gallery helicopter-gallery">
+            <figure>
+              <img
+                src="/images/helicopters-remote-support.webp"
+                alt="Helicopters on the ground beneath transmission towers and misty hills; identifying markings obscured"
+                width={1851}
+                height={793}
+                loading="lazy"
+              />
+              <figcaption>
+                Remote support and operational planning
+                <span>
+                  Supporting photograph · Identifying markings obscured
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
         <section className="thermal-section" id="thermal">
           <div className="shell thermal-layout">
             <div className="thermal-visual">

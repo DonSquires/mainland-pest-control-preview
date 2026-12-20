@@ -710,11 +710,15 @@ export function FooterDetails() {
           that he took the supplied photographs and owns them. The weka and kea
           photographs retain their full compositions and illustrate native
           wildlife and environments, not Mainland operations or target species.
-          They are not linked to the sample report. Client surveillance
-          photographs have not been added. Thermal imagery is a still from its
-          existing pest-control video, not a live feed or new operational
-          record. No security credentials, customer endorsements or performance
-          statistics have been transferred to Mainland.
+          Helicopter photographs are supplied with confirmed publication
+          permission; visible registration/branding areas are obscured, viewer
+          controls removed and metadata stripped. Aircraft ownership and load
+          purpose are not claimed. Aircraft may still be recognisable from their
+          appearance and setting. They are not linked to the sample report.
+          Client surveillance photographs have not been added. Thermal imagery
+          is a still from its existing pest-control video, not a live feed or
+          new operational record. No security credentials, customer endorsements
+          or performance statistics have been transferred to Mainland.
         </p>
         <p>
           Rabbit and possum photographs are illustrative Wikimedia Commons
