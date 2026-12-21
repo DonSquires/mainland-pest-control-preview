@@ -420,10 +420,10 @@ export default function Home() {
           </div>
           <figure className="curated-trap-photo">
             <img
-              src="/images/forestry-cage-trap.webp"
-              alt="Empty cage trap overlooking plantation forestry and surrounding hills"
-              width={1400}
-              height={1050}
+              src="/images/trapping-monitoring-primary.webp"
+              alt="Cage trap and monitoring equipment overlooking forestry, farmland and surrounding hills"
+              width={1802}
+              height={1536}
               loading="lazy"
             />
             <figcaption>

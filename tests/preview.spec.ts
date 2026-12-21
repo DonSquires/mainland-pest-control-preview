@@ -415,9 +415,12 @@ test("wildlife features retain full compositions and stack image-first on mobile
   ).toContainText("Kea are native wildlife, not a target species");
   await page.setViewportSize({ width: 390, height: 844 });
   for (const feature of await page.locator(".wildlife-feature").all()) {
-    const photo = await feature.locator("figure").boundingBox();
-    const copy = await feature.locator(":scope > div").boundingBox();
-    expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
+    const stacked = await feature.evaluate((el) => {
+      const photo = el.querySelector("figure")!.getBoundingClientRect();
+      const copy = el.querySelector(":scope > div")!.getBoundingClientRect();
+      return photo.bottom <= copy.top;
+    });
+    expect(stacked).toBeTruthy();
   }
   expect(
     await page.evaluate(
@@ -501,9 +504,12 @@ test("authorised ground images and alpine panorama retain context and mobile sta
   for (const feature of await page
     .locator(".ground-operations .wildlife-feature")
     .all()) {
-    const photo = await feature.locator("figure").boundingBox();
-    const copy = await feature.locator(":scope > div").boundingBox();
-    expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
+    const stacked = await feature.evaluate((el) => {
+      const photo = el.querySelector("figure")!.getBoundingClientRect();
+      const copy = el.querySelector(":scope > div")!.getBoundingClientRect();
+      return photo.bottom <= copy.top;
+    });
+    expect(stacked).toBeTruthy();
   }
   expect(
     await page.evaluate(
@@ -617,4 +623,40 @@ test("Stage 4 species and dog images load and retain previous profile photos", a
     "src",
     "/images/field-survey-hero.webp",
   );
+});
+
+test("primary trapping replacement retains previous methods photo", async ({
+  page,
+}) => {
+  const image = page.locator(".curated-trap-photo img");
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveAttribute(
+    "src",
+    "/images/trapping-monitoring-primary.webp",
+  );
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+      ),
+    )
+    .toBeTruthy();
+  const previous = page
+    .locator(".method-card")
+    .filter({
+      has: page.getByRole("heading", { name: "Trapping", exact: true }),
+    })
+    .locator("img");
+  await expect(previous).toHaveAttribute(
+    "src",
+    "/images/forestry-cage-trap.webp",
+  );
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
 });

@@ -83,3 +83,8 @@ User approved the proposed selection: plantation landscape replaces weaker Fores
 ## Stage 4 species and hunting dog photography — 21 December 2026
 
 User explicitly requested all four supplied images on Preview. Deer, running pig and goat now lead the corresponding profiles; former goat-road and pig/deer damage photos remain as supporting profile images and all existing assets are retained. Operator/dog photo prominently replaces the Professional Hunting Dogs icon. Neutral alt text does not identify the person or imply a contract or control result. Metadata stripped; images are not enlarged in processing. Source species photographs are low resolution (deer 142×252, pig 542×263, goat 234×175), so no additional fine detail is claimed. Natural contain rendering preserves subjects. Existing hero, text and functionality unchanged.
+
+
+## Primary trapping photo replacement — 21 December 2026
+
+User requested the attached photo (referred to as IMG20250502165933.jpg, uploaded as download.jpg) replace only the primary Trapping & Monitoring photo. A 12% left-edge crop emphasises the cage while retaining forestry/farmland background. Natural colours retained, metadata stripped, WebP quality 90. Previous forestry-cage-trap image remains on the existing Trapping methods card. No location/contract identification. Surrounding text, layout and functionality unchanged.
