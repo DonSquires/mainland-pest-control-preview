@@ -533,3 +533,42 @@ test("survey hero preserves subject with desktop copy right and mobile image abo
   expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
   expect(photo!.width / photo!.height).toBeCloseTo(1905 / 789, 1);
 });
+
+test("curated trapping and monitoring distinguish recordings from thermal and fictional planning", async ({
+  page,
+}) => {
+  await expect(page.locator(".field-section")).toContainText(
+    "TARGETED TRAPPING",
+  );
+  await expect(page.locator(".monitoring-gallery")).toContainText(
+    "not a live feed or thermal image",
+  );
+  await expect(page.locator(".demonstration-map")).toContainText(
+    "Entirely fictional",
+  );
+  await expect(
+    page.getByRole("img", {
+      name: "Fictional pest-management planning diagram",
+    }),
+  ).toBeVisible();
+  for (const selector of [
+    ".curated-trap-photo img",
+    ".monitoring-gallery img",
+    "#services .service-card:first-child img",
+  ]) {
+    for (const image of await page.locator(selector).all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+          ),
+        )
+        .toBeTruthy();
+    }
+  }
+  await expect(page.locator("#thermal img")).toHaveAttribute(
+    "src",
+    "/images/thermal-night.webp",
+  );
+});

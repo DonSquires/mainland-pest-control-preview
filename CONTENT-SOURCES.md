@@ -73,3 +73,8 @@ User approved publication and confirmed authorised activity in response to the r
 ## Binoculars hero — 21 December 2026
 
 User confirmed hero replacement and subject commercial-use consent; prior photographer ownership confirmation applies. Viewer controls removed by a shallow top-edge crop, metadata stripped and saturation subtly reduced. Person/equipment retained. Desktop copy sits right over a dark forest-green gradient; below 1024px the full-width image precedes copy to preserve the subject and landscape. Exact headline/tagline retained, with natural tagline wrapping in the narrower desktop copy column. No specific Mainland operation inferred. All other imagery and sections unchanged.
+
+
+## Curated operational batch — 21 December 2026
+
+User approved the proposed selection: plantation landscape replaces weaker Forestry card image; empty cage trap replaces older method-card imagery and leads the repurposed existing field gallery. Goat and night-camera recordings replace the three damage-gallery slots, labelled recorded footage, not thermal/live/report evidence. Screen edges/timestamps/overlays are cropped and metadata stripped. Camera footage does not establish population size or control results. Actual maps are not published or traced: the new SVG schematic is wholly fictional with invented zones/access/points and no coordinates. Child, R&M vehicle lineup, unconfirmed group imagery, confronting trapped-animal photos and low-priority goat/deer screen images are excluded. No new top-level section, backend or infrastructure.

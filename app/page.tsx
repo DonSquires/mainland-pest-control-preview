@@ -398,53 +398,94 @@ export default function Home() {
         >
           <div className="section-intro">
             <div>
-              <p className="eyebrow">IN THE FIELD</p>
+              <p className="eyebrow">TRAPPING & MONITORING</p>
               <h2 id="field-heading">
-                Recognise the signs.
+                TARGETED TRAPPING
                 <br />
-                <em>Understand the impact.</em>
+                <em>& MONITORING</em>
               </h2>
             </div>
-            <p className="intro-copy">
-              Field photographs supplied for Mainland show the kind of ground
-              disturbance, animal tracks and tree damage that can inform a site
-              assessment. These are not before-and-after results or
-              sample-report evidence.
-            </p>
+            <div className="intro-copy">
+              <p>
+                Mainland Pest Control provides trapping and monitoring services
+                suited to the target species, property and operational
+                requirements.
+              </p>
+              <p>
+                From forestry plantations to rural properties, trapping can form
+                part of a planned pest-management programme supported by regular
+                inspections and documented results.
+              </p>
+            </div>
           </div>
-          <div className="field-gallery">
-            {[
-              [
-                "pig-damage",
-                "Ground disturbance",
-                "Ground disturbance attributed to pigs in the supplied field photograph",
-              ],
-              [
-                "pig-tunnel",
-                "Tracks through vegetation",
-                "Animal track through dense vegetation in the supplied field photograph",
-              ],
-              [
-                "deer-damage",
-                "Damage to young trees",
-                "Damage to a young plantation tree attributed to deer in the supplied field photograph",
-              ],
-            ].map(([file, title, alt]) => (
-              <figure key={file}>
-                <img
-                  src={`/images/${file}.webp`}
-                  alt={alt}
-                  width={564}
-                  height={423}
-                  loading="lazy"
-                />
-                <figcaption>
-                  {title}
-                  <span>Supplied Mainland field photograph</span>
-                </figcaption>
-              </figure>
-            ))}
+          <figure className="curated-trap-photo">
+            <img
+              src="/images/forestry-cage-trap.webp"
+              alt="Empty cage trap overlooking plantation forestry and surrounding hills"
+              width={1400}
+              height={1050}
+              loading="lazy"
+            />
+            <figcaption>
+              Trapping equipment in a forestry environment · Not evidence of
+              control results
+            </figcaption>
+          </figure>
+          <div className="section-intro">
+            <div>
+              <p className="eyebrow">PEST MONITORING & ASSESSMENT</p>
+              <h3>KNOW WHAT’S OUT THERE.</h3>
+            </div>
+            <div className="intro-copy">
+              <p>
+                Understanding pest activity helps landowners make informed
+                decisions about control programmes.
+              </p>
+              <p>
+                Monitoring cameras, field observations and recorded activity can
+                help identify target species, assess pest presence and inform
+                ongoing management.
+              </p>
+            </div>
           </div>
+          <div className="field-gallery monitoring-gallery">
+            <figure>
+              <img
+                src="/images/goat-camera-recording.webp"
+                alt="Goats recorded by a monitoring camera, cropped from a photograph of a screen"
+                width={1638}
+                height={645}
+                loading="lazy"
+              />
+              <figcaption>
+                Recorded goat activity
+                <span>
+                  Camera recording · Screen photograph, not a live feed or
+                  thermal image
+                </span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/images/night-trap-camera.webp"
+                alt="Night camera recording of a pig near a cage trap and vegetation"
+                width={1822}
+                height={788}
+                loading="lazy"
+              />
+              <figcaption>
+                Night camera observation
+                <span>
+                  Recorded camera image · Not thermal imaging or a live feed
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+          <p className="scope-note">
+            Illustrative recorded activity, not verified population estimates,
+            control results or evidence attached to the sample report.
+            Timestamps and screen details have been cropped out.
+          </p>
         </section>
         <section id="species" className="section shell">
           <div className="section-intro">
@@ -602,7 +643,85 @@ export default function Home() {
               </p>
             </details>
           </div>
-          <ReportPreview />
+          <div className="reporting-examples">
+            <figure className="demonstration-map">
+              <svg
+                viewBox="0 0 600 310"
+                role="img"
+                aria-labelledby="demo-map-title demo-map-description"
+              >
+                <title id="demo-map-title">
+                  Fictional pest-management planning diagram
+                </title>
+                <desc id="demo-map-description">
+                  Invented zones A, B and C, a sample access path and
+                  observation points. No real property boundaries, routes,
+                  coordinates or client information.
+                </desc>
+                <rect width="600" height="310" fill="#edf0e7" />
+                <path
+                  d="M35 45 L265 30 L285 160 L60 190 Z"
+                  fill="#c3d1b8"
+                  stroke="#52684a"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M285 35 L555 60 L530 175 L310 155 Z"
+                  fill="#dce2cd"
+                  stroke="#52684a"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M70 210 L300 180 L535 205 L500 275 L90 280 Z"
+                  fill="#b3c7a9"
+                  stroke="#52684a"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M30 275 Q200 110 565 220"
+                  fill="none"
+                  stroke="#976a45"
+                  strokeWidth="5"
+                  strokeDasharray="10 8"
+                />
+                <g fill="#213d2d" fontSize="20" fontFamily="sans-serif">
+                  <text x="120" y="95">
+                    Zone A
+                  </text>
+                  <text x="380" y="110">
+                    Zone B
+                  </text>
+                  <text x="270" y="255">
+                    Zone C
+                  </text>
+                </g>
+                <g fill="#976a45" stroke="white" strokeWidth="3">
+                  <circle cx="150" cy="185" r="8" />
+                  <circle cx="350" cy="178" r="8" />
+                  <circle cx="480" cy="200" r="8" />
+                </g>
+                <text
+                  x="20"
+                  y="300"
+                  fill="#415a39"
+                  fontSize="12"
+                  fontFamily="sans-serif"
+                >
+                  FICTIONAL DEMONSTRATION · NOT FOR NAVIGATION
+                </text>
+              </svg>
+              <figcaption>
+                Sample planning diagram · Entirely fictional, not a client
+                property
+              </figcaption>
+              <p className="small muted">
+                Illustrates agreed work zones, access planning and observation
+                points only. No real boundaries, gates, access routes or client
+                records are published.
+              </p>
+            </figure>
+            <ReportPreview />
+          </div>
         </section>
         <section id="about" className="about-section">
           <div className="shell about-layout">

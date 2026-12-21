@@ -715,11 +715,16 @@ export function FooterDetails() {
           controls removed and metadata stripped. Aircraft ownership and load
           purpose are not claimed. Aircraft may still be recognisable from their
           appearance and setting. They are not linked to the sample report. The
-          binoculars hero photograph was supplied with photographer ownership
-          and subject commercial-use consent confirmed; it illustrates field
-          observation, not a specific Mainland operation. Viewer controls are
-          removed. Ground-operation photographs were supplied with confirmation
-          of authorised activity and commercial publication consent. Woodland
+          selected plantation, empty-trap and goat/night-camera photographs were
+          supplied by the owner. Camera images are cropped recordings, not
+          thermal images, live feeds or sample-report evidence. The planning
+          diagram is wholly fictional; actual property maps, child, vehicle and
+          unconfirmed group photographs are not published. The binoculars hero
+          photograph was supplied with photographer ownership and subject
+          commercial-use consent confirmed; it illustrates field observation,
+          not a specific Mainland operation. Viewer controls are removed.
+          Ground-operation photographs were supplied with confirmation of
+          authorised activity and commercial publication consent. Woodland
           viewer controls and rural-image edge borders are cropped out. The
           alpine panorama illustrates landscape identity, not a Mainland project
           location. Client surveillance photographs have not been added. Thermal

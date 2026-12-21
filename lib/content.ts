@@ -3,8 +3,8 @@ export const ruralImage = "/images/rural-pasture.webp";
 export const services = [
   {
     title: "Forestry Pest Control",
-    image: "/images/deer-damage.webp",
-    imageAlt: "Supplied field photograph of damage to a young plantation tree",
+    image: "/images/plantation-forestry.webp",
+    imageAlt: "Supplied photograph of a plantation forestry landscape",
     short: "Protect the next rotation.",
     icon: "trees",
     text: "Managing pest animals affecting plantation forestry, vegetation and surrounding environments.",
@@ -103,7 +103,7 @@ export const methods = [
   {
     title: "Trapping",
     icon: "fence",
-    image: "/images/pig-trap-hillside.webp",
+    image: "/images/forestry-cage-trap.webp",
     text: "Targeted trapping programmes suited to the species and environment.",
   },
   {
