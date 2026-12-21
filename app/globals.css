@@ -2411,3 +2411,25 @@ input[type="radio"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Stage 4: show complete subjects without stretching or aggressive crops. */
+.species-photo-natural .species-photo img {
+  object-fit: contain;
+}
+.species-photo-natural:hover img {
+  transform: none;
+}
+.method-card > img.method-photo-natural {
+  height: auto;
+  object-fit: contain;
+}
+.profile-species-image,
+.profile-support-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 350px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 24px;
+}

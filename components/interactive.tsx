@@ -219,13 +219,18 @@ export function MethodCards() {
             {method.image ? (
               <img
                 src={method.image}
-                alt={
-                  method.title === "Trapping"
-                    ? "Existing pig-trapping equipment photograph"
-                    : "Existing thermal imaging still, not a live feed"
+                className={
+                  "preservePhoto" in method ? "method-photo-natural" : undefined
                 }
-                width={600}
-                height={360}
+                alt={
+                  "imageAlt" in method
+                    ? method.imageAlt
+                    : method.title === "Trapping"
+                      ? "Existing pig-trapping equipment photograph"
+                      : "Existing thermal imaging still, not a live feed"
+                }
+                width={"photoWidth" in method ? method.photoWidth : 600}
+                height={"photoHeight" in method ? method.photoHeight : 360}
                 loading="lazy"
               />
             ) : (
@@ -251,7 +256,11 @@ export function SpeciesGallery() {
           <Modal
             key={s.name}
             title={s.name}
-            className="species-card"
+            className={
+              "preservePhoto" in s
+                ? "species-card species-photo-natural"
+                : "species-card"
+            }
             trigger={
               <>
                 <div className="species-photo">
@@ -271,12 +280,28 @@ export function SpeciesGallery() {
               </>
             }
           >
+            {"preservePhoto" in s && (
+              <img
+                className="profile-species-image"
+                src={s.image}
+                alt={s.imageAlt}
+                loading="lazy"
+              />
+            )}
             <p className="latin">{s.latin}</p>
             <p>{s.text}</p>
             <p className="muted small">
               Illustrative species photograph, not a Mainland operational
               record.
             </p>
+            {"previousImage" in s && (
+              <img
+                className="profile-support-image"
+                src={s.previousImage}
+                alt={s.previousAlt}
+                loading="lazy"
+              />
+            )}
             <a
               className="text-link"
               href="#contact"

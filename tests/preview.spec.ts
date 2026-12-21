@@ -572,3 +572,49 @@ test("curated trapping and monitoring distinguish recordings from thermal and fi
     "/images/thermal-night.webp",
   );
 });
+
+test("Stage 4 species and dog images load and retain previous profile photos", async ({
+  page,
+}) => {
+  for (const [title, src] of [
+    ["Deer", "deer-owner-photo"],
+    ["Wild pigs", "wild-pig-owner-photo"],
+    ["Wild goats", "wild-goat-owner-photo"],
+  ]) {
+    const card = page
+      .locator(".species-card")
+      .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    const img = card.locator("img");
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveAttribute("src", new RegExp(src));
+    await expect(img).toHaveCSS("object-fit", "contain");
+    await card.click();
+    await expect(
+      page.getByRole("dialog").locator(".profile-support-image"),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  const dog = page
+    .locator(".method-card")
+    .filter({
+      has: page.getByRole("heading", {
+        name: "Professional Hunting Dogs",
+        exact: true,
+      }),
+    })
+    .locator("img");
+  await dog.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      dog.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+      ),
+    )
+    .toBeTruthy();
+  const box = await dog.boundingBox();
+  expect(box!.width / box!.height).toBeCloseTo(661 / 586, 1);
+  await expect(page.locator(".hero-image")).toHaveAttribute(
+    "src",
+    "/images/field-survey-hero.webp",
+  );
+});

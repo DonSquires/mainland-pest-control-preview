@@ -87,6 +87,11 @@ export const methods = [
   {
     title: "Professional Hunting Dogs",
     icon: "dog",
+    image: "/images/operator-hunting-dog.webp",
+    imageAlt: "Field operator seen from behind with a dog on a forestry track",
+    photoWidth: 661,
+    photoHeight: 586,
+    preservePhoto: true,
     text: "Experienced dog-assisted pest-control operations suited to the species and terrain.",
   },
   {
@@ -135,7 +140,12 @@ export const species = [
     name: "Wild goats",
     latin: "Capra hircus",
     file: "Hoapili Trail - feral goat.jpg",
-    image: "/images/goats-forestry-road.webp",
+    image: "/images/wild-goat-owner-photo.webp",
+    imageAlt: "Close view of a horned goat outdoors",
+    previousImage: "/images/goats-forestry-road.webp",
+    previousAlt:
+      "Goats on a forestry road from previously supplied photography",
+    preservePhoto: true,
     author: "Rick McCharles",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
@@ -145,9 +155,12 @@ export const species = [
     name: "Wild pigs",
     latin: "Sus scrofa",
     file: "Wild boar (Sus scrofa).jpg",
-    image: "/images/pig-damage.webp",
-    imageAlt:
-      "Supplied field photograph of ground disturbance attributed to pigs",
+    image: "/images/wild-pig-owner-photo.webp",
+    imageAlt: "Wild pig running across open ground",
+    previousImage: "/images/pig-damage.webp",
+    previousAlt:
+      "Previously supplied photograph of ground disturbance attributed to pigs",
+    preservePhoto: true,
     author: "Bramans",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -157,9 +170,12 @@ export const species = [
     name: "Deer",
     latin: "Cervidae",
     file: "Red deer rut.jpg",
-    image: "/images/deer-damage.webp",
-    imageAlt:
-      "Supplied field photograph of plantation tree damage attributed to deer",
+    image: "/images/deer-owner-photo.webp",
+    imageAlt: "Deer facing the camera on open ground",
+    previousImage: "/images/deer-damage.webp",
+    previousAlt:
+      "Previously supplied photograph of plantation tree damage attributed to deer",
+    preservePhoto: true,
     author: "NoNameIsLeft",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",

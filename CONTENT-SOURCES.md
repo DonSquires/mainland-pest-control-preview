@@ -78,3 +78,8 @@ User confirmed hero replacement and subject commercial-use consent; prior photog
 ## Curated operational batch — 21 December 2026
 
 User approved the proposed selection: plantation landscape replaces weaker Forestry card image; empty cage trap replaces older method-card imagery and leads the repurposed existing field gallery. Goat and night-camera recordings replace the three damage-gallery slots, labelled recorded footage, not thermal/live/report evidence. Screen edges/timestamps/overlays are cropped and metadata stripped. Camera footage does not establish population size or control results. Actual maps are not published or traced: the new SVG schematic is wholly fictional with invented zones/access/points and no coordinates. Child, R&M vehicle lineup, unconfirmed group imagery, confronting trapped-animal photos and low-priority goat/deer screen images are excluded. No new top-level section, backend or infrastructure.
+
+
+## Stage 4 species and hunting dog photography — 21 December 2026
+
+User explicitly requested all four supplied images on Preview. Deer, running pig and goat now lead the corresponding profiles; former goat-road and pig/deer damage photos remain as supporting profile images and all existing assets are retained. Operator/dog photo prominently replaces the Professional Hunting Dogs icon. Neutral alt text does not identify the person or imply a contract or control result. Metadata stripped; images are not enlarged in processing. Source species photographs are low resolution (deer 142×252, pig 542×263, goat 234×175), so no additional fine detail is claimed. Natural contain rendering preserves subjects. Existing hero, text and functionality unchanged.
