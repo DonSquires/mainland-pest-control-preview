@@ -98,3 +98,8 @@ Reviewed R&M source `c92b886` and relevant read-only FCM enquiry contract source
 ## Conversion refinement — 21 December 2026
 
 Added persistent phone access and hero call link, service/method-aware demo enquiry selection using a browser event only, customer-problem-led card copy, wallabies/on-request species consistency and clearer next steps. No submission endpoint, storage or integration added. Repeated provenance moved out of primary sales copy; material demo, species, illustrative-media and aerial-poisoning distinctions remain. Exact hero, media, team, reporting and legal identity preserved.
+
+
+## Operating method card photography — 21 December 2026
+
+Helicopter Operations references existing `helicopter-supported-flight.webp` (owner-supplied flight image with registration/branding obscured); Ground Shooting references existing `woodland-ground-operations.webp` (authorised owner-supplied woodland image). No files duplicated and other placements unchanged. R&M original photo inventory and Mainland assets searched for bait stations, field preparation/equipment: no verified suitable poisoning-programme photograph found. Cage traps and surveillance poles are not misrepresented as bait stations; poisoning icon retained pending genuine suitable photo. Method image/icon frames standardised to 5:3 with contain rendering and equal grid-row card heights.

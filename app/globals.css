@@ -2508,3 +2508,28 @@ input[type="radio"] {
   margin-top: 18px;
   font-size: 12px;
 }
+
+/* Matching method frames retain complete equipment and subjects. */
+.method-card {
+  display: flex;
+  flex-direction: column;
+}
+.method-card > img,
+.method-card > img.method-photo-natural,
+.method-card > .method-icon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+  background: #dfe5d6;
+  flex-shrink: 0;
+}
+.method-card > div:not(.method-icon) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.method-card .method-enquiry {
+  margin-top: auto;
+  padding-top: 18px;
+}

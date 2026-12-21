@@ -618,7 +618,7 @@ test("Stage 4 species and dog images load and retain previous profile photos", a
     )
     .toBeTruthy();
   const box = await dog.boundingBox();
-  expect(box!.width / box!.height).toBeCloseTo(661 / 586, 1);
+  expect(box!.width / box!.height).toBeCloseTo(5 / 3, 1);
   await expect(page.locator(".hero-image")).toHaveAttribute(
     "src",
     "/images/field-survey-hero.webp",
@@ -745,4 +745,39 @@ test("service, dialog and method links carry editable demo context without netwo
     "tel:+64275306230",
   );
   expect(writes).toEqual([]);
+});
+
+test("operating-method frames match and reuse existing assets", async ({
+  page,
+}) => {
+  for (const [title, src] of [
+    ["Helicopter Operations", "/images/helicopter-supported-flight.webp"],
+    ["Ground Shooting", "/images/woodland-ground-operations.webp"],
+  ]) {
+    const img = page
+      .locator(".method-card")
+      .filter({ has: page.getByRole("heading", { name: title, exact: true }) })
+      .locator("img");
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveAttribute("src", src);
+    await expect(img).toHaveCSS("object-fit", "contain");
+  }
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cards = page.locator(".method-card");
+    const frames = await cards
+      .locator(":scope > img, :scope > .method-icon")
+      .all();
+    for (const frame of frames) {
+      const b = await frame.boundingBox();
+      expect(b!.width / b!.height).toBeCloseTo(5 / 3, 1);
+    }
+    if (width === 1280) {
+      const boxes = await Promise.all(
+        (await cards.all()).map((c) => c.boundingBox()),
+      );
+      expect(boxes[0]!.height).toBeCloseTo(boxes[1]!.height, 0);
+      expect(boxes[1]!.height).toBeCloseTo(boxes[2]!.height, 0);
+    }
+  }
 });

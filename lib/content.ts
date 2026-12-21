@@ -82,6 +82,9 @@ export const methods = [
   {
     title: "Helicopter Operations",
     icon: "helicopter",
+    image: "/images/helicopter-supported-flight.webp",
+    imageAlt:
+      "Helicopter in flight over rugged terrain; identifying markings obscured",
     text: "Helicopter-supported operations for specialist work and difficult-access environments.",
   },
   {
@@ -97,6 +100,8 @@ export const methods = [
   {
     title: "Ground Shooting",
     icon: "target",
+    image: "/images/woodland-ground-operations.webp",
+    imageAlt: "Field operator with a scoped rifle in woodland",
     text: "Targeted ground-based shooting for daytime and nighttime pest control.",
   },
   {
