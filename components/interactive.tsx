@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   useEffect,
+  useSyncExternalStore,
   type ReactNode,
   type FormEvent,
 } from "react";
@@ -43,6 +44,17 @@ const navigation = [
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
+let enquirySelection = "";
+function setEnquirySelection(value: string) {
+  enquirySelection = value;
+  window.dispatchEvent(new Event("mainland-enquiry"));
+}
+function subscribeEnquiry(listener: () => void) {
+  window.addEventListener("mainland-enquiry", listener);
+  return () => window.removeEventListener("mainland-enquiry", listener);
+}
+const getEnquirySelection = () => enquirySelection;
+const getServerEnquirySelection = () => "";
 export function EnquiryLink({
   selection,
   children,
@@ -57,9 +69,7 @@ export function EnquiryLink({
       href="#contact"
       className={className}
       onClick={(e) => {
-        window.dispatchEvent(
-          new CustomEvent("mainland-enquiry", { detail: selection }),
-        );
+        setEnquirySelection(selection);
         e.currentTarget.closest("dialog")?.close();
       }}
     >
@@ -77,15 +87,15 @@ export function Header() {
           — Not an approved production website
         </span>
       </div>
-      <a
-        className="quick-call"
-        href="tel:+64275306230"
-        aria-label="Call Mainland on 027 530 6230"
-      >
-        <Phone size={17} />
-        027 530 6230
-      </a>
       <header className="site-header">
+        <a
+          className="quick-call"
+          href="tel:+64275306230"
+          aria-label="Call Mainland on 027 530 6230"
+        >
+          <Phone size={17} />
+          027 530 6230
+        </a>
         <div className="nav-shell">
           <a
             className="brand"
@@ -519,23 +529,21 @@ export function ReportPreview() {
 }
 export function EnquiryForm() {
   const [sent, setSent] = useState(false);
-  const [selectedService, setSelectedService] = useState("");
+  const selectedService = useSyncExternalStore(
+    subscribeEnquiry,
+    getEnquirySelection,
+    getServerEnquirySelection,
+  );
   useEffect(() => {
-    const select = (event: Event) => {
-      const selection = (event as CustomEvent<unknown>).detail;
-      if (typeof selection === "string" && serviceOptions.includes(selection)) {
-        setSelectedService(selection);
-        setSent(false);
-      }
-    };
-    window.addEventListener("mainland-enquiry", select);
-    return () => window.removeEventListener("mainland-enquiry", select);
+    const reopen = () => setSent(false);
+    window.addEventListener("mainland-enquiry", reopen);
+    return () => window.removeEventListener("mainland-enquiry", reopen);
   }, []);
   const confirmation = useRef<HTMLDivElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     e.currentTarget.reset();
-    setSelectedService("");
+    setEnquirySelection("");
     setSent(true);
     requestAnimationFrame(() => confirmation.current?.focus());
   }
@@ -643,7 +651,7 @@ export function EnquiryForm() {
                 name="service"
                 required
                 value={selectedService}
-                onChange={(e) => setSelectedService(e.target.value)}
+                onChange={(e) => setEnquirySelection(e.target.value)}
               >
                 <option value="" disabled>
                   Select a service

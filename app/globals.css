@@ -2490,35 +2490,21 @@ input[type="radio"] {
 }
 
 .quick-call {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 80;
-  display: inline-flex;
+  display: flex;
   gap: 9px;
   align-items: center;
-  padding: 13px 18px;
-  border-radius: 4px;
+  justify-content: center;
+  padding: 8px 16px;
   background: #254b35;
   color: white;
-  border: 1px solid #d3d8be;
-  font-size: 14px;
-  box-shadow: 0 3px 15px #0003;
+  font-size: 13px;
+  line-height: 1.4;
 }
 .quick-call:focus-visible {
   outline: 3px solid #bf8a62;
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 .method-enquiry {
   margin-top: 18px;
   font-size: 12px;
-}
-@media (max-width: 640px) {
-  body {
-    padding-bottom: 64px;
-  }
-  .quick-call {
-    bottom: 10px;
-    right: 16px;
-  }
 }

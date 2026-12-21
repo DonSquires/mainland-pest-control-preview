@@ -702,6 +702,8 @@ test("reused R&M content keeps videos controlled, team evidence limited and repo
 test("service, dialog and method links carry editable demo context without network writes", async ({
   page,
 }) => {
+  // This exercises 15+ long-page navigations with the site's smooth scrolling.
+  test.setTimeout(60000);
   const writes: string[] = [];
   page.on("request", (req) => {
     if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
