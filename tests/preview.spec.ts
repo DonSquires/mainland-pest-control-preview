@@ -660,3 +660,41 @@ test("primary trapping replacement retains previous methods photo", async ({
     ).toBeTruthy();
   }
 });
+
+test("reused R&M content keeps videos controlled, team evidence limited and reports separate", async ({
+  page,
+}) => {
+  const videos = page.locator(".reused-field-video video");
+  await expect(videos).toHaveCount(2);
+  for (const video of await videos.all()) {
+    await expect(video).toHaveAttribute("controls", "");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(video).not.toHaveAttribute("autoplay", "");
+    await video.scrollIntoViewIfNeeded();
+    await video.evaluate((el: HTMLVideoElement) => el.load());
+    await expect
+      .poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState))
+      .toBeGreaterThanOrEqual(1);
+    const duration = await video.evaluate(
+      (el: HTMLVideoElement) => el.duration,
+    );
+    expect(duration).toBeGreaterThan(19);
+    expect(duration).toBeLessThan(21);
+    await video.evaluate((el: HTMLVideoElement) => el.play());
+    await expect
+      .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+      .toBeGreaterThan(0);
+    await video.evaluate((el: HTMLVideoElement) => el.pause());
+  }
+  await expect(page.locator(".team-profiles")).toContainText("Rob Crawford");
+  await expect(page.locator(".team-profiles")).toContainText("Pete");
+  await expect(page.locator(".team-profiles")).toContainText(
+    "pending verified source material and approval",
+  );
+  await expect(page.locator(".reporting-records")).toContainText(
+    "Trap and bait-station inspections",
+  );
+  await expect(page.locator("body")).not.toContainText("2,450+");
+  await expect(page.locator("body")).not.toContainText("1,550+");
+  await expect(page.locator("#about")).not.toContainText("subsidiary");
+});

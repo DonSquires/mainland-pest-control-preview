@@ -314,7 +314,7 @@ export function SpeciesGallery() {
       </div>
       <div className="additional-species">
         <span className="eyebrow">CONSIDERED ON REQUEST</span>
-        <p>Feral cats · Stoats · Ferrets</p>
+        <p>Wallabies · Feral cats · Stoats · Ferrets</p>
         <span>Subject to assessment, permissions and confirmed scope.</span>
       </div>
     </>

@@ -386,6 +386,31 @@ export default function Home() {
                 Positive identification, safe operating conditions and landowner
                 permission remain essential.
               </p>
+              <figure className="reused-field-video">
+                <video
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  poster="/media/pest-control/thermal-night-control-poster.jpg"
+                  width={960}
+                  height={720}
+                  aria-label="Recorded thermal night-control footage"
+                >
+                  <source
+                    src="/media/pest-control/thermal-night-control.mp4"
+                    type="video/mp4"
+                  />
+                  <a href="/media/pest-control/thermal-night-control.mp4">
+                    Download thermal recording
+                  </a>
+                </video>
+                <figcaption>
+                  Recorded thermal observation · 20 seconds, silent. Reused from
+                  existing R&M pest-control material, not a live feed or new
+                  Mainland control result.
+                </figcaption>
+              </figure>
               <a className="text-link light-link" href="#contact">
                 Discuss thermal & night operations <ArrowUpRight size={18} />
               </a>
@@ -486,6 +511,48 @@ export default function Home() {
             control results or evidence attached to the sample report.
             Timestamps and screen details have been cropped out.
           </p>
+          <details className="compliance-note">
+            <summary>Trap networks, camera alerts and follow-up</summary>
+            <p>
+              Trap and bait-station programmes can include planned inspections,
+              resets and rebaiting, with each visit recorded. Camera-trigger
+              alerts can prompt a site review or inspection; response
+              arrangements depend on the equipment, connectivity and agreed
+              programme, not a guaranteed instant response.
+            </p>
+            <p>
+              Wallaby activity can also be assessed using cameras and field
+              observation, with targeted ground control considered where
+              suitable. Availability, permissions and programme scope are agreed
+              for each property.
+            </p>
+          </details>
+          <figure className="reused-field-video monitoring-video">
+            <video
+              controls
+              muted
+              playsInline
+              preload="none"
+              poster="/media/pest-control/monitored-trap-alarm-poster.jpg"
+              width={1280}
+              height={720}
+              aria-label="Recorded trap-camera activity"
+            >
+              <source
+                src="/media/pest-control/monitored-trap-alarm.mp4"
+                type="video/mp4"
+              />
+              <a href="/media/pest-control/monitored-trap-alarm.mp4">
+                Download trap-camera recording
+              </a>
+            </video>
+            <figcaption>
+              Recorded trap-camera activity · Approximately 20 seconds, silent.
+              Existing R&M pest-control recording illustrating camera
+              monitoring, not thermal imaging, a live alert or evidence attached
+              to the sample report.
+            </figcaption>
+          </figure>
         </section>
         <section id="species" className="section shell">
           <div className="section-intro">
@@ -619,6 +686,28 @@ export default function Home() {
               support ongoing pest-management programmes and land-management
               reviews.
             </p>
+            <ul className="check-list reporting-records">
+              <li>
+                <Check size={17} />
+                Operational activity: site visits, agreed work areas, dates and
+                target species.
+              </li>
+              <li>
+                <Check size={17} />
+                Trap and bait-station inspections: checks, resets, rebaits and
+                observations.
+              </li>
+              <li>
+                <Check size={17} />
+                Recorded control results, with photographic or monitoring
+                references where available and authorised for the client.
+              </li>
+              <li>
+                <Check size={17} />A practical client summary, recommended
+                follow-up and clear distinction between observations and
+                verified outcomes.
+              </li>
+            </ul>
             <p className="small muted">
               Sample Report · fictional demonstration records only. Professional
               control records and unverified hunter-submitted returns are kept
@@ -786,6 +875,33 @@ export default function Home() {
                 suited to the property, target species and landowner’s
                 objectives.
               </p>
+            </div>
+          </div>
+          <div className="shell team-profiles" aria-labelledby="team-heading">
+            <p className="eyebrow">THE PEOPLE BEHIND THE FIELDWORK</p>
+            <h3 id="team-heading">
+              Practical people. A shared fieldwork focus.
+            </h3>
+            <div className="team-profile-grid">
+              <article>
+                <h4>Rob Crawford</h4>
+                <p className="eyebrow">OWNER · PEST CONTROL</p>
+                <p>
+                  Rob leads Mainland with the practical field experience,
+                  specialist equipment and passion for hunting and the outdoors
+                  described above. Property-specific planning and hands-on
+                  mammalian pest management remain the focus.
+                </p>
+              </article>
+              <article>
+                <h4>Pete</h4>
+                <p className="eyebrow">PRINCIPAL PEST-CONTROL TEAM MEMBER</p>
+                <p>
+                  Pete works alongside Rob in Mainland’s pest-control team. His
+                  detailed professional biography is pending verified source
+                  material and approval.
+                </p>
+              </article>
             </div>
           </div>
         </section>

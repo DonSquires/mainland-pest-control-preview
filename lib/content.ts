@@ -9,7 +9,7 @@ export const services = [
     icon: "trees",
     text: "Managing pest animals affecting plantation forestry, vegetation and surrounding environments.",
     detail:
-      "Targeted pest management for forestry and plantations, tailored to species, terrain and operational objectives. Mainland has the experience and equipment for ground-based shooting, trapping, professional hunting dogs and helicopter-supported operations where suited to the job. Methods, access, permissions and coordination with forest managers are agreed for each site. Helicopter support does not imply aerial poisoning.",
+      "Targeted pest management for forestry and plantations, tailored to species, terrain and operational objectives. Mainland has the experience and equipment for ground-based shooting, trapping, professional hunting dogs and helicopter-supported operations where suited to the job. Planned goat, deer, pig and possum management can help address browsing, bark stripping and disturbance around young trees and regeneration. Trail-camera observations inform where activity is occurring. Methods, access, permissions and coordination with forest managers are agreed for each site. Helicopter support does not imply aerial poisoning.",
     items: [
       "Plantation and vegetation protection",
       "Coordination with forest managers",
@@ -24,7 +24,7 @@ export const services = [
     icon: "fence",
     text: "Practical pest control for working farms, rural blocks and agricultural land.",
     detail:
-      "An approach tailored to the pest activity, property and landowner’s objectives. Trapping, ground-based shooting, professional hunting dogs, thermal imaging and poisoning programmes are available methods, selected according to site suitability. Day and night operations are planned around livestock, neighbours, access and safe operating conditions. Any poisoning programme requires an agreed scope and applicable permissions.",
+      "An approach tailored to the pest activity, property and landowner’s objectives. Trapping, ground-based shooting, professional hunting dogs, thermal imaging and poisoning programmes are available methods, selected according to site suitability. Day and night operations are planned around livestock, neighbours, access and safe operating conditions. Trap and bait-station programmes can include scheduled inspections, resets and rebaiting, with visits recorded. Any poisoning programme requires an agreed scope and applicable permissions.",
     items: [
       "Rabbit, possum, wild pig, goat and deer management",
       "Methods suited to the property and target species",
@@ -39,7 +39,7 @@ export const services = [
     icon: "map",
     text: "Planned pest management for public land, recreational spaces and site-specific wildlife-related risks.",
     detail:
-      "Site-specific mammalian pest control for councils, parks and reserves. Methods are selected around public access, neighbours and the land manager’s objectives. Operating windows, permissions, notifications and reporting are agreed before work begins. Listing this capability does not imply an existing council contract.",
+      "Site-specific mammalian pest control for councils, parks and reserves. Methods are selected around public access, neighbours and the land manager’s objectives. Operating windows, permissions, notifications, sensitive areas and reporting requirements are agreed before work begins. Site plans consider boundaries, neighbours and public access. Listing this capability does not imply an existing council contract.",
     items: [
       "Parks, reserves and recreation areas",
       "Public safety and land-manager coordination",
@@ -109,7 +109,7 @@ export const methods = [
     title: "Trapping",
     icon: "fence",
     image: "/images/forestry-cage-trap.webp",
-    text: "Targeted trapping programmes suited to the species and environment.",
+    text: "Targeted trapping programmes suited to the species and environment, with scheduled checks, resets and recorded visits.",
   },
   {
     title: "Poisoning Programmes",

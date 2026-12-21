@@ -2433,3 +2433,58 @@ input[type="radio"] {
   object-fit: contain;
   margin: 0 auto 24px;
 }
+
+/* Adapt the existing R&M native-video pattern without live integrations. */
+.reused-field-video {
+  margin: 28px 0;
+}
+.reused-field-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #10271d;
+}
+.reused-field-video figcaption {
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.thermal-copy .reused-field-video figcaption {
+  color: #d5decc;
+}
+.monitoring-video {
+  max-width: 800px;
+}
+.team-profiles {
+  padding-bottom: 55px;
+}
+.team-profiles > h3 {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+.team-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.team-profile-grid article {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.team-profile-grid h4 {
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+.team-profile-grid p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.team-profile-grid p.eyebrow {
+  font-size: 10px;
+}
+@media (max-width: 640px) {
+  .team-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
