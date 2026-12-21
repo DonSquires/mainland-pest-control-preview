@@ -93,3 +93,8 @@ User requested the attached photo (referred to as IMG20250502165933.jpg, uploade
 ## R&M established-work reuse — 21 December 2026
 
 Reviewed R&M source `c92b886` and relevant read-only FCM enquiry contract source `eaffc2b`. See `docs/RM-PEST-CONTROL-REUSE.md` for source inventory, reuse choices, statistics gap, team provenance, contact contract and remaining approvals. Adapted forestry/species, trap/bait schedules, camera-trigger follow-up and reporting details; original published thermal/trap videos and posters reused with controls/no autoplay. Pete’s detailed biography is pending: no résumé found or private résumé information published. Combined figures remain omitted because no calculation/data substantiates the hard-coded website values. R&M subsidiary wording and security/client/certification claims are not imported. All live integrations stay disconnected.
+
+
+## Conversion refinement — 21 December 2026
+
+Added persistent phone access and hero call link, service/method-aware demo enquiry selection using a browser event only, customer-problem-led card copy, wallabies/on-request species consistency and clearer next steps. No submission endpoint, storage or integration added. Repeated provenance moved out of primary sales copy; material demo, species, illustrative-media and aerial-poisoning distinctions remain. Exact hero, media, team, reporting and legal identity preserved.

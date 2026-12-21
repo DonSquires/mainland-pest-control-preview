@@ -439,7 +439,7 @@ test("edited helicopter imagery loads without changing service boundaries", asyn
   const feature = page.locator(".helicopter-feature");
   await expect(feature).toContainText("HELICOPTER-SUPPORTED OPERATIONS");
   await expect(feature).toContainText("aerial poisoning is not advertised");
-  await expect(feature).toContainText("not aircraft ownership");
+  await expect(feature).toContainText("not a claim of aircraft ownership");
   for (const selector of [
     ".helicopter-feature img",
     ".helicopter-gallery img",
@@ -697,4 +697,50 @@ test("reused R&M content keeps videos controlled, team evidence limited and repo
   await expect(page.locator("body")).not.toContainText("2,450+");
   await expect(page.locator("body")).not.toContainText("1,550+");
   await expect(page.locator("#about")).not.toContainText("subsidiary");
+});
+
+test("service, dialog and method links carry editable demo context without network writes", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (req) => {
+    if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
+  });
+  const service = page.getByLabel("Service required *");
+  for (const card of await page.locator(".service-card").all()) {
+    const title = await card.locator("h3").innerText();
+    await card.getByRole("link", { name: "Enquire now", exact: true }).click();
+    await expect(service).toHaveValue(title);
+  }
+  const first = page.locator(".service-card").first();
+  await first.getByRole("button", { name: "Service details" }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Enquire about Forestry Pest Control" })
+    .click();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(service).toHaveValue("Forestry Pest Control");
+  for (const card of await page.locator(".method-card").all()) {
+    const title = await card.locator("h3").innerText();
+    await card.getByRole("link", { name: "Discuss this method" }).click();
+    await expect(service).toHaveValue(title);
+  }
+  for (const [label, value] of [
+    ["Discuss helicopter support", "Helicopter Operations"],
+    ["Discuss thermal & night operations", "Thermal Imaging"],
+    ["Discuss ground operations", "Ground Shooting"],
+  ]) {
+    await page.getByRole("link", { name: label, exact: true }).click();
+    await expect(service).toHaveValue(value);
+  }
+  await service.selectOption("General enquiry");
+  await expect(service).toHaveValue("General enquiry");
+  await expect(
+    page.getByRole("checkbox", { name: "Wallabies (on request)" }),
+  ).toBeVisible();
+  await expect(page.locator(".quick-call")).toHaveAttribute(
+    "href",
+    "tel:+64275306230",
+  );
+  expect(writes).toEqual([]);
 });

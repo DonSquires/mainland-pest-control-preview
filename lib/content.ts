@@ -7,7 +7,7 @@ export const services = [
     imageAlt: "Supplied photograph of a plantation forestry landscape",
     short: "Protect the next rotation.",
     icon: "trees",
-    text: "Managing pest animals affecting plantation forestry, vegetation and surrounding environments.",
+    text: "Browsing pressure or damage to young trees? Property-specific control for plantation forestry and regeneration.",
     detail:
       "Targeted pest management for forestry and plantations, tailored to species, terrain and operational objectives. Mainland has the experience and equipment for ground-based shooting, trapping, professional hunting dogs and helicopter-supported operations where suited to the job. Planned goat, deer, pig and possum management can help address browsing, bark stripping and disturbance around young trees and regeneration. Trail-camera observations inform where activity is occurring. Methods, access, permissions and coordination with forest managers are agreed for each site. Helicopter support does not imply aerial poisoning.",
     items: [
@@ -22,7 +22,7 @@ export const services = [
     imageAlt: "Rural pasture and scrub from existing business photography",
     short: "Practical help, beyond the fenceline.",
     icon: "fence",
-    text: "Practical pest control for working farms, rural blocks and agricultural land.",
+    text: "Pest activity damaging pasture or rural property? Practical control planned around your land and livestock.",
     detail:
       "An approach tailored to the pest activity, property and landowner’s objectives. Trapping, ground-based shooting, professional hunting dogs, thermal imaging and poisoning programmes are available methods, selected according to site suitability. Day and night operations are planned around livestock, neighbours, access and safe operating conditions. Trap and bait-station programmes can include scheduled inspections, resets and rebaiting, with visits recorded. Any poisoning programme requires an agreed scope and applicable permissions.",
     items: [
@@ -37,7 +37,7 @@ export const services = [
     imageAlt: "Sunlight through native fern fronds and unfurling fern stems",
     short: "Public spaces. Carefully managed.",
     icon: "map",
-    text: "Planned pest management for public land, recreational spaces and site-specific wildlife-related risks.",
+    text: "Pest problems on shared public land? Planned control that considers visitors, neighbours and access.",
     detail:
       "Site-specific mammalian pest control for councils, parks and reserves. Methods are selected around public access, neighbours and the land manager’s objectives. Operating windows, permissions, notifications, sensitive areas and reporting requirements are agreed before work begins. Site plans consider boundaries, neighbours and public access. Listing this capability does not imply an existing council contract.",
     items: [
@@ -53,7 +53,7 @@ export const services = [
       "Supplied field photograph of an animal track in vegetation, not an urban client site",
     short: "A considered approach, close to home.",
     icon: "map",
-    text: "Targeted mammalian pest control for residential, commercial and urban environments.",
+    text: "Mammalian pests around homes or businesses? Targeted methods that consider neighbours, people and pets.",
     detail:
       "Urban mammalian pest management starts with the species, property and surrounding activity. Suitable methods, which may include trapping or poisoning programmes, are agreed following a site assessment, with attention to residents, neighbours, pets and public access. Not every operational method is suitable for every environment. Mainland’s specialist focus is mammalian pests, not general insect extermination.",
     items: [
@@ -68,7 +68,7 @@ export const services = [
     imageAlt: "Forestry road through plantation terrain",
     short: "The right approach to challenging ground.",
     icon: "scan",
-    text: "Helicopter-supported operations, difficult terrain and targeted control requiring specialist equipment and experience.",
+    text: "Difficult terrain or hard-to-reach pest activity? Specialist equipment and methods selected for the site.",
     detail:
       "Mainland has the experience and equipment to plan work for challenging pest-management requirements. Helicopter-supported operations, professional hunting dogs and thermal-assisted day and night work provide options alongside trapping and ground-based shooting. The combination depends on species, terrain, objectives, permissions and safety. Helicopter-supported operations and poisoning programmes are separate capabilities; aerial poisoning is not advertised without separate confirmation.",
     items: [
@@ -183,6 +183,8 @@ export const species = [
   },
 ];
 export const serviceOptions = [
+  ...services.map((service) => service.title),
+  ...methods.map((method) => method.title),
   "One-off pest control",
   "Ongoing pest management",
   "Forestry contract",

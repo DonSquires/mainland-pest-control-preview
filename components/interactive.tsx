@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useState, type ReactNode, type FormEvent } from "react";
+import {
+  useRef,
+  useState,
+  useEffect,
+  type ReactNode,
+  type FormEvent,
+} from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -37,6 +43,30 @@ const navigation = [
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
+export function EnquiryLink({
+  selection,
+  children,
+  className,
+}: {
+  selection: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <a
+      href="#contact"
+      className={className}
+      onClick={(e) => {
+        window.dispatchEvent(
+          new CustomEvent("mainland-enquiry", { detail: selection }),
+        );
+        e.currentTarget.closest("dialog")?.close();
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
@@ -47,6 +77,14 @@ export function Header() {
           — Not an approved production website
         </span>
       </div>
+      <a
+        className="quick-call"
+        href="tel:+64275306230"
+        aria-label="Call Mainland on 027 530 6230"
+      >
+        <Phone size={17} />
+        027 530 6230
+      </a>
       <header className="site-header">
         <div className="nav-shell">
           <a
@@ -192,17 +230,16 @@ export function ServiceCards() {
                   </li>
                 ))}
               </ul>
-              <a
-                className="text-link"
-                href="#contact"
-                onClick={(e) => e.currentTarget.closest("dialog")?.close()}
-              >
+              <EnquiryLink className="text-link" selection={s.title}>
                 Enquire about {s.title} <ArrowRight size={16} />
-              </a>
+              </EnquiryLink>
             </Modal>
-            <a className="button green service-enquiry" href="#contact">
+            <EnquiryLink
+              className="button green service-enquiry"
+              selection={s.title}
+            >
               Enquire now <ArrowUpRight size={16} />
-            </a>
+            </EnquiryLink>
           </div>
         </article>
       ))}
@@ -241,6 +278,12 @@ export function MethodCards() {
             <div>
               <h3>{method.title}</h3>
               <p>{method.text}</p>
+              <EnquiryLink
+                className="text-link method-enquiry"
+                selection={method.title}
+              >
+                Discuss this method <ArrowRight size={16} />
+              </EnquiryLink>
             </div>
           </article>
         );
@@ -476,10 +519,23 @@ export function ReportPreview() {
 }
 export function EnquiryForm() {
   const [sent, setSent] = useState(false);
+  const [selectedService, setSelectedService] = useState("");
+  useEffect(() => {
+    const select = (event: Event) => {
+      const selection = (event as CustomEvent<unknown>).detail;
+      if (typeof selection === "string" && serviceOptions.includes(selection)) {
+        setSelectedService(selection);
+        setSent(false);
+      }
+    };
+    window.addEventListener("mainland-enquiry", select);
+    return () => window.removeEventListener("mainland-enquiry", select);
+  }, []);
   const confirmation = useRef<HTMLDivElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     e.currentTarget.reset();
+    setSelectedService("");
     setSent(true);
     requestAnimationFrame(() => confirmation.current?.focus());
   }
@@ -583,7 +639,12 @@ export function EnquiryForm() {
             </label>
             <label>
               Service required *
-              <select name="service" required defaultValue="">
+              <select
+                name="service"
+                required
+                value={selectedService}
+                onChange={(e) => setSelectedService(e.target.value)}
+              >
                 <option value="" disabled>
                   Select a service
                 </option>
@@ -601,6 +662,10 @@ export function EnquiryForm() {
               />
             </label>
           </div>
+          <p className="small muted">
+            Species and method suitability are assessed for each property.
+            On-request species are not routinely targeted on every programme.
+          </p>
           <fieldset className="species-fields">
             <legend>
               Pest species <span>(select any that apply)</span>
@@ -612,9 +677,10 @@ export function EnquiryForm() {
                 "Wild goats",
                 "Wild pigs",
                 "Deer",
-                "Feral cats",
-                "Stoats",
-                "Ferrets",
+                "Wallabies (on request)",
+                "Feral cats (on request)",
+                "Stoats (on request)",
+                "Ferrets (on request)",
                 "Not sure",
               ].map((x) => (
                 <label key={x}>

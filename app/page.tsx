@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import {
   Header,
+  EnquiryLink,
   ServiceCards,
   MethodCards,
   SpeciesGallery,
@@ -61,6 +62,9 @@ export default function Home() {
               </a>
               <a href="#services" className="button ghost">
                 Explore our services <ArrowRight size={18} />
+              </a>
+              <a href="tel:+64275306230" className="text-link light-link">
+                Call 027 530 6230
               </a>
             </div>
             <div className="hero-bottom">
@@ -150,26 +154,27 @@ export default function Home() {
               Specialist pest management for challenging environments.
             </p>
             <p>
-              New Zealand’s landscapes can present difficult terrain, remote
-              locations and unique environmental considerations.
+              Hard-to-reach pest activity calls for careful access planning and
+              a method suited to the terrain.
             </p>
             <p>
-              Mainland Pest Control provides specialist mammalian
-              pest-management services tailored to the location, target species
-              and operational requirements.
+              We assess the location, target species and operational
+              requirements before agreeing the scope.
             </p>
             <p>
-              From ground-based control to helicopter-supported operations, we
-              assess each job and select appropriate methods for the
-              environment.
+              Ground-based and helicopter-supported options are available where
+              suitable; explore the methods below or discuss your site with us.
             </p>
             <p className="small muted">
-              Environmental photograph, not a Mainland operation. Kea are native
-              wildlife, not a target species.
+              Kea are native wildlife, not a target species. Environmental
+              photograph only.
             </p>
-            <a href="#contact" className="button green">
+            <EnquiryLink
+              selection="Specialist Pest Operations"
+              className="button green"
+            >
               Discuss specialist pest control <ArrowUpRight size={18} />
-            </a>
+            </EnquiryLink>
           </div>
         </section>
         <section
@@ -243,15 +248,16 @@ export default function Home() {
                 programme.
               </p>
               <p className="small muted">
-                These photographs illustrate helicopter support, not aircraft
-                ownership or a specific Mainland pest-control operation. The
-                suspended load’s purpose is not identified. Helicopter support
-                and poisoning are separate capabilities; aerial poisoning is not
-                advertised.
+                Helicopter support and poisoning are separate capabilities;
+                aerial poisoning is not advertised. Photographs are
+                illustrative, not a claim of aircraft ownership.
               </p>
-              <a href="#contact" className="button green">
+              <EnquiryLink
+                selection="Helicopter Operations"
+                className="button green"
+              >
                 Discuss helicopter support <ArrowUpRight size={18} />
-              </a>
+              </EnquiryLink>
             </div>
           </div>
           <div className="field-gallery helicopter-gallery">
@@ -307,9 +313,9 @@ export default function Home() {
                 Daytime and nighttime capabilities allow control programmes to
                 be planned around the conditions and objectives of each site.
               </p>
-              <a href="#contact" className="button green">
+              <EnquiryLink selection="Ground Shooting" className="button green">
                 Discuss ground operations <ArrowUpRight size={18} />
-              </a>
+              </EnquiryLink>
             </div>
           </div>
           <div className="wildlife-feature ground-support">
@@ -328,18 +334,15 @@ export default function Home() {
             <div>
               <h3>PROFESSIONAL GROUND-BASED PEST CONTROL</h3>
               <p>
-                Mainland Pest Control undertakes targeted ground-shooting
-                operations as part of its mammalian pest-management services.
+                Ground work is scoped around the property and target species.
               </p>
               <p>
-                Operations are planned around the target species, property
-                conditions, landowner requirements and appropriate safety
-                arrangements.
+                Suitable equipment and operating windows are agreed before work
+                begins.
               </p>
               <p className="small muted">
-                Photographs supplied with authorisation and publication consent.
-                They illustrate field activity, not verified control results or
-                evidence of safety arrangements for any particular job.
+                Field photographs are illustrative, not verified control
+                results.
               </p>
             </div>
           </div>
@@ -411,9 +414,12 @@ export default function Home() {
                   Mainland control result.
                 </figcaption>
               </figure>
-              <a className="text-link light-link" href="#contact">
+              <EnquiryLink
+                className="text-link light-link"
+                selection="Thermal Imaging"
+              >
                 Discuss thermal & night operations <ArrowUpRight size={18} />
-              </a>
+              </EnquiryLink>
             </div>
           </div>
         </section>
@@ -988,8 +994,8 @@ export default function Home() {
                 and the species being managed.
               </p>
               <p className="small muted">
-                Native wildlife photograph, not a Mainland operation or evidence
-                of a project outcome. Weka are not a target species.
+                Weka are not a target species. Wildlife imagery is illustrative,
+                not project-outcome evidence.
               </p>
             </div>
           </div>
@@ -1093,9 +1099,9 @@ export default function Home() {
             </div>
             <div className="next-steps">
               <p className="eyebrow">A SIMPLE PATH FORWARD</p>
-              <p>01 &nbsp; Talk about the property</p>
-              <p>02 &nbsp; Assess the pest activity</p>
-              <p>03 &nbsp; Agree the next steps</p>
+              <p>01 &nbsp; Discuss your property and pest problem</p>
+              <p>02 &nbsp; Assess the requirements</p>
+              <p>03 &nbsp; Agree appropriate work and next steps</p>
             </div>
           </div>
           <EnquiryForm />
