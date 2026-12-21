@@ -714,9 +714,12 @@ export function FooterDetails() {
           permission; visible registration/branding areas are obscured, viewer
           controls removed and metadata stripped. Aircraft ownership and load
           purpose are not claimed. Aircraft may still be recognisable from their
-          appearance and setting. They are not linked to the sample report.
-          Ground-operation photographs were supplied with confirmation of
-          authorised activity and commercial publication consent. Woodland
+          appearance and setting. They are not linked to the sample report. The
+          binoculars hero photograph was supplied with photographer ownership
+          and subject commercial-use consent confirmed; it illustrates field
+          observation, not a specific Mainland operation. Viewer controls are
+          removed. Ground-operation photographs were supplied with confirmation
+          of authorised activity and commercial publication consent. Woodland
           viewer controls and rural-image edge borders are cropped out. The
           alpine panorama illustrates landscape identity, not a Mainland project
           location. Client surveillance photographs have not been added. Thermal

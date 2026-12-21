@@ -19,7 +19,6 @@ import {
   FooterDetails,
   ContactLinks,
 } from "@/components/interactive";
-import { forestImage } from "@/lib/content";
 export default function Home() {
   return (
     <>
@@ -28,10 +27,10 @@ export default function Home() {
         <section className="hero">
           <img
             className="hero-image"
-            src={forestImage}
-            alt="Forest road through mature New Zealand pines, reused from the existing R&M website"
-            width={2200}
-            height={1400}
+            src="/images/field-survey-hero.webp"
+            alt="Person surveying rugged hills and distant farmland with binoculars"
+            width={1905}
+            height={789}
             fetchPriority="high"
           />
           <div className="hero-shade" />

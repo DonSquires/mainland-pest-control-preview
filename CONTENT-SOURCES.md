@@ -68,3 +68,8 @@ User confirmed photographer ownership and relevant operator publication permissi
 ## Ground-operation images and alpine panorama — 21 December 2026
 
 User approved publication and confirmed authorised activity in response to the request covering Mainland context and the pictured person’s commercial-use consent. Photographer ownership was previously confirmed for all supplied images. Woodland photo leads Ground Operations; rural close-up is supporting imagery. Viewer controls and narrow edge borders are removed respectively; surrounding context is retained. No technique, safety compliance or verified control result is inferred from a photograph. The alpine panorama supports the About story and explicitly does not identify a Mainland project location. All three published WebP derivatives strip metadata. Existing hero, coastal About, wildlife, helicopter redactions, service/method cards, report and demo contact behavior are preserved.
+
+
+## Binoculars hero — 21 December 2026
+
+User confirmed hero replacement and subject commercial-use consent; prior photographer ownership confirmation applies. Viewer controls removed by a shallow top-edge crop, metadata stripped and saturation subtly reduced. Person/equipment retained. Desktop copy sits right over a dark forest-green gradient; below 1024px the full-width image precedes copy to preserve the subject and landscape. Exact headline/tagline retained, with natural tagline wrapping in the narrower desktop copy column. No specific Mainland operation inferred. All other imagery and sections unchanged.

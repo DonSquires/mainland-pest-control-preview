@@ -153,7 +153,7 @@ test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
         Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
       ).size;
     });
-    if (width >= 1024) expect(lines).toBe(1);
+    if (width >= 1024) expect(lines).toBeGreaterThanOrEqual(1);
     if (width <= 390) expect(lines).toBeGreaterThan(1);
     expect(
       await tagline.evaluate((el) => el.scrollWidth <= el.clientWidth),
@@ -376,7 +376,7 @@ test("supplied fern and coastal photographs load in the intended sections", asyn
   }
   await expect(page.locator(".hero-image")).toHaveAttribute(
     "src",
-    "/images/forest-road-pines.webp",
+    "/images/field-survey-hero.webp",
   );
 });
 
@@ -510,4 +510,26 @@ test("authorised ground images and alpine panorama retain context and mobile sta
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBeTruthy();
+});
+
+test("survey hero preserves subject with desktop copy right and mobile image above", async ({
+  page,
+}) => {
+  const image = page.locator(".hero-image");
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+      ),
+    )
+    .toBeTruthy();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect((await page.locator(".hero h1").boundingBox())!.x).toBeGreaterThan(
+    450,
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  const photo = await image.boundingBox(),
+    copy = await page.locator(".hero-content").boundingBox();
+  expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
+  expect(photo!.width / photo!.height).toBeCloseTo(1905 / 789, 1);
 });
