@@ -63,3 +63,8 @@ The user explicitly confirmed they took and own all photographs they are adding 
 ## Helicopter photographs — 20 December 2026
 
 User confirmed photographer ownership and relevant operator publication permission, and requested removal of identifying markings. Only edited, metadata-stripped WebP copies are published. Registration/branding regions on the foreground and background aircraft are strongly pixelated/smoothed. Flight fuselage/tail region is obscured. Ground image viewer controls are cropped and brightness gently lifted. Originals and review files are excluded. Obscuring markings is not full anonymisation: aircraft type, livery and setting can remain recognisable. Images illustrate helicopter support, without asserting Mainland ownership, a particular pest-control job, the suspended load’s purpose or aerial poisoning. Existing wildlife, hero and coastal About features remain unchanged.
+
+
+## Ground-operation images and alpine panorama — 21 December 2026
+
+User approved publication and confirmed authorised activity in response to the request covering Mainland context and the pictured person’s commercial-use consent. Photographer ownership was previously confirmed for all supplied images. Woodland photo leads Ground Operations; rural close-up is supporting imagery. Viewer controls and narrow edge borders are removed respectively; surrounding context is retained. No technique, safety compliance or verified control result is inferred from a photograph. The alpine panorama supports the About story and explicitly does not identify a Mainland project location. All three published WebP derivatives strip metadata. Existing hero, coastal About, wildlife, helicopter redactions, service/method cards, report and demo contact behavior are preserved.

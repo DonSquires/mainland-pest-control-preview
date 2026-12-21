@@ -715,10 +715,15 @@ export function FooterDetails() {
           controls removed and metadata stripped. Aircraft ownership and load
           purpose are not claimed. Aircraft may still be recognisable from their
           appearance and setting. They are not linked to the sample report.
-          Client surveillance photographs have not been added. Thermal imagery
-          is a still from its existing pest-control video, not a live feed or
-          new operational record. No security credentials, customer endorsements
-          or performance statistics have been transferred to Mainland.
+          Ground-operation photographs were supplied with confirmation of
+          authorised activity and commercial publication consent. Woodland
+          viewer controls and rural-image edge borders are cropped out. The
+          alpine panorama illustrates landscape identity, not a Mainland project
+          location. Client surveillance photographs have not been added. Thermal
+          imagery is a still from its existing pest-control video, not a live
+          feed or new operational record. No security credentials, customer
+          endorsements or performance statistics have been transferred to
+          Mainland.
         </p>
         <p>
           Rabbit and possum photographs are illustrative Wikimedia Commons

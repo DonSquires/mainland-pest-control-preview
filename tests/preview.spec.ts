@@ -464,3 +464,50 @@ test("edited helicopter imagery loads without changing service boundaries", asyn
     ).toBeTruthy();
   }
 });
+
+test("authorised ground images and alpine panorama retain context and mobile stacking", async ({
+  page,
+}) => {
+  for (const selector of [".ground-operations img", ".land-connection img"]) {
+    for (const img of await page.locator(selector).all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          img.evaluate(
+            (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+          ),
+        )
+        .toBeTruthy();
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const box = await img.boundingBox();
+        const ratio = await img.evaluate(
+          (el: HTMLImageElement) => el.naturalWidth / el.naturalHeight,
+        );
+        expect(box!.width / box!.height).toBeCloseTo(ratio, 1);
+      }
+    }
+  }
+  await expect(page.locator(".ground-operations")).toContainText(
+    "Daytime and nighttime capabilities",
+  );
+  await expect(page.locator(".land-connection figcaption")).toContainText(
+    "not a Mainland project site",
+  );
+  await expect(
+    page.getByRole("link", { name: "Discuss ground operations" }),
+  ).toHaveAttribute("href", "#contact");
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const feature of await page
+    .locator(".ground-operations .wildlife-feature")
+    .all()) {
+    const photo = await feature.locator("figure").boundingBox();
+    const copy = await feature.locator(":scope > div").boundingBox();
+    expect(photo!.y + photo!.height).toBeLessThanOrEqual(copy!.y);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
+});

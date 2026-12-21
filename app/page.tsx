@@ -273,6 +273,78 @@ export default function Home() {
             </figure>
           </div>
         </section>
+        <section
+          className="section shell ground-operations"
+          aria-labelledby="ground-operations-heading"
+        >
+          <div className="wildlife-feature">
+            <figure>
+              <img
+                src="/images/woodland-ground-operations.webp"
+                alt="Person with a scoped rifle in woodland during authorised Mainland field activity"
+                width={1600}
+                height={690}
+                loading="lazy"
+              />
+              <figcaption>
+                Authorised field activity | Woodland ground operations
+              </figcaption>
+            </figure>
+            <div>
+              <p className="eyebrow">GROUND SHOOTING</p>
+              <h2 id="ground-operations-heading">TARGETED GROUND OPERATIONS</h2>
+              <p className="lead">
+                Practical pest control in challenging environments.
+              </p>
+              <p>
+                Mainland Pest Control provides targeted ground-based shooting
+                operations for mammalian pest management.
+              </p>
+              <p>
+                Our approach considers the target species, terrain, landowner
+                requirements and operational safety arrangements.
+              </p>
+              <p>
+                Daytime and nighttime capabilities allow control programmes to
+                be planned around the conditions and objectives of each site.
+              </p>
+              <a href="#contact" className="button green">
+                Discuss ground operations <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+          <div className="wildlife-feature ground-support">
+            <figure>
+              <img
+                src="/images/rural-ground-operations.webp"
+                alt="Close view of a scoped rifle and operator facing an open grassy area with surrounding vegetation"
+                width={1382}
+                height={606}
+                loading="lazy"
+              />
+              <figcaption>
+                Supporting field photograph | Ground-based capability
+              </figcaption>
+            </figure>
+            <div>
+              <h3>PROFESSIONAL GROUND-BASED PEST CONTROL</h3>
+              <p>
+                Mainland Pest Control undertakes targeted ground-shooting
+                operations as part of its mammalian pest-management services.
+              </p>
+              <p>
+                Operations are planned around the target species, property
+                conditions, landowner requirements and appropriate safety
+                arrangements.
+              </p>
+              <p className="small muted">
+                Photographs supplied with authorisation and publication consent.
+                They illustrate field activity, not verified control results or
+                evidence of safety arrangements for any particular job.
+              </p>
+            </div>
+          </div>
+        </section>
         <section className="thermal-section" id="thermal">
           <div className="shell thermal-layout">
             <div className="thermal-visual">
@@ -598,6 +670,36 @@ export default function Home() {
               </p>
             </div>
           </div>
+        </section>
+        <section
+          className="section shell land-connection"
+          aria-labelledby="land-connection-heading"
+        >
+          <figure>
+            <img
+              src="/images/alpine-valley-panorama.webp"
+              alt="Wide alpine valley with a glacier, waterfalls and native vegetation beneath low cloud"
+              width={1600}
+              height={677}
+              loading="lazy"
+            />
+            <figcaption>
+              New Zealand’s wild places | Landscape photograph, not a Mainland
+              project site
+            </figcaption>
+          </figure>
+          <h2 id="land-connection-heading">
+            A PASSION FOR NEW ZEALAND’S WILD PLACES
+          </h2>
+          <p>
+            Mainland Pest Control grew from a genuine connection to the outdoors
+            and an appreciation for New Zealand’s landscapes.
+          </p>
+          <p>
+            From forests and farmland to remote valleys and alpine environments,
+            we understand the importance of responsible land management and
+            protecting the places that make New Zealand unique.
+          </p>
         </section>
         <section
           className="section shell safety-section"
