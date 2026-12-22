@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useRef,
+  useState,
+  useEffect,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -99,7 +105,7 @@ export function Header() {
             ))}
           </nav>
           <a className="nav-contact" href="#contact">
-            Let’s talk <ArrowUpRight size={16} />
+            Send an enquiry <ArrowUpRight size={16} />
           </a>
           <button
             className="mobile-toggle"
@@ -520,7 +526,6 @@ const MPC_SERVICE_OPTIONS: Array<{ slug: string; label: string }> = [
   { slug: "possum-control", label: "Possum control" },
   { slug: "rabbit-hare-control", label: "Rabbit & hare control" },
   { slug: "predator-trapping", label: "Predator trapping" },
-  { slug: "bird-control", label: "Pest bird control" },
   { slug: "forestry-rural", label: "Forestry & rural blocks" },
   { slug: "monitoring-surveillance", label: "Monitoring & trail cameras" },
   { slug: "thermal-night-ops", label: "Thermal & night operations" },
@@ -532,19 +537,37 @@ function mapSelectionToMpcSlug(selection: string): string | null {
   const lower = selection.toLowerCase();
   if (!lower) return null;
   if (lower.includes("possum")) return "possum-control";
-  if (lower.includes("goat") || lower.includes("deer") || lower.includes("ungulate"))
+  if (
+    lower.includes("goat") ||
+    lower.includes("deer") ||
+    lower.includes("ungulate")
+  )
     return "goat-deer-control";
   if (lower.includes("pig")) return "pig-control";
-  if (lower.includes("rabbit") || lower.includes("hare")) return "rabbit-hare-control";
-  if (lower.includes("predator") || lower.includes("stoat") || lower.includes("ferret"))
+  if (lower.includes("rabbit") || lower.includes("hare"))
+    return "rabbit-hare-control";
+  if (
+    lower.includes("predator") ||
+    lower.includes("stoat") ||
+    lower.includes("ferret")
+  )
     return "predator-trapping";
-  if (lower.includes("bird")) return "bird-control";
-  if (lower.includes("forest") || lower.includes("rural")) return "forestry-rural";
-  if (lower.includes("monitor") || lower.includes("camera") || lower.includes("survey"))
+  if (lower.includes("forest") || lower.includes("rural"))
+    return "forestry-rural";
+  if (
+    lower.includes("monitor") ||
+    lower.includes("camera") ||
+    lower.includes("survey")
+  )
     return "monitoring-surveillance";
-  if (lower.includes("thermal") || lower.includes("night") || lower.includes("aerial"))
+  if (
+    lower.includes("thermal") ||
+    lower.includes("night") ||
+    lower.includes("aerial")
+  )
     return "thermal-night-ops";
-  if (lower.includes("trap") || lower.includes("bait")) return "trapping-baiting";
+  if (lower.includes("trap") || lower.includes("bait"))
+    return "trapping-baiting";
   return "pest-control";
 }
 
@@ -560,7 +583,9 @@ export function EnquiryForm() {
   const [organisation, setOrganisation] = useState("");
   const [location, setLocation] = useState("");
   const [pickedServices, setPickedServices] = useState<string[]>([]);
-  const [preferredContact, setPreferredContact] = useState<"either" | "email" | "phone">("either");
+  const [preferredContact, setPreferredContact] = useState<
+    "either" | "email" | "phone"
+  >("either");
   const [message, setMessage] = useState("");
   const [privacyAck, setPrivacyAck] = useState(false);
   const [websiteHoneypot, setWebsiteHoneypot] = useState("");
@@ -570,14 +595,37 @@ export function EnquiryForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
 
+  useEffect(() => {
+    const reopen = () => setConfirmedRef(null);
+    window.addEventListener("mainland-enquiry", reopen);
+    return () => window.removeEventListener("mainland-enquiry", reopen);
+  }, []);
   const mappedSelection = mapSelectionToMpcSlug(selectedService);
+  const [selectionOverride, setSelectionOverride] = useState<{
+    selection: string;
+    excluded: boolean;
+  } | null>(null);
+  const excludeMapped =
+    selectionOverride?.selection === selectedService &&
+    selectionOverride.excluded;
   const effectiveServices = Array.from(
-    new Set([...pickedServices, ...(mappedSelection ? [mappedSelection] : [])]),
+    new Set([
+      ...pickedServices,
+      ...(mappedSelection && !excludeMapped ? [mappedSelection] : []),
+    ]),
   );
+  const formRef = useRef<HTMLFormElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (confirmedRef || submitError) feedbackRef.current?.focus();
+  }, [confirmedRef, submitError]);
 
   const toggleService = (slug: string) => {
+    const checked = effectiveServices.includes(slug);
+    if (slug === mappedSelection)
+      setSelectionOverride({ selection: selectedService, excluded: checked });
     setPickedServices((prev) =>
-      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug],
+      checked ? prev.filter((item) => item !== slug) : [...prev, slug],
     );
   };
 
@@ -592,9 +640,13 @@ export function EnquiryForm() {
     setFieldErrors({});
     setSubmitError(null);
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch(MPC_ENQUIRY_ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
+        credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name,
@@ -619,7 +671,16 @@ export function EnquiryForm() {
       } | null;
 
       if (response.ok && data?.ok) {
-        setConfirmedRef(data.reference || "MPC-RECEIVED");
+        if (
+          typeof data.reference === "string" &&
+          /^MPC-[A-F0-9]{6}$/.test(data.reference)
+        ) {
+          setConfirmedRef(data.reference);
+        } else {
+          setSubmitError(
+            "We could not confirm receipt. Your enquiry has not been confirmed—please try again or call 027 530 6230.",
+          );
+        }
         return;
       }
       if (response.status === 400 && data?.fields) {
@@ -641,26 +702,36 @@ export function EnquiryForm() {
         "Unable to reach Mainland Pest Control right now. Please check your connection, or call 027 530 6230 / email ops@mainlandpest.co.nz.",
       );
     } finally {
+      window.clearTimeout(timeout);
       setSubmitting(false);
     }
   };
 
   if (confirmedRef) {
     return (
-      <div className="enquiry-panel live-contact-card" role="status" aria-live="polite">
+      <div
+        ref={feedbackRef}
+        tabIndex={-1}
+        className="enquiry-panel live-contact-card"
+        role="status"
+        aria-live="polite"
+      >
         <p className="eyebrow">ENQUIRY RECEIVED</p>
         <h3>
-          <CheckCircle2 size={22} style={{ display: "inline", verticalAlign: "-4px", marginRight: 8 }} />
+          <CheckCircle2
+            size={22}
+            style={{ display: "inline", verticalAlign: "-4px", marginRight: 8 }}
+          />
           Thank you — your enquiry is with Mainland Pest Control.
         </h3>
         <p>
           Your enquiry reference is <strong>{confirmedRef}</strong>.
         </p>
         <p>
-          Our team will review the details you sent and get in touch using your preferred contact
-          method.
+          Our team will review the details you sent and get in touch using your
+          preferred contact method.
           {email.trim()
-            ? " A confirmation email with your reference has been sent to your email address."
+            ? " Please keep this reference for any follow-up. If a confirmation email arrives, it will use the same reference."
             : ""}
         </p>
         <button
@@ -680,14 +751,33 @@ export function EnquiryForm() {
   return (
     <div className="enquiry-panel live-contact-card">
       <p className="eyebrow">CONTACT MAINLAND</p>
-      <h3>Let’s discuss your property.</h3>
+      <h3 id="enquiry-heading">Send a pest-control enquiry</h3>
+      <p>
+        Tell us about your property and pest activity so we have a clear record
+        of your requirements. Prefer to talk? Call{" "}
+        <a href="tel:+64275306230">027 530 6230</a>.
+      </p>
+      <p className="small muted">
+        Name and message are required, plus an email address or phone number.
+        Species and methods are assessed for each site; wallabies are considered
+        on request.
+      </p>
       {selectedService && (
         <p role="status">
           Enquiry about: <strong>{selectedService}</strong>
         </p>
       )}
-      <form onSubmit={handleSubmit} noValidate className="enquiry-form-fields">
-        <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        noValidate
+        aria-labelledby="enquiry-heading"
+        className="enquiry-form-fields"
+      >
+        <div
+          style={{ position: "absolute", left: "-9999px" }}
+          aria-hidden="true"
+        >
           <label>
             Website
             <input
@@ -705,13 +795,19 @@ export function EnquiryForm() {
           <input
             type="text"
             name="name"
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? "error-name" : undefined}
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
             className="w-full mt-1 p-2 rounded border"
           />
-          {fieldErrors.name && <span className="small" role="alert">{fieldErrors.name}</span>}
+          {fieldErrors.name && (
+            <span id="error-name" className="small" role="alert">
+              {fieldErrors.name}
+            </span>
+          )}
         </label>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -720,24 +816,36 @@ export function EnquiryForm() {
             <input
               type="email"
               name="email"
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? "error-email" : undefined}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.co.nz"
               className="w-full mt-1 p-2 rounded border"
             />
-            {fieldErrors.email && <span className="small" role="alert">{fieldErrors.email}</span>}
+            {fieldErrors.email && (
+              <span id="error-email" className="small" role="alert">
+                {fieldErrors.email}
+              </span>
+            )}
           </label>
           <label className="block">
             <span>Phone</span>
             <input
               type="tel"
               name="phone"
+              aria-invalid={Boolean(fieldErrors.phone)}
+              aria-describedby={fieldErrors.phone ? "error-phone" : undefined}
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="027 555 0100"
               className="w-full mt-1 p-2 rounded border"
             />
-            {fieldErrors.phone && <span className="small" role="alert">{fieldErrors.phone}</span>}
+            {fieldErrors.phone && (
+              <span id="error-phone" className="small" role="alert">
+                {fieldErrors.phone}
+              </span>
+            )}
           </label>
         </div>
 
@@ -780,7 +888,11 @@ export function EnquiryForm() {
               </label>
             ))}
           </div>
-          {fieldErrors.services && <span className="small" role="alert">{fieldErrors.services}</span>}
+          {fieldErrors.services && (
+            <span className="small" role="alert">
+              {fieldErrors.services}
+            </span>
+          )}
         </fieldset>
 
         <label className="block mb-3">
@@ -788,7 +900,11 @@ export function EnquiryForm() {
           <select
             name="preferred_contact"
             value={preferredContact}
-            onChange={(e) => setPreferredContact(e.target.value as "either" | "email" | "phone")}
+            onChange={(e) =>
+              setPreferredContact(
+                e.target.value as "either" | "email" | "phone",
+              )
+            }
             className="w-full mt-1 p-2 rounded border"
           >
             <option value="either">Email or phone</option>
@@ -801,6 +917,8 @@ export function EnquiryForm() {
           <span>How can we help? *</span>
           <textarea
             name="message"
+            aria-invalid={Boolean(fieldErrors.message)}
+            aria-describedby={fieldErrors.message ? "error-message" : undefined}
             required
             rows={4}
             value={message}
@@ -808,7 +926,11 @@ export function EnquiryForm() {
             placeholder="Tell us about your property, target species, and what you want to protect."
             className="w-full mt-1 p-2 rounded border"
           />
-          {fieldErrors.message && <span className="small" role="alert">{fieldErrors.message}</span>}
+          {fieldErrors.message && (
+            <span id="error-message" className="small" role="alert">
+              {fieldErrors.message}
+            </span>
+          )}
         </label>
 
         <label className="flex items-start gap-2 mb-4 text-sm">
@@ -819,7 +941,8 @@ export function EnquiryForm() {
             onChange={(e) => setPrivacyAck(e.target.checked)}
           />
           <span>
-            I confirm Mainland Pest Control Limited may use these details to respond to my enquiry.
+            I confirm Mainland Pest Control Limited may use these details to
+            respond to my enquiry.
           </span>
         </label>
         {fieldErrors.privacy_ack && (
@@ -829,13 +952,19 @@ export function EnquiryForm() {
         )}
 
         {submitError && (
-          <p className="small mb-3" role="alert">
+          <div
+            ref={feedbackRef}
+            tabIndex={-1}
+            className="small mb-3"
+            role="alert"
+          >
             {submitError}
-          </p>
+          </div>
         )}
 
         <button type="submit" className="button green" disabled={submitting}>
-          {submitting ? "Sending enquiry…" : "Send enquiry"} <ArrowRight size={18} />
+          {submitting ? "Sending enquiry…" : "Send enquiry"}{" "}
+          <ArrowRight size={18} />
         </button>
       </form>
 

@@ -58,7 +58,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a href="#contact" className="button copper">
-                Request Pest Control <ArrowUpRight size={19} />
+                Send a pest-control enquiry <ArrowUpRight size={19} />
               </a>
               <a href="#services" className="button ghost">
                 Explore our services <ArrowRight size={18} />
@@ -1078,17 +1078,18 @@ export default function Home() {
               the pest activity and what you want to protect.
             </p>
             <p>
-              Call or email Mainland to discuss the property, assess the
-              requirements and agree appropriate work and next steps.
+              Send an enquiry so we have a clear record of your property, pest
+              activity and requirements. We’ll review it and contact you the way
+              you prefer.
             </p>
             <ContactLinks />
             <div className="contact-disclaimer">
               <span className="status-dot" />
               <p>
-                <strong>Contact us directly by phone or email.</strong> Online
-                enquiry submissions and hunting bookings are not available here.
-                No message is sent until you call or send an email from your own
-                app.
+                <strong>The enquiry form is our preferred first step.</strong>{" "}
+                You can also call or email directly. Online hunting bookings
+                remain unavailable; contact Mainland for authorised access
+                arrangements.
               </p>
             </div>
             <div className="next-steps">
@@ -1161,7 +1162,7 @@ export default function Home() {
             </h3>
             <FooterDetails />
             <p className="footer-concept">
-              Contact by phone or email · Sample reports are illustrative.
+              Send an enquiry, call or email · Sample reports are illustrative.
               Existing website:{" "}
               <a href="https://mpcnz.com" target="_blank" rel="noreferrer">
                 mpcnz.com
