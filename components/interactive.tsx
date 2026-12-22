@@ -509,15 +509,174 @@ export function ReportPreview() {
     </div>
   );
 }
+const MPC_ENQUIRY_ENDPOINT =
+  process.env.NEXT_PUBLIC_MPC_ENQUIRY_URL ||
+  "https://dotczcyyzgabmtmnglqj.supabase.co/functions/v1/mpc-website-enquiry";
+
+const MPC_SERVICE_OPTIONS: Array<{ slug: string; label: string }> = [
+  { slug: "pest-control", label: "General pest control" },
+  { slug: "goat-deer-control", label: "Feral goat & deer control" },
+  { slug: "pig-control", label: "Feral pig control" },
+  { slug: "possum-control", label: "Possum control" },
+  { slug: "rabbit-hare-control", label: "Rabbit & hare control" },
+  { slug: "predator-trapping", label: "Predator trapping" },
+  { slug: "bird-control", label: "Pest bird control" },
+  { slug: "forestry-rural", label: "Forestry & rural blocks" },
+  { slug: "monitoring-surveillance", label: "Monitoring & trail cameras" },
+  { slug: "thermal-night-ops", label: "Thermal & night operations" },
+  { slug: "trapping-baiting", label: "Trapping & baiting" },
+  { slug: "other", label: "Something else" },
+];
+
+function mapSelectionToMpcSlug(selection: string): string | null {
+  const lower = selection.toLowerCase();
+  if (!lower) return null;
+  if (lower.includes("possum")) return "possum-control";
+  if (lower.includes("goat") || lower.includes("deer") || lower.includes("ungulate"))
+    return "goat-deer-control";
+  if (lower.includes("pig")) return "pig-control";
+  if (lower.includes("rabbit") || lower.includes("hare")) return "rabbit-hare-control";
+  if (lower.includes("predator") || lower.includes("stoat") || lower.includes("ferret"))
+    return "predator-trapping";
+  if (lower.includes("bird")) return "bird-control";
+  if (lower.includes("forest") || lower.includes("rural")) return "forestry-rural";
+  if (lower.includes("monitor") || lower.includes("camera") || lower.includes("survey"))
+    return "monitoring-surveillance";
+  if (lower.includes("thermal") || lower.includes("night") || lower.includes("aerial"))
+    return "thermal-night-ops";
+  if (lower.includes("trap") || lower.includes("bait")) return "trapping-baiting";
+  return "pest-control";
+}
+
 export function EnquiryForm() {
   const selectedService = useSyncExternalStore(
     subscribeEnquiry,
     getEnquirySelection,
     getServerEnquirySelection,
   );
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [organisation, setOrganisation] = useState("");
+  const [location, setLocation] = useState("");
+  const [pickedServices, setPickedServices] = useState<string[]>([]);
+  const [preferredContact, setPreferredContact] = useState<"either" | "email" | "phone">("either");
+  const [message, setMessage] = useState("");
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [websiteHoneypot, setWebsiteHoneypot] = useState("");
+  const [startedAt] = useState(() => Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
+
+  const mappedSelection = mapSelectionToMpcSlug(selectedService);
+  const effectiveServices = Array.from(
+    new Set([...pickedServices, ...(mappedSelection ? [mappedSelection] : [])]),
+  );
+
+  const toggleService = (slug: string) => {
+    setPickedServices((prev) =>
+      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug],
+    );
+  };
+
   const subject = selectedService
     ? `Pest control enquiry — ${selectedService}`
     : "Pest control enquiry";
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setFieldErrors({});
+    setSubmitError(null);
+
+    try {
+      const response = await fetch(MPC_ENQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email: email || null,
+          phone: phone || null,
+          organisation: organisation || null,
+          location: location || null,
+          services: effectiveServices,
+          message,
+          preferred_contact: preferredContact,
+          privacy_ack: privacyAck,
+          source_page: "/#contact",
+          website: websiteHoneypot,
+          started_at: startedAt,
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        reference?: string | null;
+        error?: string;
+        fields?: Record<string, string>;
+      } | null;
+
+      if (response.ok && data?.ok) {
+        setConfirmedRef(data.reference || "MPC-RECEIVED");
+        return;
+      }
+      if (response.status === 400 && data?.fields) {
+        setFieldErrors(data.fields);
+        setSubmitError("Please check the highlighted fields and try again.");
+        return;
+      }
+      if (response.status === 429) {
+        setSubmitError(
+          "Too many enquiries have been sent from this connection. Please wait a little while or call 027 530 6230.",
+        );
+        return;
+      }
+      setSubmitError(
+        "We could not send your enquiry right now. Please try again, or call 027 530 6230 / email ops@mainlandpest.co.nz.",
+      );
+    } catch {
+      setSubmitError(
+        "Unable to reach Mainland Pest Control right now. Please check your connection, or call 027 530 6230 / email ops@mainlandpest.co.nz.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (confirmedRef) {
+    return (
+      <div className="enquiry-panel live-contact-card" role="status" aria-live="polite">
+        <p className="eyebrow">ENQUIRY RECEIVED</p>
+        <h3>
+          <CheckCircle2 size={22} style={{ display: "inline", verticalAlign: "-4px", marginRight: 8 }} />
+          Thank you — your enquiry is with Mainland Pest Control.
+        </h3>
+        <p>
+          Your enquiry reference is <strong>{confirmedRef}</strong>.
+        </p>
+        <p>
+          Our team will review the details you sent and get in touch using your preferred contact
+          method.
+          {email.trim()
+            ? " A confirmation email with your reference has been sent to your email address."
+            : ""}
+        </p>
+        <button
+          type="button"
+          className="button green"
+          onClick={() => {
+            setConfirmedRef(null);
+            setMessage("");
+          }}
+        >
+          Send another enquiry <ArrowRight size={18} />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="enquiry-panel live-contact-card">
       <p className="eyebrow">CONTACT MAINLAND</p>
@@ -527,24 +686,170 @@ export function EnquiryForm() {
           Enquiry about: <strong>{selectedService}</strong>
         </p>
       )}
-      <p>
-        Call or email us with your location, the pest activity and what you want
-        to protect. We’ll discuss the requirements and agree appropriate next
-        steps.
-      </p>
-      <a className="button green" href="tel:+64275306230">
-        Call 027 530 6230 <Phone size={18} />
-      </a>
-      <a
-        className="button green"
-        href={`mailto:ops@mainlandpest.co.nz?subject=${encodeURIComponent(subject)}`}
-      >
-        Email Mainland <Mail size={18} />
-      </a>
-      <p className="small muted">
-        Phone and email links open your calling or email app. There is no online
-        submission form or automatic booking on this website.
-      </p>
+      <form onSubmit={handleSubmit} noValidate className="enquiry-form-fields">
+        <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+          <label>
+            Website
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={websiteHoneypot}
+              onChange={(e) => setWebsiteHoneypot(e.target.value)}
+            />
+          </label>
+        </div>
+
+        <label className="block mb-3">
+          <span>Name *</span>
+          <input
+            type="text"
+            name="name"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your full name"
+            className="w-full mt-1 p-2 rounded border"
+          />
+          {fieldErrors.name && <span className="small" role="alert">{fieldErrors.name}</span>}
+        </label>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <label className="block">
+            <span>Email</span>
+            <input
+              type="email"
+              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.co.nz"
+              className="w-full mt-1 p-2 rounded border"
+            />
+            {fieldErrors.email && <span className="small" role="alert">{fieldErrors.email}</span>}
+          </label>
+          <label className="block">
+            <span>Phone</span>
+            <input
+              type="tel"
+              name="phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="027 555 0100"
+              className="w-full mt-1 p-2 rounded border"
+            />
+            {fieldErrors.phone && <span className="small" role="alert">{fieldErrors.phone}</span>}
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <label className="block">
+            <span>Organisation / Farm (optional)</span>
+            <input
+              type="text"
+              name="organisation"
+              value={organisation}
+              onChange={(e) => setOrganisation(e.target.value)}
+              placeholder="Property or company name"
+              className="w-full mt-1 p-2 rounded border"
+            />
+          </label>
+          <label className="block">
+            <span>Location / Area (optional)</span>
+            <input
+              type="text"
+              name="location"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              placeholder="e.g. Nelson, Marlborough, Tasman"
+              className="w-full mt-1 p-2 rounded border"
+            />
+          </label>
+        </div>
+
+        <fieldset className="mb-3">
+          <legend className="mb-1">Services (optional)</legend>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+            {MPC_SERVICE_OPTIONS.map((opt) => (
+              <label key={opt.slug} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={effectiveServices.includes(opt.slug)}
+                  onChange={() => toggleService(opt.slug)}
+                />
+                <span>{opt.label}</span>
+              </label>
+            ))}
+          </div>
+          {fieldErrors.services && <span className="small" role="alert">{fieldErrors.services}</span>}
+        </fieldset>
+
+        <label className="block mb-3">
+          <span>Preferred contact</span>
+          <select
+            name="preferred_contact"
+            value={preferredContact}
+            onChange={(e) => setPreferredContact(e.target.value as "either" | "email" | "phone")}
+            className="w-full mt-1 p-2 rounded border"
+          >
+            <option value="either">Email or phone</option>
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+          </select>
+        </label>
+
+        <label className="block mb-3">
+          <span>How can we help? *</span>
+          <textarea
+            name="message"
+            required
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Tell us about your property, target species, and what you want to protect."
+            className="w-full mt-1 p-2 rounded border"
+          />
+          {fieldErrors.message && <span className="small" role="alert">{fieldErrors.message}</span>}
+        </label>
+
+        <label className="flex items-start gap-2 mb-4 text-sm">
+          <input
+            type="checkbox"
+            name="privacy_ack"
+            checked={privacyAck}
+            onChange={(e) => setPrivacyAck(e.target.checked)}
+          />
+          <span>
+            I confirm Mainland Pest Control Limited may use these details to respond to my enquiry.
+          </span>
+        </label>
+        {fieldErrors.privacy_ack && (
+          <p className="small mb-3" role="alert">
+            {fieldErrors.privacy_ack}
+          </p>
+        )}
+
+        {submitError && (
+          <p className="small mb-3" role="alert">
+            {submitError}
+          </p>
+        )}
+
+        <button type="submit" className="button green" disabled={submitting}>
+          {submitting ? "Sending enquiry…" : "Send enquiry"} <ArrowRight size={18} />
+        </button>
+      </form>
+
+      <div className="mt-4 pt-4 border-t flex flex-wrap gap-3">
+        <a className="button green" href="tel:+64275306230">
+          Call 027 530 6230 <Phone size={18} />
+        </a>
+        <a
+          className="button green"
+          href={`mailto:ops@mainlandpest.co.nz?subject=${encodeURIComponent(subject)}`}
+        >
+          Email Mainland <Mail size={18} />
+        </a>
+      </div>
     </div>
   );
 }
@@ -557,16 +862,16 @@ export function FooterDetails() {
         trigger="Website information & privacy"
       >
         <p>
-          Mainland Pest Control Limited is a separate legal company. Contact is
-          by phone or email; this website does not collect or store an online
-          enquiry. Your calling or email provider handles messages you choose to
-          send.
+          Mainland Pest Control Limited is a separate legal company. Enquiries
+          submitted through the contact form are recorded for Mainland Pest
+          Control Limited to review and respond to using your chosen contact
+          details. You may also contact us directly by phone or email.
         </p>
         <p>
-          Online bookings, payments, RAMS and FCM are not connected here. Sample
-          reports and the planning diagram contain fictional demonstration data,
-          not actual operational evidence. Professional records and unverified
-          hunter returns are separate.
+          Online bookings, payments and automated RAMS remain unconnected here.
+          Sample reports and the planning diagram contain fictional
+          demonstration data, not actual operational evidence. Professional
+          records and unverified hunter returns are separate.
         </p>
         <p>
           Hosting providers may retain access logs. External image providers
