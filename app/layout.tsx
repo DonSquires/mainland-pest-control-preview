@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
+const isProduction = process.env.VERCEL_ENV === "production";
 export const metadata: Metadata = {
-  title: "Mainland Pest Control | Website concept",
+  metadataBase: new URL("https://mainlandpest.co.nz"),
+  title: "Mainland Pest Control | Practical Mammalian Pest Management",
   description:
-    "An interactive concept for Mainland Pest Control Limited. For discussion only; not an approved production website.",
+    "Specialist mammalian pest control across New Zealand. Property-specific services for forestry, farms, parks, reserves and urban environments. Contact Mainland Pest Control.",
+  alternates: { canonical: "https://mainlandpest.co.nz/" },
   robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
+    index: isProduction,
+    follow: isProduction,
+    googleBot: { index: isProduction, follow: isProduction },
   },
 };
 export default function RootLayout({

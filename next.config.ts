@@ -5,7 +5,9 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+          ...(process.env.VERCEL_ENV === "production"
+            ? []
+            : [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]),
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },

@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
-test("concept, navigation and responsive layout", async ({
+test("public website, navigation and responsive layout", async ({
   page,
 }, testInfo) => {
-  await expect(page).toHaveTitle(/Mainland Pest Control.*concept/);
+  await expect(page).toHaveTitle(/Mainland Pest Control.*Practical/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,
@@ -62,7 +62,7 @@ test("all service and species cards open and close accessible details", async ({
     await expect(page.locator("dialog[open]")).toHaveCount(0);
   }
 });
-test("hunting is a preview, report categories are separate and downloads work", async ({
+test("hunting availability and sample report categories are separate and downloads work", async ({
   page,
 }) => {
   await page.getByRole("button", { name: "Hunter bookings" }).click();
@@ -90,53 +90,31 @@ test("hunting is a preview, report categories are separate and downloads work", 
     .click();
   expect((await dl).suggestedFilename()).toBe("DEMO-mainland-report.txt");
 });
-test("form validates, phone preference is reversible, no enquiry network or storage", async ({
+test("public contact has no dummy form or network submission", async ({
   page,
 }) => {
-  const requests: string[] = [];
+  const writes: string[] = [];
   page.on("request", (req) => {
-    if (["POST", "PUT", "PATCH"].includes(req.method()))
-      requests.push(req.url());
+    if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
   });
-  await page
-    .getByRole("button", { name: "Preview enquiry submission" })
-    .click();
-  await expect(page.locator('input[name="name"]')).toBeFocused();
-  await page.getByLabel("Name *", { exact: true }).fill("Preview Reviewer");
-  await page
-    .getByLabel("Email *", { exact: true })
-    .fill("reviewer@example.com");
-  await page.getByLabel("Property location *").fill("Sample Tasman property");
-  await page.getByLabel("Property type *").selectOption("Forestry estate");
-  await page.getByLabel("Service required *").selectOption("Forestry contract");
-  await page
-    .getByLabel("What’s happening on your property? *")
-    .fill("Fictional enquiry for testing only.");
-  await page.getByRole("radio", { name: "Phone", exact: true }).check();
-  await expect(page.locator('input[name="phone"]')).toHaveAttribute(
-    "required",
-    "",
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator(".live-contact-card")).toContainText(
+    "There is no online submission form",
   );
-  await page.getByRole("radio", { name: "Email", exact: true }).check();
-  await expect(page.locator('input[name="phone"]')).not.toHaveAttribute(
-    "required",
-    "",
-  );
-  await page
-    .getByRole("button", { name: "Preview enquiry submission" })
-    .click();
-  await expect(page.getByRole("status")).toContainText(
-    "Nothing was sent or stored",
-  );
-  expect(requests).toEqual([]);
+  await expect(
+    page.locator('.live-contact-card a[href^="tel:"]'),
+  ).toHaveAttribute("href", "tel:+64275306230");
+  await expect(
+    page.locator('.live-contact-card a[href^="mailto:"]'),
+  ).toHaveAttribute("href", /^mailto:ops@mainlandpest.co.nz/);
+  await expect(page.locator(".preview-banner")).toHaveCount(0);
+  expect(writes).toEqual([]);
   expect(
     await page.evaluate(() => ({
       local: localStorage.length,
       session: sessionStorage.length,
     })),
   ).toEqual({ local: 0, session: 0 });
-  await page.getByRole("button", { name: "Try another enquiry" }).click();
-  await expect(page.getByLabel("Name *", { exact: true })).toHaveValue("");
 });
 
 test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
@@ -231,9 +209,8 @@ test("clear services, individual methods and documented scope boundaries", async
     "Kill counts alone do not establish population reduction or regulatory compliance",
   );
   await expect(page.locator(".report-preview")).toContainText("SAMPLE REPORT");
-  await expect(page.locator(".safety-section")).toContainText("marked draft");
-  await expect(page.locator(".safety-section")).toContainText(
-    "approval details are incomplete",
+  await expect(page.locator(".safety-section")).not.toContainText(
+    "marked draft",
   );
   await expect(page.locator(".operation-steps li")).toHaveCount(5);
   await expect(page.locator(".legal-identity")).toContainText("9400662");
@@ -270,7 +247,7 @@ test("clear services, individual methods and documented scope boundaries", async
   }
 });
 
-test("responsible management and preview information retain material limitations", async ({
+test("responsible management and website information retain material limitations", async ({
   page,
 }) => {
   const standards = page.locator(".safety-section");
@@ -324,27 +301,25 @@ test("responsible management and preview information retain material limitations
   );
   await expect(page.locator("#about")).toContainText("Led by Rob Crawford");
   await expect(page.locator("#contact")).toContainText(
-    "not a live enquiry service",
+    "Contact us directly by phone or email",
   );
-  const info = page.locator("#preview-information");
+  const info = page.locator("#website-information");
   await expect(
-    info.getByRole("heading", { name: "Preview Information" }),
+    info.getByRole("heading", { name: "Website Information" }),
   ).toBeVisible();
-  await info.getByRole("button", { name: "Preview details & privacy" }).click();
+  await info
+    .getByRole("button", { name: "Website information & privacy" })
+    .click();
   const dialog = page.getByRole("dialog", {
-    name: "Preview Information",
+    name: "Website Information & Privacy",
     exact: true,
   });
+  await expect(dialog).toContainText("RAMS and FCM are not connected here");
   await expect(dialog).toContainText(
-    "Proposed RAMS/FCM integrations are not connected",
+    "does not collect or store an online enquiry",
   );
-  await expect(dialog).toContainText(
-    "No enquiry data is transmitted or persisted",
-  );
-  await expect(dialog).toContainText(
-    "No memberships have been confirmed or added",
-  );
-  await expect(dialog).toContainText("approval details are incomplete");
+  await expect(dialog).toContainText("do not imply endorsement, membership");
+  await expect(dialog).toContainText("fictional demonstration data");
   await page.keyboard.press("Escape");
   for (const width of [360, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -699,52 +674,30 @@ test("reused R&M content keeps videos controlled, team evidence limited and repo
   await expect(page.locator("#about")).not.toContainText("subsidiary");
 });
 
-test("service, dialog and method links carry editable demo context without network writes", async ({
+test("contextual contact links carry selection into email without submitting", async ({
   page,
 }) => {
-  // This exercises 15+ long-page navigations with the site's smooth scrolling.
   test.setTimeout(60000);
-  const writes: string[] = [];
-  page.on("request", (req) => {
-    if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
-  });
-  const service = page.getByLabel("Service required *");
-  for (const card of await page.locator(".service-card").all()) {
-    const title = await card.locator("h3").innerText();
-    await card.getByRole("link", { name: "Enquire now", exact: true }).click();
-    await expect(service).toHaveValue(title);
+  const card = page.locator(".live-contact-card");
+  for (const service of await page.locator(".service-card").all()) {
+    const title = await service.locator("h3").innerText();
+    await service
+      .getByRole("link", { name: "Enquire now", exact: true })
+      .click();
+    await expect(card.getByRole("status")).toContainText(title);
+    const href = await card.locator('a[href^="mailto:"]').getAttribute("href");
+    expect(decodeURIComponent(href!)).toContain(title);
   }
-  const first = page.locator(".service-card").first();
-  await first.getByRole("button", { name: "Service details" }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Enquire about Forestry Pest Control" })
-    .click();
-  await expect(page.locator("dialog[open]")).toHaveCount(0);
-  await expect(service).toHaveValue("Forestry Pest Control");
-  for (const card of await page.locator(".method-card").all()) {
-    const title = await card.locator("h3").innerText();
-    await card.getByRole("link", { name: "Discuss this method" }).click();
-    await expect(service).toHaveValue(title);
+  for (const method of await page.locator(".method-card").all()) {
+    const title = await method.locator("h3").innerText();
+    await method.getByRole("link", { name: "Discuss this method" }).click();
+    await expect(card.getByRole("status")).toContainText(title);
   }
-  for (const [label, value] of [
-    ["Discuss helicopter support", "Helicopter Operations"],
-    ["Discuss thermal & night operations", "Thermal Imaging"],
-    ["Discuss ground operations", "Ground Shooting"],
-  ]) {
-    await page.getByRole("link", { name: label, exact: true }).click();
-    await expect(service).toHaveValue(value);
-  }
-  await service.selectOption("General enquiry");
-  await expect(service).toHaveValue("General enquiry");
-  await expect(
-    page.getByRole("checkbox", { name: "Wallabies (on request)" }),
-  ).toBeVisible();
   await expect(page.locator(".quick-call")).toHaveAttribute(
     "href",
     "tel:+64275306230",
   );
-  expect(writes).toEqual([]);
+  await expect(page.locator("form")).toHaveCount(0);
 });
 
 test("operating-method frames match and reuse existing assets", async ({
@@ -780,4 +733,23 @@ test("operating-method frames match and reuse existing assets", async ({
       expect(boxes[1]!.height).toBeCloseTo(boxes[2]!.height, 0);
     }
   }
+});
+
+test("launch metadata and public content are not a concept or dummy enquiry", async ({
+  page,
+}) => {
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://mainlandpest.co.nz",
+  );
+  await expect(page.locator("body")).not.toContainText(
+    "OWNER DISCUSSION PREVIEW",
+  );
+  await expect(page.locator("body")).not.toContainText(
+    "PREVIEW ENQUIRY SUBMISSION",
+  );
+  await expect(page.locator("body")).not.toContainText(
+    "not an approved production website",
+  );
+  await expect(page.locator(".report-preview")).toContainText("FICTIONAL DATA");
 });

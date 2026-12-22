@@ -593,8 +593,8 @@ export default function Home() {
               </p>
               <p>
                 Existing RAMS capabilities include hunting permits, area
-                bookings and hunter kill returns. This concept shows how those
-                pathways could be presented—not a new permit or payment system.
+                bookings and hunter kill returns. Contact Mainland to discuss
+                the appropriate access and booking pathway.
               </p>
               <div className="hunting-actions">
                 <HunterButton />
@@ -734,7 +734,7 @@ export default function Home() {
               <p>
                 Confirm evidence requirements with the relevant council or
                 adviser. No actual evidence is attached to the sample report.
-                See Preview Information below for demonstration limitations.
+                Sample records are illustrative, not a live client portal.
               </p>
             </details>
           </div>
@@ -1022,12 +1022,6 @@ export default function Home() {
               selecting suitable methods and maintaining accountability for the
               work undertaken.
             </p>
-            <p className="small muted">
-              The supplied safety manual is marked draft, and policy/SOP
-              approval details are incomplete. Rob must confirm current approval
-              status before public launch. No certification or independent audit
-              is claimed.
-            </p>
             <details className="compliance-note">
               <summary>Reference guidance</summary>
               <p className="small muted">
@@ -1084,17 +1078,17 @@ export default function Home() {
               the pest activity and what you want to protect.
             </p>
             <p>
-              Try the demonstration form to see how an assessment enquiry could
-              work.
+              Call or email Mainland to discuss the property, assess the
+              requirements and agree appropriate work and next steps.
             </p>
             <ContactLinks />
             <div className="contact-disclaimer">
               <span className="status-dot" />
               <p>
-                <strong>This is a preview, not a live enquiry service.</strong>{" "}
-                The form does not send or store information. Phone and email
-                links above are real contact details from the existing Mainland
-                website and will open your calling or email app.
+                <strong>Contact us directly by phone or email.</strong> Online
+                enquiry submissions and hunting bookings are not available here.
+                No message is sent until you call or send an email from your own
+                app.
               </p>
             </div>
             <div className="next-steps">
@@ -1159,15 +1153,15 @@ export default function Home() {
             Company No. 9400662 · NZBN 9429053402479
           </p>
           <section
-            id="preview-information"
-            aria-labelledby="preview-information-heading"
+            id="website-information"
+            aria-labelledby="website-information-heading"
           >
-            <h3 id="preview-information-heading" className="eyebrow">
-              Preview Information
+            <h3 id="website-information-heading" className="eyebrow">
+              Website Information
             </h3>
             <FooterDetails />
             <p className="footer-concept">
-              Review preview · Demonstration functions are not live services.
+              Contact by phone or email · Sample reports are illustrative.
               Existing website:{" "}
               <a href="https://mpcnz.com" target="_blank" rel="noreferrer">
                 mpcnz.com

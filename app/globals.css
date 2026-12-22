@@ -2533,3 +2533,16 @@ input[type="radio"] {
   margin-top: auto;
   padding-top: 18px;
 }
+
+.live-contact-card h3 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+.live-contact-card > p {
+  line-height: 1.8;
+}
+.live-contact-card .button {
+  display: flex;
+  margin: 16px 0;
+  justify-content: space-between;
+}

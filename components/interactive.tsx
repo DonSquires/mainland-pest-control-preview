@@ -1,12 +1,5 @@
 "use client";
-import {
-  useRef,
-  useState,
-  useEffect,
-  useSyncExternalStore,
-  type ReactNode,
-  type FormEvent,
-} from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -28,13 +21,7 @@ import {
   Download,
   ChevronRight,
 } from "lucide-react";
-import {
-  services,
-  methods,
-  species,
-  speciesImage,
-  serviceOptions,
-} from "@/lib/content";
+import { services, methods, species, speciesImage } from "@/lib/content";
 const navigation = [
   ["Home", "#home"],
   ["Our Services", "#services"],
@@ -81,12 +68,6 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="preview-banner">
-        <span className="status-dot" /> OWNER DISCUSSION PREVIEW{" "}
-        <span className="banner-detail">
-          — Not an approved production website
-        </span>
-      </div>
       <header className="site-header">
         <a
           className="quick-call"
@@ -377,7 +358,7 @@ export function HunterButton() {
   return (
     <Modal
       className="button light"
-      title="Hunter bookings — preview only"
+      title="Hunting access enquiries"
       trigger={
         <>
           Hunter bookings <ArrowUpRight size={17} />
@@ -385,13 +366,14 @@ export function HunterButton() {
       }
     >
       <p>
-        This is a demonstration button. The correct production RAMS booking
-        destination has not yet been confirmed.
+        Online hunting bookings are not available on this website. Contact
+        Mainland to discuss authorised access, permit requirements and the
+        appropriate booking pathway. This website does not issue permits, take
+        bookings or accept payments.
       </p>
       <p>
         RAMS capabilities include hunting permits, area bookings and hunter kill
-        returns. This preview does not issue permits, take bookings or accept
-        payments.
+        returns. Contact Mainland for the appropriate authorised pathway.
       </p>
       <p>
         Any paid permit would be subject to landowner authorisation and
@@ -528,231 +510,41 @@ export function ReportPreview() {
   );
 }
 export function EnquiryForm() {
-  const [sent, setSent] = useState(false);
   const selectedService = useSyncExternalStore(
     subscribeEnquiry,
     getEnquirySelection,
     getServerEnquirySelection,
   );
-  useEffect(() => {
-    const reopen = () => setSent(false);
-    window.addEventListener("mainland-enquiry", reopen);
-    return () => window.removeEventListener("mainland-enquiry", reopen);
-  }, []);
-  const confirmation = useRef<HTMLDivElement>(null);
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    e.currentTarget.reset();
-    setEnquirySelection("");
-    setSent(true);
-    requestAnimationFrame(() => confirmation.current?.focus());
-  }
+  const subject = selectedService
+    ? `Pest control enquiry — ${selectedService}`
+    : "Pest control enquiry";
   return (
-    <div className="enquiry-panel">
-      {sent ? (
-        <div
-          ref={confirmation}
-          tabIndex={-1}
-          className="form-confirmation"
-          role="status"
-        >
-          <CheckCircle2 size={48} strokeWidth={1.2} />
-          <p className="eyebrow">PREVIEW COMPLETE</p>
-          <h3>That’s how an enquiry would feel.</h3>
-          <p>
-            Your demonstration enquiry was validated. Nothing was sent or
-            stored, and no one will contact you.
-          </p>
-          <button className="button green" onClick={() => setSent(false)}>
-            Try another enquiry <ArrowRight size={16} />
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={submit}>
-          <div className="form-heading">
-            <h3>Tell us about your property.</h3>
-            <span>DEMO ENQUIRY</span>
-          </div>
-          <p className="small muted">
-            Fields marked * are required. Please use fictional details only.
-          </p>
-          <div className="form-grid">
-            <label>
-              Name *
-              <input
-                name="name"
-                autoComplete="off"
-                required
-                maxLength={100}
-                placeholder="Your name"
-                pattern=".*\S.*"
-              />
-            </label>
-            <label>
-              Organisation
-              <input
-                name="organisation"
-                autoComplete="off"
-                maxLength={150}
-                placeholder="Company or organisation"
-              />
-            </label>
-            <label>
-              Email *
-              <input
-                type="email"
-                name="email"
-                required
-                maxLength={150}
-                placeholder="you@example.com"
-                autoComplete="off"
-              />
-            </label>
-            <label>
-              Phone
-              <input
-                type="tel"
-                name="phone"
-                autoComplete="off"
-                maxLength={30}
-                placeholder="Contact number (optional)"
-              />
-            </label>
-            <label>
-              Property location *
-              <input
-                name="location"
-                required
-                maxLength={200}
-                pattern=".*\S.*"
-                placeholder="Town or region"
-              />
-            </label>
-            <label>
-              Property type *
-              <select name="propertyType" required defaultValue="">
-                <option value="" disabled>
-                  Select a property type
-                </option>
-                {[
-                  "Forestry estate",
-                  "Council / public land",
-                  "Farm",
-                  "Rural lifestyle property",
-                  "Other",
-                ].map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Service required *
-              <select
-                name="service"
-                required
-                value={selectedService}
-                onChange={(e) => setEnquirySelection(e.target.value)}
-              >
-                <option value="" disabled>
-                  Select a service
-                </option>
-                {serviceOptions.map((x) => (
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Approximate property size
-              <input
-                name="size"
-                maxLength={80}
-                placeholder="e.g. 120 hectares"
-              />
-            </label>
-          </div>
-          <p className="small muted">
-            Species and method suitability are assessed for each property.
-            On-request species are not routinely targeted on every programme.
-          </p>
-          <fieldset className="species-fields">
-            <legend>
-              Pest species <span>(select any that apply)</span>
-            </legend>
-            <div>
-              {[
-                "Rabbits",
-                "Possums",
-                "Wild goats",
-                "Wild pigs",
-                "Deer",
-                "Wallabies (on request)",
-                "Feral cats (on request)",
-                "Stoats (on request)",
-                "Ferrets (on request)",
-                "Not sure",
-              ].map((x) => (
-                <label key={x}>
-                  <input type="checkbox" name="species" value={x} />
-                  {x}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <label className="description-field">
-            What’s happening on your property? *
-            <textarea
-              name="description"
-              rows={4}
-              required
-              maxLength={3000}
-              placeholder="Describe the pest activity, location and what you’d like help with. Use fictional information for this preview."
-            />
-          </label>
-          <fieldset className="contact-method">
-            <legend>Preferred contact method *</legend>
-            <label>
-              <input
-                type="radio"
-                name="contactMethod"
-                value="email"
-                required
-                defaultChecked
-                onChange={(e) => {
-                  const phone = e.currentTarget.form?.elements.namedItem(
-                    "phone",
-                  ) as HTMLInputElement | null;
-                  if (phone) phone.required = false;
-                }}
-              />{" "}
-              Email
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="contactMethod"
-                value="phone"
-                onChange={(e) => {
-                  const form = e.currentTarget.form;
-                  if (form) {
-                    const phone = form.elements.namedItem(
-                      "phone",
-                    ) as HTMLInputElement;
-                    phone.required = true;
-                  }
-                }}
-              />{" "}
-              Phone
-            </label>
-          </fieldset>
-          <p className="small muted">
-            Phone is required if you choose a phone response. This preview does
-            not send emails, make calls or store enquiry data.
-          </p>
-          <button className="button green submit-button" type="submit">
-            Preview enquiry submission <ArrowUpRight size={19} />
-          </button>
-        </form>
+    <div className="enquiry-panel live-contact-card">
+      <p className="eyebrow">CONTACT MAINLAND</p>
+      <h3>Let’s discuss your property.</h3>
+      {selectedService && (
+        <p role="status">
+          Enquiry about: <strong>{selectedService}</strong>
+        </p>
       )}
+      <p>
+        Call or email us with your location, the pest activity and what you want
+        to protect. We’ll discuss the requirements and agree appropriate next
+        steps.
+      </p>
+      <a className="button green" href="tel:+64275306230">
+        Call 027 530 6230 <Phone size={18} />
+      </a>
+      <a
+        className="button green"
+        href={`mailto:ops@mainlandpest.co.nz?subject=${encodeURIComponent(subject)}`}
+      >
+        Email Mainland <Mail size={18} />
+      </a>
+      <p className="small muted">
+        Phone and email links open your calling or email app. There is no online
+        submission form or automatic booking on this website.
+      </p>
     </div>
   );
 }
@@ -760,43 +552,31 @@ export function FooterDetails() {
   return (
     <div className="footer-details">
       <Modal
-        title="Preview Information"
+        title="Website Information & Privacy"
         className="footer-link"
-        trigger="Preview details & privacy"
+        trigger="Website information & privacy"
       >
         <p>
-          This review preview is not an approved production website. Core
-          capabilities have been confirmed by owner Rob Crawford; nationwide
-          coverage, the founder story and company details were supplied for this
-          preview. Company/NZBN numbers have not been independently checked
-          against an incorporation certificate here. Job-specific scope, pricing
-          and access arrangements still need agreement.
+          Mainland Pest Control Limited is a separate legal company. Contact is
+          by phone or email; this website does not collect or store an online
+          enquiry. Your calling or email provider handles messages you choose to
+          send.
         </p>
         <p>
-          The form runs only in your browser. No enquiry data is transmitted or
-          persisted. Proposed RAMS/FCM integrations are not connected. There are
-          no live booking, payment, analytics or production enquiry
-          integrations. Sample reporting contains fictional demonstration data,
-          not actual operational results or evidence. Professional records and
-          unverified hunter-submitted kill returns remain separate. Hosting
-          providers may retain ordinary access logs, and third-party image
-          providers receive image requests.
+          Online bookings, payments, RAMS and FCM are not connected here. Sample
+          reports and the planning diagram contain fictional demonstration data,
+          not actual operational evidence. Professional records and unverified
+          hunter returns are separate.
         </p>
         <p>
-          mainlandpestcontrol.co.nz is a proposed, unconfirmed domain only. It
-          is not connected to this preview. The Mainland logo is reused from the
-          existing R&M website, not a replacement logo.
-        </p>
-        <p>
-          The supplied safety manual is draft and policy/SOP approval details
-          are incomplete; Rob must confirm current approval status before public
-          launch. Reference organisations do not imply membership,
-          accreditation, endorsement or certification. No memberships have been
-          confirmed or added.
+          Hosting providers may retain access logs. External image providers
+          receive requests for their images. Reference organisations do not
+          imply endorsement, membership, accreditation or certification.
+          Job-specific scope and permissions are agreed separately.
         </p>
       </Modal>
       <Modal
-        title="Photography & concept credits"
+        title="Photography credits"
         className="footer-link"
         trigger="Image credits"
       >
@@ -804,7 +584,7 @@ export function FooterDetails() {
           The Mainland logo, forestry, rural, native-bush, trapping and
           equipment images are reused from the existing R&M website repository.
           Pig damage, pig track and deer damage photographs were supplied for
-          this preview. The fern and coastal photographs were also supplied for
+          Mainland. The fern and coastal photographs were also supplied for
           Mainland; the fern date stamp is cropped out. Don Squires confirmed
           that he took the supplied photographs and owns them. The weka and kea
           photographs retain their full compositions and illustrate native
@@ -864,9 +644,7 @@ export function FooterDetails() {
           Existing R&M website <ArrowUpRight size={16} />
         </a>
       </Modal>
-      <span>
-        © {new Date().getFullYear()} Mainland Pest Control Limited · Concept
-      </span>
+      <span>© {new Date().getFullYear()} Mainland Pest Control Limited</span>
     </div>
   );
 }

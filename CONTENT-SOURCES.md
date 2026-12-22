@@ -103,3 +103,8 @@ Added persistent phone access and hero call link, service/method-aware demo enqu
 ## Operating method card photography — 21 December 2026
 
 Helicopter Operations references existing `helicopter-supported-flight.webp` (owner-supplied flight image with registration/branding obscured); Ground Shooting references existing `woodland-ground-operations.webp` (authorised owner-supplied woodland image). No files duplicated and other placements unchanged. R&M original photo inventory and Mainland assets searched for bait stations, field preparation/equipment: no verified suitable poisoning-programme photograph found. Cage traps and surveillance poles are not misrepresented as bait stations; poisoning icon retained pending genuine suitable photo. Method image/icon frames standardised to 5:3 with contain rendering and equal grid-row card heights.
+
+
+## Approved public launch — 22 December 2026
+
+User explicitly relayed Rob approval and authorised Production on mainlandpest.co.nz, superseding preview-only instructions. Removed concept/draft site notices without asserting certification or signed document status. Replaced non-submitting form with phone/email contact; no online submission or booking represented as live. Sample report/diagram fictional labels retained. Canonical production metadata added; previews remain noindex. No FCM/RAMS connection.
