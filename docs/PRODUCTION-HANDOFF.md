@@ -1,4 +1,10 @@
-# Mainland production handoff
+# Current contact handoff
+
+The live Mainland form in components/interactive.tsx posts to the dedicated mpc-website-enquiry endpoint configured by NEXT_PUBLIC_MPC_ENQUIRY_URL (with the existing Mainland endpoint fallback). Do not replace it with R&M intake. Public main is the release branch and merges trigger Production deployment.
+
+Preferred contact is the enquiry form with phone at the top and phone/email fallbacks. Frontend only treats a valid MPC-XXXXXX reference as confirmed receipt, does not assert asynchronous email delivery, and permits prefilled choices to be removed. Backend authoritative validation, routing, notifications, credentials and records are outside this frontend change. Tests mock all form traffic.
+
+# Historical launch handoff (superseded contact details below)
 
 Owner authorised the approved public website on 22 December 2026.
 

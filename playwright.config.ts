@@ -6,6 +6,7 @@ export default defineConfig({
   use: { baseURL: "http://127.0.0.1:3000" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
     {
       name: "mobile",
       use: { ...devices["iPhone 13"], defaultBrowserType: "chromium" },

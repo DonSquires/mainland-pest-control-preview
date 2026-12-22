@@ -1,5 +1,12 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
+  await page.route("**/functions/v1/mpc-website-enquiry", (route) =>
+    route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: false, error: "test_unavailable" }),
+    }),
+  );
   await page.goto("/");
 });
 test("public website, navigation and responsive layout", async ({
@@ -27,7 +34,10 @@ test("public website, navigation and responsive layout", async ({
     "Specialist Mammalian Pest Control Across New Zealand",
   );
   await expect(
-    page.getByRole("link", { name: "Request Pest Control", exact: true }),
+    page.getByRole("link", {
+      name: "Send a pest-control enquiry",
+      exact: true,
+    }),
   ).toHaveAttribute("href", "#contact");
   expect(
     await page.evaluate(
@@ -90,31 +100,27 @@ test("hunting availability and sample report categories are separate and downloa
     .click();
   expect((await dl).suggestedFilename()).toBe("DEMO-mainland-report.txt");
 });
-test("public contact has no dummy form or network submission", async ({
+test("live contact is preferred with separate Mainland identity and phone fallback", async ({
   page,
 }) => {
-  const writes: string[] = [];
-  page.on("request", (req) => {
-    if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
-  });
-  await expect(page.locator("form")).toHaveCount(0);
-  await expect(page.locator(".live-contact-card")).toContainText(
-    "There is no online submission form",
+  await expect(page.locator("form")).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", {
+      name: "Send a pest-control enquiry",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator(".quick-call")).toHaveAttribute(
+    "href",
+    "tel:+64275306230",
   );
+  await expect(page.locator(".live-contact-card")).not.toContainText("24/7");
   await expect(
-    page.locator('.live-contact-card a[href^="tel:"]'),
-  ).toHaveAttribute("href", "tel:+64275306230");
-  await expect(
-    page.locator('.live-contact-card a[href^="mailto:"]'),
-  ).toHaveAttribute("href", /^mailto:ops@mainlandpest.co.nz/);
-  await expect(page.locator(".preview-banner")).toHaveCount(0);
-  expect(writes).toEqual([]);
-  expect(
-    await page.evaluate(() => ({
-      local: localStorage.length,
-      session: sessionStorage.length,
-    })),
-  ).toEqual({ local: 0, session: 0 });
+    page.getByRole("checkbox", { name: "Pest bird control" }),
+  ).toHaveCount(0);
+  await expect(page.locator("#contact")).not.toContainText(
+    "enquiry submissions and hunting bookings are not available",
+  );
 });
 
 test("hero wording fits narrow mobile and desktop widths", async ({ page }) => {
@@ -301,7 +307,7 @@ test("responsible management and website information retain material limitations
   );
   await expect(page.locator("#about")).toContainText("Led by Rob Crawford");
   await expect(page.locator("#contact")).toContainText(
-    "Contact us directly by phone or email",
+    "The enquiry form is our preferred first step",
   );
   const info = page.locator("#website-information");
   await expect(
@@ -314,9 +320,9 @@ test("responsible management and website information retain material limitations
     name: "Website Information & Privacy",
     exact: true,
   });
-  await expect(dialog).toContainText("RAMS and FCM are not connected here");
+  await expect(dialog).toContainText("automated RAMS remain unconnected here");
   await expect(dialog).toContainText(
-    "does not collect or store an online enquiry",
+    "are recorded for Mainland Pest Control Limited",
   );
   await expect(dialog).toContainText("do not imply endorsement, membership");
   await expect(dialog).toContainText("fictional demonstration data");
@@ -674,30 +680,107 @@ test("reused R&M content keeps videos controlled, team evidence limited and repo
   await expect(page.locator("#about")).not.toContainText("subsidiary");
 });
 
-test("contextual contact links carry selection into email without submitting", async ({
+test("context selections prefill but can be removed or changed", async ({
   page,
 }) => {
-  test.setTimeout(60000);
-  const card = page.locator(".live-contact-card");
-  for (const service of await page.locator(".service-card").all()) {
-    const title = await service.locator("h3").innerText();
-    await service
-      .getByRole("link", { name: "Enquire now", exact: true })
-      .click();
-    await expect(card.getByRole("status")).toContainText(title);
-    const href = await card.locator('a[href^="mailto:"]').getAttribute("href");
-    expect(decodeURIComponent(href!)).toContain(title);
-  }
-  for (const method of await page.locator(".method-card").all()) {
-    const title = await method.locator("h3").innerText();
-    await method.getByRole("link", { name: "Discuss this method" }).click();
-    await expect(card.getByRole("status")).toContainText(title);
-  }
-  await expect(page.locator(".quick-call")).toHaveAttribute(
-    "href",
-    "tel:+64275306230",
+  await page
+    .locator(".service-card")
+    .first()
+    .getByRole("link", { name: "Enquire now", exact: true })
+    .click();
+  const selected = page.getByRole("checkbox", {
+    name: "Forestry & rural blocks",
+    exact: true,
+  });
+  await expect(selected).toBeChecked();
+  await selected.uncheck();
+  await expect(selected).not.toBeChecked();
+  await page
+    .getByRole("checkbox", { name: "Possum control", exact: true })
+    .check();
+  await expect(
+    page.getByRole("checkbox", { name: "Possum control", exact: true }),
+  ).toBeChecked();
+});
+
+async function fillEnquiry(page: import("@playwright/test").Page) {
+  await page.locator("input[name=name]").fill("Synthetic Test");
+  await page.locator("input[name=email]").fill("test@example.com");
+  await page
+    .locator("textarea[name=message]")
+    .fill("Synthetic intercepted enquiry for automated checks only.");
+  await page.locator("input[name=privacy_ack]").check();
+}
+test("valid reference confirms receipt without claiming email delivery", async ({
+  page,
+}) => {
+  let payload: Record<string, unknown> | undefined;
+  await page.route("**/functions/v1/mpc-website-enquiry", (route) => {
+    payload = route.request().postDataJSON();
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true, reference: "MPC-ABC123" }),
+    });
+  });
+  await fillEnquiry(page);
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+  await expect(page.locator(".live-contact-card")).toContainText("MPC-ABC123");
+  await expect(page.locator(".live-contact-card")).not.toContainText(
+    "has been sent",
   );
-  await expect(page.locator("form")).toHaveCount(0);
+  expect(payload?.privacy_ack).toBe(true);
+  await expect(page.locator(".live-contact-card")).toBeFocused();
+});
+test("missing receipt reference never fabricates success", async ({ page }) => {
+  await page.route("**/functions/v1/mpc-website-enquiry", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true, reference: null }),
+    }),
+  );
+  await fillEnquiry(page);
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+  await expect(
+    page.locator(".live-contact-card").getByRole("alert"),
+  ).toContainText("could not confirm receipt");
+  await expect(page.locator("body")).not.toContainText("MPC-RECEIVED");
+  await expect(page.locator("form")).toBeVisible();
+});
+test("server validation and rate limits remain actionable", async ({
+  page,
+}) => {
+  await page.route("**/functions/v1/mpc-website-enquiry", (r) =>
+    r.fulfill({
+      status: 400,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: false,
+        fields: { name: "Enter your name.", message: "Enter a message." },
+      }),
+    }),
+  );
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+  await expect(page.locator("input[name=name]")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  await expect(
+    page.locator("[role=alert]").filter({ hasText: "Please check" }),
+  ).toBeFocused();
+  await page.route("**/functions/v1/mpc-website-enquiry", (r) =>
+    r.fulfill({
+      status: 429,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: false, error: "rate_limited" }),
+    }),
+  );
+  await fillEnquiry(page);
+  await page.getByRole("button", { name: "Send enquiry", exact: true }).click();
+  await expect(
+    page.locator(".live-contact-card").getByRole("alert"),
+  ).toContainText("Too many enquiries");
 });
 
 test("operating-method frames match and reuse existing assets", async ({
