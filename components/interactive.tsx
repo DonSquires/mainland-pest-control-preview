@@ -86,14 +86,30 @@ export function Header({ innerPage = false }: { innerPage?: boolean }) {
           }
         }}
       >
-        <a
-          className="quick-call"
-          href="tel:+64275306230"
-          aria-label="Call Mainland on 027 530 6230"
-        >
-          <Phone size={17} />
-          027 530 6230
-        </a>
+        <div className="contact-banner">
+          <div className="contact-banner-inner">
+            <p className="contact-banner-label">
+              NEW ZEALAND-WIDE PEST MANAGEMENT
+            </p>
+            <div className="header-contact" aria-label="Contact Mainland">
+              <a
+                className="quick-call"
+                href="tel:+64275306230"
+                aria-label="Call Mainland on 027 530 6230"
+              >
+                <Phone size={17} aria-hidden="true" />
+                <span>027 530 6230</span>
+              </a>
+              <a
+                className="header-enquiry"
+                href={innerPage ? "/#enquiry-form" : "#enquiry-form"}
+                onClick={() => setOpen(false)}
+              >
+                Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
         <div className="nav-shell">
           <a
             className="brand"
@@ -115,12 +131,6 @@ export function Header({ innerPage = false }: { innerPage?: boolean }) {
               </a>
             ))}
           </nav>
-          <a
-            className="nav-contact"
-            href={innerPage ? "/#contact" : "#contact"}
-          >
-            Let’s talk <ArrowUpRight size={16} />
-          </a>
           <button
             className="mobile-toggle"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -667,7 +677,13 @@ export function EnquiryForm() {
 
   if (confirmedRef) {
     return (
-      <div className="enquiry-panel live-contact-card" role="status" aria-live="polite">
+      <div
+        id="enquiry-form"
+        tabIndex={-1}
+        className="enquiry-panel live-contact-card"
+        role="status"
+        aria-live="polite"
+      >
         <p className="eyebrow">ENQUIRY RECEIVED</p>
         <h3>
           <CheckCircle2 size={22} style={{ display: "inline", verticalAlign: "-4px", marginRight: 8 }} />
@@ -698,7 +714,11 @@ export function EnquiryForm() {
   }
 
   return (
-    <div className="enquiry-panel live-contact-card">
+    <div
+      id="enquiry-form"
+      tabIndex={-1}
+      className="enquiry-panel live-contact-card"
+    >
       <p className="eyebrow">CONTACT MAINLAND</p>
       <h3>Let’s discuss your property.</h3>
       {selectedService && (
