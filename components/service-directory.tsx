@@ -84,8 +84,9 @@ export function ServiceContact({
         </a>
       </div>
       <p className="small">
-        Contact is by phone or email. No online booking, payment or permit
-        issuing.
+        Prefer an online enquiry?{" "}
+        <Link href="/#enquiry-form">Use our enquiry form</Link>. No online
+        booking, payment or permit issuing.
       </p>
     </section>
   );

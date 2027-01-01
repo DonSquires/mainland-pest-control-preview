@@ -587,7 +587,6 @@ const MPC_SERVICE_OPTIONS: Array<{ slug: string; label: string }> = [
   { slug: "possum-control", label: "Possum control" },
   { slug: "rabbit-hare-control", label: "Rabbit & hare control" },
   { slug: "predator-trapping", label: "Predator trapping" },
-  { slug: "bird-control", label: "Pest bird control" },
   { slug: "forestry-rural", label: "Forestry & rural blocks" },
   { slug: "monitoring-surveillance", label: "Monitoring & trail cameras" },
   { slug: "thermal-night-ops", label: "Thermal & night operations" },
@@ -605,7 +604,6 @@ function mapSelectionToMpcSlug(selection: string): string | null {
   if (lower.includes("rabbit") || lower.includes("hare")) return "rabbit-hare-control";
   if (lower.includes("predator") || lower.includes("stoat") || lower.includes("ferret"))
     return "predator-trapping";
-  if (lower.includes("bird")) return "bird-control";
   if (lower.includes("forest") || lower.includes("rural")) return "forestry-rural";
   if (lower.includes("monitor") || lower.includes("camera") || lower.includes("survey"))
     return "monitoring-surveillance";
@@ -732,9 +730,6 @@ export function EnquiryForm() {
         <p>
           Our team will review the details you sent and get in touch using your preferred contact
           method.
-          {email.trim()
-            ? " A confirmation email with your reference has been sent to your email address."
-            : ""}
         </p>
         <button
           type="button"
