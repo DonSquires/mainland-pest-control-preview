@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ServiceDirectory, CoverageNote } from "@/components/service-directory";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -24,7 +26,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="home">
+      <main id="home" tabIndex={-1}>
         <section className="hero">
           <img
             className="hero-image"
@@ -130,6 +132,37 @@ export default function Home() {
             <Check size={16} /> Specialist mammalian pest management, not
             general insect extermination.
           </p>
+          <div className="home-service-pathways">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">FIND YOUR NEXT STEP</p>
+                <h2>
+                  Initial control.
+                  <br />
+                  <em>Long-term thinking.</em>
+                </h2>
+              </div>
+              <p className="intro-copy">
+                Explore our services, from targeted trapping and ground work to
+                helicopter support, managed-hunting enquiries and ongoing
+                programmes.
+              </p>
+            </div>
+            <ServiceDirectory
+              slugs={[
+                "trapping-and-monitoring",
+                "ground-shooting",
+                "helicopter-supported-operations",
+                "managed-hunting-and-permits",
+                "ongoing-pest-management",
+                "conservation-pest-control",
+              ]}
+            />
+            <Link href="/services" className="text-link all-services-link">
+              Explore all pest-control services <ArrowUpRight size={18} />
+            </Link>
+            <CoverageNote />
+          </div>
         </section>
         <section
           className="section shell wildlife-feature"
@@ -1135,7 +1168,7 @@ export default function Home() {
           <div className="footer-nav">
             {[
               ["Home", "#home"],
-              ["Our Services", "#services"],
+              ["Our Services", "/services"],
               ["Pest Species", "#species"],
               ["Managed Hunting", "#hunting"],
               ["Programmes & Reporting", "#programmes"],

@@ -119,7 +119,9 @@ export const methods = [
   {
     title: "Poisoning Programmes",
     icon: "leaf",
-    text: "Appropriately authorised pest-control programmes where suitable for the location and target species.",
+    image: "/images/poisoning-programmes.svg",
+    imageAlt: "Illustrative skull-and-crossbones symbol for poisoning programmes, not a product or transport label",
+    text: "Site-specific planning, appropriate permissions and consideration for non-target wildlife. Methods are selected for the location and target species.",
   },
 ];
 export const species = [

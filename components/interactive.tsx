@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -64,23 +70,87 @@ export function EnquiryLink({
     </a>
   );
 }
-export function Header() {
+function focusEnquiryForm() {
+  const target = document.getElementById("enquiry-form");
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: "instant", block: "start" });
+}
+
+export function Header({ innerPage = false }: { innerPage?: boolean }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (window.location.hash !== "#enquiry-form") return;
+    // Native fragment scrolling can run before the homepage has finished loading.
+    let frame = 0;
+    const align = () => {
+      frame = requestAnimationFrame(focusEnquiryForm);
+    };
+    if (document.readyState === "complete") align();
+    else window.addEventListener("load", align, { once: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("load", align);
+    };
+  }, []);
+  const headerNavigation = navigation.map(([label, href]) => [
+    label,
+    label === "Our Services" ? "/services" : innerPage ? `/${href}` : href,
+  ]);
   return (
     <>
-      <header className="site-header">
-        <a
-          className="quick-call"
-          href="tel:+64275306230"
-          aria-label="Call Mainland on 027 530 6230"
-        >
-          <Phone size={17} />
-          027 530 6230
-        </a>
+      <a href={innerPage ? "#main-content" : "#home"} className="skip-link">
+        Skip to main content
+      </a>
+      <header
+        className="site-header"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setOpen(false);
+            event.currentTarget
+              .querySelector<HTMLButtonElement>(".mobile-toggle")
+              ?.focus();
+          }
+        }}
+      >
+        <div className="contact-banner">
+          <div className="contact-banner-inner">
+            <p className="contact-banner-label">
+              NEW ZEALAND-WIDE PEST MANAGEMENT
+            </p>
+            <div className="header-contact" aria-label="Contact Mainland">
+              <a
+                className="quick-call"
+                href="tel:+64275306230"
+                aria-label="Call Mainland on 027 530 6230"
+              >
+                <Phone size={17} aria-hidden="true" />
+                <span>027 530 6230</span>
+              </a>
+              <a
+                className="header-enquiry"
+                href={innerPage ? "/#enquiry-form" : "#enquiry-form"}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  setOpen(false);
+                  if (!document.getElementById("enquiry-form")) return;
+                  event.preventDefault();
+                  if (window.location.hash !== "#enquiry-form") {
+                    window.history.pushState(null, "", "#enquiry-form");
+                  }
+                  // Let React close the menu before positioning and focusing the form.
+                  requestAnimationFrame(focusEnquiryForm);
+                }}
+              >
+                Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
         <div className="nav-shell">
           <a
             className="brand"
-            href="#home"
+            href={innerPage ? "/" : "#home"}
             aria-label="Mainland Pest Control home"
           >
             <img
@@ -92,15 +162,12 @@ export function Header() {
             />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.slice(1, 6).map(([label, href]) => (
+            {headerNavigation.slice(1, 6).map(([label, href]) => (
               <a key={href} href={href}>
                 {label}
               </a>
             ))}
           </nav>
-          <a className="nav-contact" href="#contact">
-            Let’s talk <ArrowUpRight size={16} />
-          </a>
           <button
             className="mobile-toggle"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -117,7 +184,7 @@ export function Header() {
             className="mobile-nav"
             aria-label="Mobile navigation"
           >
-            {navigation.map(([label, href]) => (
+            {headerNavigation.map(([label, href]) => (
               <a key={href} href={href} onClick={() => setOpen(false)}>
                 {label}
                 <ArrowUpRight size={16} />
@@ -647,7 +714,13 @@ export function EnquiryForm() {
 
   if (confirmedRef) {
     return (
-      <div className="enquiry-panel live-contact-card" role="status" aria-live="polite">
+      <div
+        id="enquiry-form"
+        tabIndex={-1}
+        className="enquiry-panel live-contact-card"
+        role="status"
+        aria-live="polite"
+      >
         <p className="eyebrow">ENQUIRY RECEIVED</p>
         <h3>
           <CheckCircle2 size={22} style={{ display: "inline", verticalAlign: "-4px", marginRight: 8 }} />
@@ -678,7 +751,11 @@ export function EnquiryForm() {
   }
 
   return (
-    <div className="enquiry-panel live-contact-card">
+    <div
+      id="enquiry-form"
+      tabIndex={-1}
+      className="enquiry-panel live-contact-card"
+    >
       <p className="eyebrow">CONTACT MAINLAND</p>
       <h3>Let’s discuss your property.</h3>
       {selectedService && (

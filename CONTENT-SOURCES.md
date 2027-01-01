@@ -108,3 +108,17 @@ Helicopter Operations references existing `helicopter-supported-flight.webp` (ow
 ## Approved public launch — 22 December 2026
 
 User explicitly relayed Rob approval and authorised Production on mainlandpest.co.nz, superseding preview-only instructions. Removed concept/draft site notices without asserting certification or signed document status. Replaced non-submitting form with phone/email contact; no online submission or booking represented as live. Sample report/diagram fictional labels retained. Canonical production metadata added; previews remain noindex. No FCM/RAMS connection.
+
+## Nationwide service and search upgrade — 1 January 2027
+
+The user authorised a professional website/searchability upgrade and confirmed New Zealand-wide and island coverage, prioritising trapping, shooting, helicopter-supported work, forestry, farms, conservation, urban work, hunting permitting, initial programmes, ongoing controls and remediation. Added substantive service pages and crawl/search metadata using existing approved photography and capabilities. Remediation remains subject to scope confirmation; no unconfirmed restoration/repair capability is asserted. Hunting copy retains landowner-authorisation boundaries and does not claim DOC permit authority, live bookings or permit issuing. No government endorsements, certifications, reviews, client results, locations or statistics invented. Existing contact backend behaviour and the separate contact-flow PR are not changed. Google account verification/submission and Production release remain separate steps; see docs/SEARCH-LAUNCH.md.
+
+## Pinned enquiry and phone banner — 1 January 2027
+
+At the user's request, the shared header now pairs a prominent “Send an enquiry” button with Mainland's existing phone number in a pinned contact strip on desktop and mobile. R&M's SiteHeader contact grouping was inspected as a layout/hierarchy reference only. Mainland branding, number, enquiry backend and recipients remain separate and unchanged; no R&M 24/7 claim is imported. The CTA targets the existing Mainland form on the homepage from every service page. Added a focusable form anchor (including its existing receipt state), mobile-menu closing, sticky-header offsets and short-screen menu scrolling. No enquiries are submitted by navigation tests.
+
+Preview review identified first-click fragment positioning above the form. The banner now focuses and positions the actual form after same-page menu updates and, for cross-page fragment links, after the initial document load. Mobile navigation overlays below the header instead of changing its height. Native links remain available without JavaScript, and modified-click/new-tab gestures are preserved. Regression checks require the form start to be within 100 px below the pinned header, rather than merely somewhere lower on the page.
+
+## Neutral poisoning-method illustration — 1 January 2027
+
+User approved a restrained skull-and-crossbones treatment after sharing hazard-sign references. Added an original local SVG in the existing method-card frame, with a muted sage/cream palette and no animal, product, UN number, hazard class, warning diamond or DANGER headline. Shared reference images are not copied (including the watermarked collage). The illustration is not an official product or transport label. Supporting copy retains site-specific planning, permissions, non-target wildlife and species/location suitability; no new toxin, certification or humane-outcome claim is introduced.
