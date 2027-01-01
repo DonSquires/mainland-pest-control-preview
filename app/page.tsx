@@ -1111,17 +1111,17 @@ export default function Home() {
               the pest activity and what you want to protect.
             </p>
             <p>
-              Call or email Mainland to discuss the property, assess the
-              requirements and agree appropriate work and next steps.
+              Send an enquiry using the form, or call or email Mainland to
+              discuss your property, the requirements and appropriate next steps.
             </p>
             <ContactLinks />
             <div className="contact-disclaimer">
               <span className="status-dot" />
               <p>
-                <strong>Contact us directly by phone or email.</strong> Online
-                enquiry submissions and hunting bookings are not available here.
-                No message is sent until you call or send an email from your own
-                app.
+                <strong>Enquire online, or contact us by phone or email.</strong>{" "}
+                The form sends your enquiry to Mainland Pest Control. Hunting
+                bookings, permit issuing and payments are not available on this
+                website.
               </p>
             </div>
             <div className="next-steps">
@@ -1194,7 +1194,7 @@ export default function Home() {
             </h3>
             <FooterDetails />
             <p className="footer-concept">
-              Contact by phone or email · Sample reports are illustrative.
+              Online enquiries, phone or email · Sample reports are illustrative.
               Existing website:{" "}
               <a href="https://mpcnz.com" target="_blank" rel="noreferrer">
                 mpcnz.com

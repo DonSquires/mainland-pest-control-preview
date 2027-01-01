@@ -122,3 +122,7 @@ Preview review identified first-click fragment positioning above the form. The b
 ## Neutral poisoning-method illustration — 1 January 2027
 
 User approved a restrained skull-and-crossbones treatment after sharing hazard-sign references. Added an original local SVG in the existing method-card frame, with a muted sage/cream palette and no animal, product, UN number, hazard class, warning diamond or DANGER headline. Shared reference images are not copied (including the watermarked collage). The illustration is not an official product or transport label. Supporting copy retains site-specific planning, permissions, non-target wildlife and species/location suitability; no new toxin, certification or humane-outcome claim is introduced.
+
+## Live contact and category consistency — 1 January 2027
+
+Following the owner's reported successful test enquiry, corrected stale contact-only copy on the homepage/footer and linked the existing form from service contact panels. Removed the public pest-bird checkbox and its unused preselection mapping: mammalian pest management remains the confirmed advertised scope. Retained every other existing service slug, the Mainland intake endpoint, payload, validation, submission/receipt logic and backend unchanged. Removed the unverified blanket confirmation-email promise; the website still displays the backend's returned reference. Hunting booking, permit issuing and payment limitations remain. This narrow correction does not import the broader changes in open PR #2. No live enquiries are created in tests.

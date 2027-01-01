@@ -90,16 +90,19 @@ test("hunting availability and sample report categories are separate and downloa
     .click();
   expect((await dl).suggestedFilename()).toBe("DEMO-mainland-report.txt");
 });
-test("public contact has no dummy form or network submission", async ({
+test("public contact offers the existing form without automatic submission", async ({
   page,
 }) => {
   const writes: string[] = [];
   page.on("request", (req) => {
     if (["POST", "PUT", "PATCH"].includes(req.method())) writes.push(req.url());
   });
-  await expect(page.locator("form")).toHaveCount(0);
-  await expect(page.locator(".live-contact-card")).toContainText(
-    "There is no online submission form",
+  await expect(page.locator("#enquiry-form form")).toHaveCount(1);
+  await expect(page.locator(".contact-disclaimer")).toContainText(
+    "The form sends your enquiry to Mainland Pest Control",
+  );
+  await expect(page.locator(".contact-disclaimer")).not.toContainText(
+    "enquiry submissions and hunting bookings are not available",
   );
   await expect(
     page.locator('.live-contact-card a[href^="tel:"]'),
@@ -301,7 +304,7 @@ test("responsible management and website information retain material limitations
   );
   await expect(page.locator("#about")).toContainText("Led by Rob Crawford");
   await expect(page.locator("#contact")).toContainText(
-    "Contact us directly by phone or email",
+    "Enquire online, or contact us by phone or email",
   );
   const info = page.locator("#website-information");
   await expect(
@@ -314,9 +317,11 @@ test("responsible management and website information retain material limitations
     name: "Website Information & Privacy",
     exact: true,
   });
-  await expect(dialog).toContainText("RAMS and FCM are not connected here");
   await expect(dialog).toContainText(
-    "does not collect or store an online enquiry",
+    "Online bookings, payments and automated RAMS remain unconnected here",
+  );
+  await expect(dialog).toContainText(
+    "submitted through the contact form are recorded for Mainland Pest Control Limited",
   );
   await expect(dialog).toContainText("do not imply endorsement, membership");
   await expect(dialog).toContainText("fictional demonstration data");
@@ -674,7 +679,7 @@ test("reused R&M content keeps videos controlled, team evidence limited and repo
   await expect(page.locator("#about")).not.toContainText("subsidiary");
 });
 
-test("contextual contact links carry selection into email without submitting", async ({
+test("contextual contact links carry selection into the existing form and email alternative without submitting", async ({
   page,
 }) => {
   test.setTimeout(60000);
@@ -697,7 +702,7 @@ test("contextual contact links carry selection into email without submitting", a
     "href",
     "tel:+64275306230",
   );
-  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator("#enquiry-form form")).toHaveCount(1);
 });
 
 test("operating-method frames match and reuse existing assets", async ({

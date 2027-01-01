@@ -342,7 +342,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Can I book a visit on this website?",
         answer:
-          "Contact Mainland directly by phone or email to discuss your property. There is no online booking or payment facility on this website.",
+          "Use the enquiry form, call or email Mainland to discuss your property. Submitting an enquiry does not book a visit; there is no online booking or payment facility on this website.",
       },
     ],
     related: [
