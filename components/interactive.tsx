@@ -64,11 +64,28 @@ export function EnquiryLink({
     </a>
   );
 }
-export function Header() {
+export function Header({ innerPage = false }: { innerPage?: boolean }) {
   const [open, setOpen] = useState(false);
+  const headerNavigation = navigation.map(([label, href]) => [
+    label,
+    label === "Our Services" ? "/services" : innerPage ? `/${href}` : href,
+  ]);
   return (
     <>
-      <header className="site-header">
+      <a href={innerPage ? "#main-content" : "#home"} className="skip-link">
+        Skip to main content
+      </a>
+      <header
+        className="site-header"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setOpen(false);
+            event.currentTarget
+              .querySelector<HTMLButtonElement>(".mobile-toggle")
+              ?.focus();
+          }
+        }}
+      >
         <a
           className="quick-call"
           href="tel:+64275306230"
@@ -80,7 +97,7 @@ export function Header() {
         <div className="nav-shell">
           <a
             className="brand"
-            href="#home"
+            href={innerPage ? "/" : "#home"}
             aria-label="Mainland Pest Control home"
           >
             <img
@@ -92,13 +109,16 @@ export function Header() {
             />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.slice(1, 6).map(([label, href]) => (
+            {headerNavigation.slice(1, 6).map(([label, href]) => (
               <a key={href} href={href}>
                 {label}
               </a>
             ))}
           </nav>
-          <a className="nav-contact" href="#contact">
+          <a
+            className="nav-contact"
+            href={innerPage ? "/#contact" : "#contact"}
+          >
             Let’s talk <ArrowUpRight size={16} />
           </a>
           <button
@@ -117,7 +137,7 @@ export function Header() {
             className="mobile-nav"
             aria-label="Mobile navigation"
           >
-            {navigation.map(([label, href]) => (
+            {headerNavigation.map(([label, href]) => (
               <a key={href} href={href} onClick={() => setOpen(false)}>
                 {label}
                 <ArrowUpRight size={16} />

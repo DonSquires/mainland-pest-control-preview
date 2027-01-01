@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-const isProduction = process.env.VERCEL_ENV === "production";
+import { isProduction, organisation, pageMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
 export const metadata: Metadata = {
   metadataBase: new URL("https://mainlandpest.co.nz"),
-  title: "Mainland Pest Control | Practical Mammalian Pest Management",
-  description:
-    "Specialist mammalian pest control across New Zealand. Property-specific services for forestry, farms, parks, reserves and urban environments. Contact Mainland Pest Control.",
-  alternates: { canonical: "https://mainlandpest.co.nz/" },
+  ...pageMetadata(
+    "Mainland Pest Control | Practical Pest Management NZ",
+    "New Zealand-wide mammalian pest control for forests, farms, conservation land and urban properties. Trapping, ground shooting, helicopter support and ongoing management.",
+    "",
+  ),
   robots: {
     index: isProduction,
     follow: isProduction,
@@ -18,7 +20,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-NZ">
-      <body>{children}</body>
+      <body>
+        <StructuredData data={organisation} />
+        {children}
+      </body>
     </html>
   );
 }
