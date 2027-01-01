@@ -1,5 +1,11 @@
 "use client";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -64,8 +70,29 @@ export function EnquiryLink({
     </a>
   );
 }
+function focusEnquiryForm() {
+  const target = document.getElementById("enquiry-form");
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: "instant", block: "start" });
+}
+
 export function Header({ innerPage = false }: { innerPage?: boolean }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (window.location.hash !== "#enquiry-form") return;
+    // Native fragment scrolling can run before the homepage has finished loading.
+    let frame = 0;
+    const align = () => {
+      frame = requestAnimationFrame(focusEnquiryForm);
+    };
+    if (document.readyState === "complete") align();
+    else window.addEventListener("load", align, { once: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("load", align);
+    };
+  }, []);
   const headerNavigation = navigation.map(([label, href]) => [
     label,
     label === "Our Services" ? "/services" : innerPage ? `/${href}` : href,
@@ -103,7 +130,17 @@ export function Header({ innerPage = false }: { innerPage?: boolean }) {
               <a
                 className="header-enquiry"
                 href={innerPage ? "/#enquiry-form" : "#enquiry-form"}
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  setOpen(false);
+                  if (!document.getElementById("enquiry-form")) return;
+                  event.preventDefault();
+                  if (window.location.hash !== "#enquiry-form") {
+                    window.history.pushState(null, "", "#enquiry-form");
+                  }
+                  // Let React close the menu before positioning and focusing the form.
+                  requestAnimationFrame(focusEnquiryForm);
+                }}
               >
                 Send an enquiry <ArrowUpRight size={17} aria-hidden="true" />
               </a>

@@ -2564,6 +2564,9 @@ input[type="radio"] {
   margin-left: auto;
 }
 .mobile-nav {
+  position: absolute;
+  inset: 100% 0 auto;
+  background: #fcfcf9;
   max-height: calc(100dvh - 149px);
   overflow-y: auto;
   overscroll-behavior: contain;

@@ -72,9 +72,10 @@ test("enquiry banner reaches the actual form from home and service pages without
         .poll(async () => {
           const target = (await page.locator("#enquiry-form").boundingBox())!;
           const header = (await page.locator(".site-header").boundingBox())!;
-          return Math.round(target.y) >= Math.round(header.y + header.height);
+          const offset = Math.round(target.y - (header.y + header.height));
+          return `${path} at ${width}px: ${offset >= 0 && offset <= 100 ? "aligned" : `offset ${offset}`}`;
         })
-        .toBeTruthy();
+        .toBe(`${path} at ${width}px: aligned`);
       if (width === 360)
         await expect(
           page.getByRole("button", { name: "Open menu" }),
