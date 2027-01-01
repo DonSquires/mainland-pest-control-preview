@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { isProduction, organisation, pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
+import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://mainlandpest.co.nz"),
   ...pageMetadata(
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body>
         <StructuredData data={organisation} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
