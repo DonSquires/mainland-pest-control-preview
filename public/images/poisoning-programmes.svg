@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <title>Poisoning programmes — illustrative symbol</title>
+  <desc>A restrained skull-and-crossbones symbol on a muted background. Not a product hazard or transport label.</desc>
+  <rect width="600" height="360" fill="#e8ece3"/>
+  <circle cx="300" cy="180" r="111" fill="#f4f5ef"/>
+  <circle cx="300" cy="180" r="110" fill="none" stroke="#c9d2c3" stroke-width="1.5"/>
+  <g stroke="#405648" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m250 222 91 38c5-7 13-3 12 3 8-1 11 8 4 12-6 4-12 0-12-5l-99-38c-4 7-13 3-12-4-8 1-10-8-4-12 6-4 13 0 13 5Z" fill="#f4f5ef"/>
+    <path d="m350 222-91 38c-5-7-13-3-12 3-8-1-11 8-4 12 6 4 12 0 12-5l99-38c4 7 13 3 12-4 8 1 10-8 4-12-6-4-13 0-13 5Z" fill="#f4f5ef"/>
+    <path d="M300 94c-33 0-54 22-54 51v18c0 14 7 25 20 31v19c0 6 5 11 11 11h46c6 0 11-5 11-11v-19c13-6 20-17 20-31v-18c0-29-21-51-54-51Z" fill="#f4f5ef"/>
+    <path d="M290 204v20m20-20v20" fill="none"/>
+  </g>
+  <g fill="#405648">
+    <ellipse cx="277" cy="159" rx="13" ry="15"/>
+    <ellipse cx="323" cy="159" rx="13" ry="15"/>
+    <path d="m300 179-8 14h16Z"/>
+  </g>
+</svg>
